@@ -299,9 +299,9 @@ export default function FaqPage() {
             <div className="flex items-start gap-4 p-6 border border-border bg-background">
               <Building2 className="size-5 text-[#002B49] dark:text-sky-300 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="font-semibold text-sm text-foreground">Nairobi Headquarters</h4>
+                <h4 className="font-semibold text-sm text-foreground">Nairobi Operations</h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Centrally directed from Delta Corner Tower, Westlands, ensuring disciplined quality control.
+                  Coordinated from Nairobi, Kenya with disciplined quality control across remote and field teams.
                 </p>
               </div>
             </div>

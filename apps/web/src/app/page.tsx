@@ -156,31 +156,31 @@ const CORE_SERVICES = [
 
 const SIDE_DISPATCHES = [
   {
-    category: "Methodology Blueprint",
-    code: "STR-FMCG-2026-01",
-    title: "Subnational Informal Retail Distribution & Single-Coin Price Elasticity Architecture",
+    category: "Research Brief",
+    code: "STR-BRF-01",
+    title: "Traditional Duka & Neighborhood Kiosk Distribution Dynamics",
     summary:
-      "Inspect our open scoping blueprint outlining sample power (95% CI), GPS-geofenced retail enumeration, and double-blind QA protocols.",
+      "Concise overview examining how neighborhood shopkeepers manage daily restocking, pack-size velocity, and shelf availability across traditional retail.",
     href: "/research-briefs",
-    cta: "Inspect Blueprint",
+    cta: "View Research Brief",
   },
   {
     category: "Bilateral Trade Analysis",
     code: "STR-BLG-2026-00003",
-    title: "The South-South Trade Corridor: Structuring Factory Audits & Mutual NDA Deal Rooms",
+    title: "Cross-Border Sourcing: Why Direct Supplier Vetting Matters for Regional Importers",
     summary:
-      "How corporate buyers mitigate cargo variance and counterparty risk when sourcing directly between Asian production hubs and East African ports.",
-    href: "/blogs",
-    cta: "Read Essay",
+      "How growing wholesalers reduce cargo specification risk through structured supplier verification, clear contracts, and milestone payments.",
+    href: "/blogs/south-south-trade-china-africa-manufacturing",
+    cta: "Read Full Essay",
   },
   {
-    category: "Sensory & Consumer Science",
+    category: "Sensory & Consumer Research",
     code: "STR-BLG-2026-00005",
-    title: "Vernacular Sensory Testing: Why Product Formulations Require Local Dialect IDIs",
+    title: "Local-Language Sensory Testing: Why Product Formulations Need Native Moderation",
     summary:
-      "Exploring why standardized English questionnaires miss subtle palate, texture, and preparation rituals in emerging consumer markets.",
-    href: "/blogs",
-    cta: "Read Essay",
+      "Exploring why standardized English questionnaires miss subtle palate, texture, and preparation rituals in local consumer markets.",
+    href: "/blogs/sensory-testing-local-dialects-fmcg-formulation",
+    cta: "Read Full Essay",
   },
 ];
 
@@ -253,7 +253,7 @@ export default function Home() {
                 </div>
 
                 <h3 className="editorial-serif text-2xl sm:text-3xl font-semibold text-foreground leading-snug">
-                  <Link href="/blogs" className="hover:text-[#004B87] transition-colors">
+                  <Link href="/blogs/why-supermarket-audits-miss-african-retail" className="hover:text-[#004B87] transition-colors">
                     Why Supermarket Audits Miss Traditional African Retail: The Informal Duka Reality
                   </Link>
                 </h3>
@@ -265,7 +265,7 @@ export default function Home() {
 
               <div className="pt-2">
                 <Link
-                  href="/blogs"
+                  href="/blogs/why-supermarket-audits-miss-african-retail"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#004B87] hover:underline"
                 >
                   <span>Read Full Editorial Essay</span>

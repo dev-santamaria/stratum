@@ -137,7 +137,7 @@ export default function CookiePolicyPage() {
                   <p className="font-semibold">Stratum Research Ltd &mdash; Data Governance Desk</p>
                   <p>Email: <a href="mailto:privacy@stratumresearchltd.com" className="text-[#004B87] hover:underline">privacy@stratumresearchltd.com</a></p>
                   <p>General Inquiries: <a href="mailto:info@stratumresearchltd.com" className="text-[#004B87] hover:underline">info@stratumresearchltd.com</a></p>
-                  <p className="text-muted-foreground">Delta Corner Tower, Westlands, Nairobi, Kenya</p>
+                  <p className="text-muted-foreground">Nairobi, Kenya</p>
                 </div>
               </div>
             </div>

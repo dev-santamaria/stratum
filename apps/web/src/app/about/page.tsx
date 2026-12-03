@@ -125,8 +125,8 @@ export default function AboutPage() {
             </div>
             <dl className="space-y-3 text-sm border-t border-white/15 pt-4">
               <div className="flex justify-between gap-4">
-                <dt className="text-slate-300">Headquarters</dt>
-                <dd className="text-white font-medium text-right">Westlands, Nairobi, Kenya</dd>
+                <dt className="text-slate-300">Operations Base</dt>
+                <dd className="text-white font-medium text-right">Nairobi, Kenya</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-slate-300">Core Mandate</dt>

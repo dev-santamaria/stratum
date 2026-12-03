@@ -39,7 +39,7 @@ const HERO_SLIDES: HeroSlide[] = [
       "We combine ground-truth human fieldwork, public opinion polling, and vetted B2B commercial intermediation to help enterprises and investors navigate East Africa and emerging corridors.",
     image: "/images/landing-nairobi-skyline.jpg",
     alt: "Nairobi financial skyline overlooking East Africa commercial hub",
-    fieldNoteTitle: "Westlands Advisory Desk",
+    fieldNoteTitle: "Nairobi Advisory Desk",
     fieldNoteBody:
       "Direct scoping, bilateral NDA execution, and double-blind empirical research coordination across East Africa.",
     primaryCta: { label: "Commission a Study", href: "/contact?cta=COMMISSION_RESEARCH" },

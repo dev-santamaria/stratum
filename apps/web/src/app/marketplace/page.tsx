@@ -910,7 +910,7 @@ export default function MarketplacePage() {
                     <input
                       type="text"
                       required
-                      placeholder="Delivery Location (e.g., Westlands, Nairobi) *"
+                      placeholder="Delivery Location (e.g., Nairobi, Kenya) *"
                       value={buyerLocation}
                       onChange={(e) => setBuyerLocation(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-[2px] border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-[#004B87]"

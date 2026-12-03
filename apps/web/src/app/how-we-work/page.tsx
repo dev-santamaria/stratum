@@ -342,7 +342,7 @@ export default function HowWeWorkPage() {
                 </div>
 
                 <p className="text-[15px] text-slate-200 leading-relaxed">
-                  All five stages are coordinated through our Westlands, Nairobi desk—ensuring direct senior oversight, ethical fieldwork standards, and strict client confidentiality from scoping to final delivery.
+                  All five stages are coordinated by our Nairobi, Kenya research desk—ensuring direct senior oversight, ethical fieldwork standards, and strict client confidentiality from scoping to final delivery.
                 </p>
               </div>
 

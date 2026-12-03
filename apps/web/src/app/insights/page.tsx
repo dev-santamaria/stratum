@@ -1,93 +1,77 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { MobilePwaBar } from "@/components/navigation/mobile-pwa-bar";
-import { ResearchStudioWrapper } from "@/components/research/research-studio-wrapper";
 import { InstitutionalPageHeader } from "@/components/institutional/page-header";
+import { BLOG_POSTS } from "@/lib/blogs-data";
 import {
   FileText,
-  TrendingUp,
-  Sparkles,
   BookOpen,
+  Vote,
+  BarChart3,
   ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  Compass,
-  Building2,
+  Clock,
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Insights & Market Telemetry — Stratum Research Ltd",
+  title: "Insights Hub — Blogs, Research Briefs, Polls & Reports | Stratum",
   description:
-    "Explore research reports, subnational market telemetry, sample research briefs, and editorial perspectives from Stratum Research Ltd.",
+    "Explore Stratum's editorial blogs, concise research briefs, sample polls, and commissionable market reports.",
 };
 
-interface InsightCategory {
-  index: string;
-  id: string;
-  title: string;
-  description: string;
-  accent: string;
-  iconBg: string;
-  icon: React.ElementType;
-  ctaHref: string;
-  ctaLabel: string;
-}
-
-const INSIGHT_CATEGORIES: InsightCategory[] = [
+const INSIGHT_STREAMS = [
   {
     index: "01",
-    id: "reports",
-    title: "Primary Research Reports",
+    title: "Editorial Blogs",
     description:
-      "Structured sector studies, retail distribution audits, and category frameworks across East African trade corridors—evaluating price thresholds, shelf availability, and informal-trade velocity through primary fieldwork.",
-    accent: "border-t-[#002B49]",
-    iconBg: "bg-[#002B49] text-white",
-    icon: FileText,
-    ctaHref: "/reports",
-    ctaLabel: "Explore Research Reports",
-  },
-  {
-    index: "02",
-    id: "market-insights",
-    title: "Subnational Market Telemetry",
-    description:
-      "Field-anchored telemetry tracking merchant replenishment behavior, informal distributor markups, and consumer spending adjustments across urban and peri-urban trading hubs.",
-    accent: "border-t-[#167D3C]",
-    iconBg: "bg-[#167D3C] text-white",
-    icon: TrendingUp,
-    ctaHref: "/reports#telemetry-studio",
-    ctaLabel: "Open Telemetry Studio",
-  },
-  {
-    index: "03",
-    id: "consumer-pulse",
-    title: "Consumer Pulse & Polling",
-    description:
-      "Direct consumer intercepts, digital pulses, and double-blind sensory concept tests capturing household cash allocation, brand switching triggers, and pack-size elasticity.",
-    accent: "border-t-[#004B87]",
-    iconBg: "bg-[#004B87] text-white",
-    icon: Sparkles,
-    ctaHref: "/polls",
-    ctaLabel: "Visit Stratum Polls",
-  },
-  {
-    index: "04",
-    id: "perspectives",
-    title: "Editorial Dispatches & Essays",
-    description:
-      "Long-form essays and methodological perspectives from our Nairobi research desk covering traditional retail mechanics, ethical fieldwork governance, and cross-border trade structuring.",
+      "Full-length essays and field perspectives examining traditional retail, consumer behavior, sourcing, and enterprise strategy.",
     accent: "border-t-[#002B49]",
     iconBg: "bg-[#002B49] text-white",
     icon: BookOpen,
     ctaHref: "/blogs",
-    ctaLabel: "Read Editorial Essays",
+    ctaLabel: "Read Editorial Blogs",
+  },
+  {
+    index: "02",
+    title: "Research Briefs",
+    description:
+      "Concise executive teasers summarizing key commercial questions we investigate—with full briefs available on direct request.",
+    accent: "border-t-[#167D3C]",
+    iconBg: "bg-[#167D3C] text-white",
+    icon: FileText,
+    ctaHref: "/research-briefs",
+    ctaLabel: "Browse Research Briefs",
+  },
+  {
+    index: "03",
+    title: "Research Reports",
+    description:
+      "Decision-ready custom reports, sector studies, and market-entry dossiers built around clear methodology and clean data.",
+    accent: "border-t-[#004B87]",
+    iconBg: "bg-[#004B87] text-white",
+    icon: BarChart3,
+    ctaHref: "/reports",
+    ctaLabel: "Explore Reports",
+  },
+  {
+    index: "04",
+    title: "Stratum Polls",
+    description:
+      "Learn how Stratum runs online and field-assisted polls, and try our interactive sample poll demonstrations.",
+    accent: "border-t-[#002B49]",
+    iconBg: "bg-[#002B49] text-white",
+    icon: Vote,
+    ctaHref: "/polls",
+    ctaLabel: "Visit Stratum Polls",
   },
 ];
 
 export default function InsightsPage() {
+  const latestPosts = BLOG_POSTS.slice(0, 3);
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-[#002B49] selection:text-white pb-16 sm:pb-0">
       <Navbar />
@@ -96,135 +80,76 @@ export default function InsightsPage() {
         variant="navy"
         editorialSerif
         backgroundImage="/images/landing-kiosk.jpg"
-        breadcrumbs={[{ label: "Insights & Research" }]}
-        eyebrow="Stratum Research Library"
-        title="Market Insights, Empirical Telemetry & Research Briefs"
-        description="Explore research reports, sample study blueprints, public pulses, and editorial essays from the Stratum Nairobi desk—built on transparent research design and disciplined primary methodology."
+        breadcrumbs={[{ label: "Insights" }]}
+        eyebrow="Stratum Publications & Research"
+        title="Insights, Blogs, Research Briefs & Reports"
+        description="Everything published by the Stratum research team in one organized hub—read full essays, scan concise research briefs, test sample polls, or commission a custom report."
         actions={
           <>
             <Link
-              href="/contact?cta=COMMISSION_RESEARCH"
+              href="/blogs"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
             >
-              <span>Commission a Study</span>
+              <span>Read Editorial Blogs</span>
               <ArrowRight className="size-4" />
             </Link>
             <Link
               href="/research-briefs"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
             >
-              <FileText className="size-4" />
               <span>Research Briefs</span>
             </Link>
             <Link
               href="/reports"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/25 hover:bg-white/10 text-slate-100 text-sm font-medium transition-colors"
             >
-              <span>Research Reports</span>
-            </Link>
-            <Link
-              href="/blogs"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/25 hover:bg-white/10 text-slate-100 text-sm font-medium transition-colors"
-            >
-              <BookOpen className="size-4" />
-              <span>Editorial Blogs</span>
+              <span>Reports</span>
             </Link>
           </>
         }
       />
 
-      {/* Methodological Standards Strip */}
-      <section className="py-8 border-b border-border bg-[#F4F7FA] dark:bg-card/40">
-        <div className="institutional-container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 border border-border bg-background space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.1em] text-muted-foreground">
-                <span>Methodology</span>
-                <CheckCircle2 className="size-4 text-[#004B87]" />
-              </div>
-              <div className="text-lg font-semibold text-foreground">Primary-First</div>
-              <p className="text-sm text-muted-foreground">Field-anchored evidence over desk extrapolation</p>
-            </div>
-
-            <div className="p-5 border border-border bg-background space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.1em] text-muted-foreground">
-                <span>Statistical Rigor</span>
-                <ShieldCheck className="size-4 text-[#167D3C]" />
-              </div>
-              <div className="text-lg font-semibold text-foreground tabular-nums">95% CI Standard</div>
-              <p className="text-sm text-muted-foreground">Power-calibrated sample design per study</p>
-            </div>
-
-            <div className="p-5 border border-border bg-background space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.1em] text-muted-foreground">
-                <span>Spatial Audits</span>
-                <Compass className="size-4 text-[#004B87]" />
-              </div>
-              <div className="text-lg font-semibold text-foreground">GPS Verified</div>
-              <p className="text-sm text-muted-foreground">Geofenced subnational outlet verification</p>
-            </div>
-
-            <div className="p-5 border border-border bg-background space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.1em] text-muted-foreground">
-                <span>Governance</span>
-                <Building2 className="size-4 text-[#002B49] dark:text-sky-300" />
-              </div>
-              <div className="text-lg font-semibold text-foreground">Nairobi HQ</div>
-              <p className="text-sm text-muted-foreground">Structured internal quality &amp; privacy review</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Four Core Insight Categories */}
+      {/* Four Clear Publication Streams */}
       <section className="py-16 sm:py-24 border-b border-border bg-background">
         <div className="institutional-container space-y-10">
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-2xl space-y-2.5">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
-              Publication Channels
+              Explore by Format
             </span>
             <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
-              Research Categories &amp; Telemetry Streams
+              Four Ways to Engage With Our Research
             </h2>
-            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
-              Navigate our public essays, structured research dossiers, polling pulses, and interactive data previews.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {INSIGHT_CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {INSIGHT_STREAMS.map((stream) => {
+              const Icon = stream.icon;
               return (
                 <div
-                  key={cat.id}
-                  className={`bg-card border border-border border-t-[3px] ${cat.accent} p-7 flex flex-col justify-between space-y-6 hover:border-[#004B87] transition-colors`}
+                  key={stream.title}
+                  className={`bg-card border border-border border-t-[3px] ${stream.accent} p-7 flex flex-col justify-between space-y-6 hover:border-[#004B87] transition-colors`}
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between border-b border-border pb-4">
-                      <div className={`size-10 flex items-center justify-center ${cat.iconBg}`}>
+                      <div className={`size-10 flex items-center justify-center ${stream.iconBg}`}>
                         <Icon className="size-5" />
                       </div>
                       <span className="font-mono text-xs font-semibold text-muted-foreground">
-                        {cat.index}
+                        {stream.index}
                       </span>
                     </div>
-
-                    <div className="space-y-2">
-                      <h3 className="text-lg font-semibold tracking-tight text-foreground">
-                        {cat.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {cat.description}
-                      </p>
-                    </div>
+                    <h3 className="text-lg font-semibold text-foreground">{stream.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {stream.description}
+                    </p>
                   </div>
 
                   <div className="pt-4 border-t border-border">
                     <Link
-                      href={cat.ctaHref}
+                      href={stream.ctaHref}
                       className="inline-flex items-center justify-between w-full text-sm font-semibold text-[#004B87] hover:text-[#002B49] dark:text-sky-300 transition-colors"
                     >
-                      <span>{cat.ctaLabel}</span>
+                      <span>{stream.ctaLabel}</span>
                       <ArrowRight className="size-4" />
                     </Link>
                   </div>
@@ -235,62 +160,103 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      {/* Interactive Telemetry Studio */}
-      <section id="published-surveys" className="py-16 sm:py-24 border-b border-border bg-[#F4F7FA] dark:bg-card/40 scroll-mt-24">
-        <div className="institutional-container space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-5">
-            <div className="space-y-2 max-w-2xl">
+      {/* Latest Editorial Essays Preview */}
+      <section className="py-16 sm:py-24 border-b border-border bg-[#F4F7FA] dark:bg-card/40">
+        <div className="institutional-container space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
+            <div className="space-y-2">
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#167D3C]">
-                Interactive Research Studio
+                Recent Publications
               </span>
               <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
-                Empirical Survey &amp; Telemetry Explorer
+                Latest Editorial Essays
               </h2>
-              <p className="text-[15px] text-muted-foreground leading-relaxed">
-                Preview how Stratum structures cross-sectional distributions, trade corridor comparisons, and methodology outputs for client engagements.
-              </p>
             </div>
-            <div className="text-xs font-mono text-muted-foreground bg-background px-3.5 py-2 border border-border shrink-0">
-              Protocol: Double-Blind &middot; 95% CI Target
-            </div>
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#004B87] hover:underline shrink-0"
+            >
+              <span>View All Blogs</span>
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
 
-          <div className="border border-border bg-background p-5 sm:p-8">
-            <ResearchStudioWrapper />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {latestPosts.map((post) => (
+              <article
+                key={post.id}
+                className="bg-background border border-border hover:border-[#004B87] transition-colors flex flex-col justify-between group"
+              >
+                <div>
+                  <Link
+                    href={`/blogs/${post.slug}`}
+                    className="relative aspect-[16/10] w-full block bg-[#002B49] border-b border-border overflow-hidden"
+                  >
+                    <Image
+                      src={post.image}
+                      alt={post.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                  </Link>
+                  <div className="p-6 space-y-3">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span className="font-semibold uppercase tracking-[0.1em] text-[#004B87]">
+                        {post.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                        <Clock className="size-3" />
+                        {post.readMinutes} min
+                      </span>
+                    </div>
+                    <Link href={`/blogs/${post.slug}`} className="block">
+                      <h3 className="editorial-serif text-xl font-semibold text-foreground leading-snug group-hover:text-[#004B87] transition-colors">
+                        {post.title}
+                      </h3>
+                    </Link>
+                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                      {post.summary}
+                    </p>
+                  </div>
+                </div>
+                <div className="px-6 py-4 border-t border-border flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground">{post.date}</span>
+                  <Link
+                    href={`/blogs/${post.slug}`}
+                    className="inline-flex items-center gap-1 font-semibold text-[#004B87] hover:underline"
+                  >
+                    <span>Read Full Essay</span>
+                    <ArrowRight className="size-3.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-16 sm:py-20 bg-[#002B49] text-white border-b border-[#12466E]">
+      <section className="py-16 bg-[#002B49] text-white border-b border-[#12466E]">
         <div className="institutional-container flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="max-w-2xl space-y-3">
+          <div className="max-w-2xl space-y-2.5">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-200">
-              Bespoke Research Desk
+              Custom Market Research
             </span>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-              Commission a Custom Market Study or Scoping Memo
+              Commission a Study Tailored to Your Organization
             </h2>
-            <p className="text-[15px] sm:text-base text-slate-200 leading-relaxed">
-              Need proprietary primary data or subnational telemetry for your category? Speak with our Nairobi research desk under a mutual NDA.
+            <p className="text-[15px] text-slate-200 leading-relaxed">
+              Need proprietary primary data or a detailed brief on your target sector? Connect directly with our team in Nairobi, Kenya.
             </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
-            <Link
-              href="/contact?cta=COMMISSION_RESEARCH"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
-            >
-              <span>Commission a Study</span>
-              <ArrowRight className="size-4" />
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition-colors"
-            >
-              <span>Explore All Services</span>
-            </Link>
-          </div>
+          <Link
+            href="/contact?cta=COMMISSION_RESEARCH"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors shrink-0"
+          >
+            <span>Commission a Study</span>
+            <ArrowRight className="size-4" />
+          </Link>
         </div>
       </section>
 

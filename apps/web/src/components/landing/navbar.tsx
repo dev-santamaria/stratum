@@ -427,7 +427,7 @@ export function Navbar() {
                 Built on empirical rigor, ethics governance, and direct market presence.
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Headquartered in Westlands, Nairobi, Stratum combines primary human fieldwork with modern data infrastructure.
+                Based in Nairobi, Kenya, Stratum combines primary human fieldwork with modern data infrastructure.
               </p>
             </div>
 

@@ -62,9 +62,9 @@ export default function ContactPage() {
         variant="navy"
         backgroundImage="/images/landing-nairobi-skyline.jpg"
         breadcrumbs={[{ label: "Contact Us" }]}
-        eyebrow="Nairobi Headquarters • Client Desk"
+        eyebrow="Nairobi, Kenya • Client Advisory Desk"
         title="Start a Conversation With Stratum"
-        description="Commission a market study, discuss business intermediation, apply to sell on Stratum Marketplace, or speak directly with our advisory team in Westlands, Nairobi."
+        description="Commission a market study, discuss business intermediation, apply to sell on Stratum Marketplace, or connect directly with our team based in Nairobi, Kenya."
         actions={
           <>
             <a
@@ -173,17 +173,17 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Channel 3: Physical Office */}
+            {/* Channel 3: Operations Base */}
             <div className="bg-background border border-border border-t-[3px] border-t-[#167D3C] p-6 flex flex-col justify-between space-y-5">
               <div className="space-y-2">
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#167D3C] block">
-                  Nairobi Headquarters
+                  Operations Base
                 </span>
                 <div className="text-lg font-semibold text-foreground">
-                  Delta Corner Tower, Westlands
+                  Nairobi, Kenya
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Nairobi, Kenya &mdash; In-person executive briefings available by appointment.
+                  Remote-first advisory &amp; field operations across Kenya and East Africa. Virtual consultations available globally.
                 </p>
               </div>
               <div className="pt-2 border-t border-border flex items-center gap-2 text-xs font-mono text-muted-foreground">

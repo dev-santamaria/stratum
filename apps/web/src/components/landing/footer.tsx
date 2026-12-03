@@ -83,7 +83,7 @@ export function Footer() {
             <div className="space-y-2.5 text-sm text-slate-300 pt-1">
               <div className="flex items-center gap-2.5">
                 <MapPin className="size-4 text-[#22C55E] shrink-0" />
-                <span>Westlands, Nairobi, Kenya</span>
+                <span>Nairobi, Kenya</span>
               </div>
               <a
                 href="mailto:info@stratumresearchltd.com"

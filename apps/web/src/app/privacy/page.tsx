@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Commitment to Data Sovereignty &amp; Ethics</h2>
               <p>
-                Stratum Research Ltd (&quot;Stratum&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), headquartered in Westlands, Nairobi, Kenya, operates market research, polling, digital commerce, and business intermediation services. We are committed to protecting the privacy, dignity, and legal rights of survey respondents, field fellows, marketplace users, and institutional clients.
+                Stratum Research Ltd (&quot;Stratum&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), based in Nairobi, Kenya, operates market research, polling, digital commerce, and business intermediation services. We are committed to protecting the privacy, dignity, and legal rights of survey respondents, field fellows, marketplace users, and institutional clients.
               </p>
               <p>
                 Our data processing practices are guided by applicable national and international data protection laws and recognized research ethics principles—prioritizing informed consent, data minimization, and secure handling across all engagements.
@@ -111,7 +111,7 @@ export default function PrivacyPage() {
               <div className="font-mono text-xs text-foreground space-y-1.5 bg-background p-4 border border-border">
                 <div>Email: <a href="mailto:privacy@stratumresearchltd.com" className="text-[#004B87] hover:underline">privacy@stratumresearchltd.com</a></div>
                 <div>General Desk: <a href="mailto:info@stratumresearchltd.com" className="text-[#004B87] hover:underline">info@stratumresearchltd.com</a></div>
-                <div>Headquarters: Delta Corner Tower, Westlands, Nairobi, Kenya</div>
+                <div>Location: Nairobi, Kenya</div>
               </div>
             </section>
           </div>

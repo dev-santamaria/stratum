@@ -1,170 +1,197 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { MobilePwaBar } from "@/components/navigation/mobile-pwa-bar";
 import { InstitutionalPageHeader } from "@/components/institutional/page-header";
-import { ResearchStudioWrapper } from "@/components/research/research-studio-wrapper";
 import {
   ArrowRight,
+  BarChart3,
   CheckCircle2,
-  Globe2,
-  Search,
+  Compass,
+  FileSpreadsheet,
+  FileText,
+  LayoutGrid,
+  List,
   Phone,
+  Search,
+  Users2,
 } from "lucide-react";
 
-interface ReportItem {
+type ReportCategory = "ALL" | "RETAIL" | "FINTECH" | "TRADE" | "HEALTHCARE" | "ENERGY";
+
+interface ReportScope {
   id: string;
   code: string;
-  title: string;
+  category: Exclude<ReportCategory, "ALL">;
   sector: string;
-  corridor: string;
-  corridorFilter: "ALL" | "EAST_AFRICA" | "WEST_AFRICA" | "SOUTHERN_AFRICA" | "ASIA_AFRICA";
-  classification: string;
-  methodology: string;
-  executiveSummary: string;
-  focusAreas: string[];
-  availability: string;
+  region: string;
+  type: string;
+  title: string;
+  summary: string;
+  included: string[];
 }
 
-const REPORTS: ReportItem[] = [
+const REPORT_TYPES = [
+  {
+    index: "01",
+    title: "Custom Commissioned Reports",
+    icon: Compass,
+    description:
+      "Built exclusively for your organization to answer a specific commercial question—such as pricing, brand positioning, or customer satisfaction.",
+  },
+  {
+    index: "02",
+    title: "Sector & Market Studies",
+    icon: BarChart3,
+    description:
+      "Structured studies examining competition, demand drivers, and retail or B2B distribution dynamics across key East African industries.",
+  },
+  {
+    index: "03",
+    title: "Market-Entry & Feasibility Dossiers",
+    icon: FileText,
+    description:
+      "Practical groundwork evaluating local channels, regulatory steps, and partner readiness before launching a product or entering a new region.",
+  },
+];
+
+const REPORT_CATALOG: ReportScope[] = [
   {
     id: "rep-01",
-    code: "REP-FMCG-26",
-    title: "East Africa FMCG & Informal Retail Price Velocity Study",
-    sector: "Consumer Goods & Informal Retail",
-    corridor: "East Africa Corridor",
-    corridorFilter: "EAST_AFRICA",
-    classification: "Sector Research Blueprint",
-    methodology: "GPS-geofenced retail kiosk census, weekly price sweeps, and wholesale margin triangulation",
-    executiveSummary:
-      "Structured empirical study framework auditing traditional neighborhood dukas, informal kiosks, and open-air markets to evaluate off-shelf availability, price resistance thresholds, and single-coin SKU velocity.",
-    focusAreas: [
-      "Traditional duka vs. modern retail share decomposition",
-      "Subnational price dispersion between coastal ports and inland towns",
-      "Cold-chain and replenishment working-capital velocity modeling",
+    code: "STR-RPT-01",
+    category: "RETAIL",
+    sector: "Consumer Goods & Retail",
+    region: "Kenya & East Africa",
+    type: "Sector Study Scope",
+    title: "Informal Retail & Neighborhood Duka Distribution Study",
+    summary:
+      "Examines how everyday consumer goods move through neighborhood dukas and open-air kiosks—covering pack-size velocity, shelf availability, and wholesale margins.",
+    included: [
+      "Traditional vs. modern retail channel overview",
+      "Retail pricing & pack-size sensitivity breakdown",
+      "Actionable distribution recommendations",
     ],
-    availability: "Available for Custom Commissioning & Licensing",
   },
   {
     id: "rep-02",
-    code: "REP-FIN-26",
-    title: "East Africa Mobile Money & Household Purchasing Telemetry",
-    sector: "Financial Telemetry & Payments",
-    corridor: "East Africa (Nairobi & Northern Corridor)",
-    corridorFilter: "EAST_AFRICA",
-    classification: "Telemetry Framework",
-    methodology: "Longitudinal household expenditure tracking combined with merchant POS & mobile-money intercepts",
-    executiveSummary:
-      "Examines the interaction between mobile money liquidity, merchant tap-to-pay adoption, digital micro-credit, and daily FMCG basket allocation across Kenya, Tanzania, Uganda, and Rwanda.",
-    focusAreas: [
-      "Peri-urban and urban merchant cashless acceptance drivers",
-      "Basket-size elasticity under mobile liquidity vs. physical cash",
-      "Cross-border payment friction along the Northern Corridor",
+    code: "STR-RPT-02",
+    category: "FINTECH",
+    sector: "Financial Services & Payments",
+    region: "Kenya Urban & Peri-Urban",
+    type: "Sector Study Scope",
+    title: "Mobile Money & Small-Merchant Payment Behavior Study",
+    summary:
+      "Evaluates everyday payment preferences across consumers and small merchants, comparing cash usage, mobile money fees, and digital credit adoption.",
+    included: [
+      "Merchant digital payment acceptance factors",
+      "Shopper behavior on low-value daily purchases",
+      "Product design & onboarding takeaways",
     ],
-    availability: "Available for Custom Commissioning & Licensing",
   },
   {
     id: "rep-03",
-    code: "REP-ENV-26",
-    title: "Urban E-Waste & Circular Hardware Disposal Study",
-    sector: "Circular Economy & Hardware",
-    corridor: "East & Regional Urban Hubs",
-    corridorFilter: "EAST_AFRICA",
-    classification: "Empirical Study Scope",
-    methodology: "Field intercepts across electronics repair clusters, waste aggregators, and urban retail markets",
-    executiveSummary:
-      "Investigates consumer awareness of lithium-ion battery hazards, informal smartphone repair ecosystems, and the commercial viability of deposit-return and trade-in voucher programs.",
-    focusAreas: [
-      "Consumer e-waste literacy and disposal behavior baselines",
-      "Proximity gaps in authorized municipal drop-off infrastructure",
-      "Economic incentive modeling for mobile-money trade-in vouchers",
+    code: "STR-RPT-03",
+    category: "TRADE",
+    sector: "Cross-Border Trade & Sourcing",
+    region: "East Africa Trade Corridors",
+    type: "Feasibility Dossier",
+    title: "Regional Distribution & Cross-Border Sourcing Playbook",
+    summary:
+      "A practical reference for importers and regional brands evaluating distributor capability, supplier vetting checklists, and route-to-market cost structures.",
+    included: [
+      "Counterparty & supplier verification framework",
+      "Channel margin & landed-cost structure review",
+      "Key regulatory & logistics checkpoints",
     ],
-    availability: "Available for Custom Commissioning & Licensing",
   },
   {
     id: "rep-04",
-    code: "REP-TRD-26",
-    title: "Asia-Africa Bilateral Sourcing & Distributor Due Diligence Dossier",
-    sector: "Bilateral Trade & Sourcing",
-    corridor: "Asia-Africa Trade Desk",
-    corridorFilter: "ASIA_AFRICA",
-    classification: "Deal Room Dossier",
-    methodology: "Supplier verification checklists, port customs workflow reviews, and Tier-1 warehouse audits",
-    executiveSummary:
-      "Strategic commercial guide for African importers and Asian exporters covering direct factory verification, AfCFTA tariff roadmaps, and escrow-protected Deal Room structuring.",
-    focusAreas: [
-      "Pre-shipment factory quality verification protocols",
-      "Port clearance and inland transit bottleneck benchmarking",
-      "Counterparty vetting and milestone escrow frameworks",
+    code: "STR-RPT-04",
+    category: "HEALTHCARE",
+    sector: "Healthcare & Pharmaceuticals",
+    region: "Kenya & Regional",
+    type: "Sector Study Scope",
+    title: "Pharmacy Procurement & Healthcare Supply Chain Report",
+    summary:
+      "Assesses medicine availability, independent pharmacy ordering patterns, and cold-chain handling gaps across urban and upcountry clinics.",
+    included: [
+      "Clinic & pharmacy supplier selection drivers",
+      "Stockout patterns & substitution behavior",
+      "Cold-chain reliability & distribution findings",
     ],
-    availability: "Available for Deal Room Clients",
   },
   {
     id: "rep-05",
-    code: "REP-HLT-26",
-    title: "Pharmaceutical Cold-Chain Integrity & Distribution Study",
-    sector: "Healthcare & Pharmaceuticals",
-    corridor: "Asia-Africa Corridor (India to East Africa)",
-    corridorFilter: "ASIA_AFRICA",
-    classification: "Specialized Study Scope",
-    methodology: "IoT thermal logger audits, regulatory filing harmonization reviews, and pharmacy interviews",
-    executiveSummary:
-      "Maps generic essential medicine supply chains from manufacturing hubs to inland healthcare warehouses, identifying thermal excursion vulnerabilities and authentication protocols.",
-    focusAreas: [
-      "Thermal excursion risk mapping along port-to-interior routes",
-      "Packaging authentication and anti-counterfeit verification",
-      "Regional regulatory approval harmonization across EAC, ECOWAS, and SADC",
+    code: "STR-RPT-05",
+    category: "ENERGY",
+    sector: "Clean Energy & Sustainability",
+    region: "East Africa",
+    type: "Feasibility Dossier",
+    title: "Off-Grid Solar Adoption & Urban E-Waste Readiness Study",
+    summary:
+      "Analyzes household and small-business demand for solar lighting kits alongside consumer attitudes toward safe battery and electronics recycling.",
+    included: [
+      "Willingness-to-pay for solar home & shop kits",
+      "Informal repair & battery disposal behaviors",
+      "Commercial trade-in & collection models",
     ],
-    availability: "Available for Custom Commissioning",
+  },
+];
+
+const DELIVERABLES_INCLUDED = [
+  {
+    title: "Executive Summary Deck",
+    description: "Clear visual slides highlighting key findings and strategic recommendations for leadership.",
+    icon: FileText,
   },
   {
-    id: "rep-06",
-    code: "REP-SNS-26",
-    title: "Vernacular Sensory & Formulation Testing Benchmark",
-    sector: "Food Formulation & Beverages",
-    corridor: "East & West Africa Corridors",
-    corridorFilter: "WEST_AFRICA",
-    classification: "Sensory Methodology",
-    methodology: "Central-location blind taste booths, mother-tongue depth interviews, and climate shelf stress tests",
-    executiveSummary:
-      "Demonstrates how vernacular sensory moderation uncovers palate, sweetness, mouthfeel, and preparation-ritual nuances missed by standardized English questionnaires.",
-    focusAreas: [
-      "Flavor and sweetness calibration across socio-economic tiers",
-      "Packaging durability under tropical heat and humidity",
-      "Repeat-purchase intent validation prior to commercial launch",
-    ],
-    availability: "Available for Custom Commissioning",
+    title: "Clean Supporting Data",
+    description: "Structured summary tables and spreadsheets (Excel/CSV) backing every chart in the report.",
+    icon: FileSpreadsheet,
+  },
+  {
+    title: "Methodology Appendix",
+    description: "Transparent explanation of sample framing, field locations, and data cleaning steps.",
+    icon: CheckCircle2,
+  },
+  {
+    title: "Team Walkthrough Session",
+    description: "An online debrief with our Nairobi analysts to answer questions and discuss next steps.",
+    icon: Users2,
   },
 ];
 
 export default function ReportsPage() {
-  const [selectedCorridor, setSelectedCorridor] = useState<string>("ALL");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [activeCategory, setActiveCategory] = useState<ReportCategory>("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
-  const filteredReports = REPORTS.filter((rep) => {
-    const matchesCorridor =
-      selectedCorridor === "ALL" || rep.corridorFilter === selectedCorridor;
-    const matchesSearch =
-      searchQuery === "" ||
-      rep.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      rep.sector.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      rep.corridor.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      rep.executiveSummary.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCorridor && matchesSearch;
-  });
+  const filteredReports = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return REPORT_CATALOG.filter((rep) => {
+      const matchesCat = activeCategory === "ALL" || rep.category === activeCategory;
+      const matchesSearch =
+        !q ||
+        rep.title.toLowerCase().includes(q) ||
+        rep.summary.toLowerCase().includes(q) ||
+        rep.sector.toLowerCase().includes(q) ||
+        rep.code.toLowerCase().includes(q);
+      return matchesCat && matchesSearch;
+    });
+  }, [activeCategory, searchQuery]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground pb-16 sm:pb-0">
+    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-[#002B49] selection:text-white pb-16 sm:pb-0">
       <Navbar />
 
       <InstitutionalPageHeader
         backgroundImage="/images/landing-skyline.jpg"
-        eyebrow="Stratum Research Reports & Sector Dossiers"
-        title="Empirical Market Studies & Sector Research Architectures"
-        description="Explore Stratum's structured sector dossiers, telemetry frameworks, and bespoke study architectures across East Africa and South-South commercial corridors."
+        eyebrow="Stratum Research Reports"
+        title="Clear, Decision-Ready Market Reports"
+        description="Explore the types of research reports Stratum produces across East African sectors—or commission a custom study tailored directly to your business question."
         breadcrumbs={[
           { label: "Insights", href: "/insights" },
           { label: "Research Reports" },
@@ -174,173 +201,294 @@ export default function ReportsPage() {
           <>
             <Link
               href="/contact?cta=COMMISSION_RESEARCH"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-white text-[#002B49] hover:bg-slate-100 text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white text-sm font-semibold transition-colors"
             >
-              <span>Commission a Study</span>
+              <span>Commission a Custom Report</span>
               <ArrowRight className="size-4" />
             </Link>
             <a
-              href="#dossiers-directory"
-              className="inline-flex items-center gap-2 px-5 py-3 border border-white/35 text-white hover:bg-white/10 text-sm font-medium transition-colors"
+              href="#reports-directory"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
             >
-              <span>Browse Sector Studies</span>
+              <span>Browse Study Scopes</span>
             </a>
           </>
         }
       />
 
-      {/* Interactive Telemetry Studio */}
-      <section className="py-14 lg:py-20 bg-[#F4F7FA] dark:bg-card/40 border-b border-border scroll-mt-20" id="telemetry-studio">
-        <div className="institutional-container space-y-6">
-          <div className="space-y-1.5 border-b border-border pb-4">
+      {/* 1. Simple 3-Column Explainer: Types of Reports */}
+      <section className="py-14 sm:py-18 bg-[#F4F7FA] dark:bg-card/40 border-b border-border">
+        <div className="institutional-container space-y-8">
+          <div className="max-w-2xl space-y-2">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
-              Interactive Data Preview
+              How Our Reports Work
             </span>
             <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
-              Empirical Telemetry Explorer
+              Three Report Formats Built for Clarity
             </h2>
           </div>
 
-          <div className="border border-border bg-card p-5 sm:p-8">
-            <ResearchStudioWrapper />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {REPORT_TYPES.map((rt) => {
+              const Icon = rt.icon;
+              return (
+                <div
+                  key={rt.index}
+                  className="bg-background border border-border border-t-[3px] border-t-[#002B49] p-6 sm:p-7 space-y-3.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="size-9 bg-[#002B49] text-white flex items-center justify-center">
+                      <Icon className="size-4.5" />
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-muted-foreground">
+                      {rt.index}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground">{rt.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {rt.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Dossiers Directory */}
-      <section className="py-16 lg:py-20 bg-background border-b border-border scroll-mt-20" id="dossiers-directory">
-        <div className="institutional-container space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-border pb-6">
-            <div className="space-y-1.5">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
-                Studies &amp; Dossiers Directory
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
-                Showing {filteredReports.length} Research Studies &amp; Blueprints
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="relative">
-                <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Search studies or sectors..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 pr-4 py-2 border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-[#004B87] w-60 sm:w-64"
-                />
+      {/* 2. Clean, Easy-to-Scan Reports Directory */}
+      <section id="reports-directory" className="py-16 sm:py-24 bg-background border-b border-border scroll-mt-24 flex-1">
+        <div className="institutional-container space-y-8">
+          <div className="space-y-4 border-b border-border pb-6">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
+                  Available Report Scopes
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+                  Sector Studies &amp; Commissionable Reports ({filteredReports.length})
+                </h2>
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  { id: "ALL", label: "All" },
-                  { id: "EAST_AFRICA", label: "East Africa" },
-                  { id: "WEST_AFRICA", label: "West Africa" },
-                  { id: "ASIA_AFRICA", label: "Asia-Africa" },
-                ].map((corridor) => (
+              <div className="flex items-center gap-3">
+                <div className="relative flex-1 sm:w-64">
+                  <Search className="size-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    placeholder="Search reports or sector..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-9 pr-4 py-2 rounded-[2px] border border-border bg-background text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-[#004B87]"
+                  />
+                </div>
+
+                <div className="inline-flex border border-border bg-background rounded-[2px] overflow-hidden shrink-0">
                   <button
-                    key={corridor.id}
                     type="button"
-                    onClick={() => setSelectedCorridor(corridor.id)}
-                    className={`px-3.5 py-2 text-xs font-semibold border transition-colors cursor-pointer ${
-                      selectedCorridor === corridor.id
-                        ? "bg-[#002B49] text-white border-[#002B49]"
-                        : "bg-card text-foreground border-border hover:border-[#004B87]"
+                    onClick={() => setViewMode("grid")}
+                    className={`px-3 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
+                      viewMode === "grid"
+                        ? "bg-[#002B49] text-white"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    {corridor.label}
+                    <LayoutGrid className="size-3.5" />
+                    <span className="hidden sm:inline">Grid</span>
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("list")}
+                    className={`px-3 py-2 text-xs font-semibold border-l border-border inline-flex items-center gap-1.5 cursor-pointer ${
+                      viewMode === "list"
+                        ? "bg-[#002B49] text-white"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <List className="size-3.5" />
+                    <span className="hidden sm:inline">List</span>
+                  </button>
+                </div>
               </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: "ALL", label: "All Sectors" },
+                { id: "RETAIL", label: "Consumer & Retail" },
+                { id: "FINTECH", label: "Financial Services" },
+                { id: "TRADE", label: "Cross-Border Trade" },
+                { id: "HEALTHCARE", label: "Healthcare" },
+                { id: "ENERGY", label: "Clean Energy" },
+              ].map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id as ReportCategory)}
+                  className={`px-3.5 py-1.5 rounded-[2px] text-xs font-semibold border transition-colors cursor-pointer ${
+                    activeCategory === cat.id
+                      ? "bg-[#002B49] text-white border-[#002B49]"
+                      : "bg-background text-foreground border-border hover:border-[#004B87]"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {filteredReports.map((rep) => (
-              <article
-                key={rep.id}
-                className="p-7 sm:p-8 border border-border border-t-[3px] border-t-[#002B49] bg-card stratum-card-hover flex flex-col justify-between space-y-6"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-border pb-3.5 text-xs">
-                    <span className="font-mono font-semibold text-[#004B87]">{rep.code}</span>
-                    <span className="font-semibold uppercase tracking-wider text-[#167D3C]">
-                      {rep.classification}
-                    </span>
+          {viewMode === "grid" ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredReports.map((rep) => (
+                <article
+                  key={rep.id}
+                  className="border border-border border-t-[3px] border-t-[#004B87] bg-card p-7 flex flex-col justify-between space-y-6 hover:border-[#002B49] transition-colors"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between text-xs border-b border-border pb-3">
+                      <span className="font-mono font-semibold text-[#004B87]">{rep.code}</span>
+                      <span className="text-muted-foreground">{rep.type}</span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#167D3C]">
+                        {rep.sector} &middot; {rep.region}
+                      </span>
+                      <h3 className="editorial-serif text-xl font-semibold text-foreground leading-snug">
+                        {rep.title}
+                      </h3>
+                    </div>
+
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {rep.summary}
+                    </p>
+
+                    <div className="space-y-2 pt-2 border-t border-border">
+                      <span className="text-xs font-semibold uppercase tracking-[0.1em] text-foreground block">
+                        What&apos;s Covered
+                      </span>
+                      <ul className="space-y-1.5">
+                        {rep.included.map((item) => (
+                          <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <CheckCircle2 className="size-4 text-[#167D3C] shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
-                  <h3 className="editorial-serif text-xl sm:text-2xl font-semibold text-foreground leading-snug">
-                    {rep.title}
-                  </h3>
-
-                  <div className="text-xs font-medium text-muted-foreground flex items-center gap-2">
-                    <Globe2 className="size-3.5 text-[#004B87] shrink-0" />
-                    <span>{rep.corridor} &bull; {rep.sector}</span>
+                  <div className="pt-4 border-t border-border">
+                    <Link
+                      href={`/contact?cta=REQUEST_INTELLIGENCE&report=${encodeURIComponent(
+                        `${rep.code}: ${rep.title}`
+                      )}`}
+                      className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white text-sm font-semibold transition-colors"
+                    >
+                      <span>Request Report / Scope</span>
+                      <ArrowRight className="size-4" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {filteredReports.map((rep) => (
+                <article
+                  key={rep.id}
+                  className="border border-border border-l-4 border-l-[#002B49] bg-card p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:border-[#004B87] transition-colors"
+                >
+                  <div className="space-y-2.5 max-w-3xl">
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                      <span className="font-mono font-semibold text-[#004B87]">{rep.code}</span>
+                      <span className="text-border">|</span>
+                      <span className="font-semibold text-[#167D3C]">{rep.sector}</span>
+                      <span className="text-border">|</span>
+                      <span className="text-muted-foreground">{rep.region}</span>
+                      <span className="text-border">|</span>
+                      <span className="text-muted-foreground">{rep.type}</span>
+                    </div>
+                    <h3 className="editorial-serif text-xl font-semibold text-foreground">
+                      {rep.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {rep.summary}
+                    </p>
                   </div>
 
-                  <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
-                    {rep.executiveSummary}
-                  </p>
-
-                  <div className="space-y-2 pt-3 border-t border-border">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
-                      Core Analytical Scope
-                    </span>
-                    {rep.focusAreas.map((area) => (
-                      <div key={area} className="flex items-start gap-2.5 text-sm text-foreground">
-                        <CheckCircle2 className="size-4 text-[#167D3C] shrink-0 mt-0.5" />
-                        <span className="leading-snug">{area}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs text-muted-foreground">{rep.availability}</span>
                   <Link
-                    href={`/contact?cta=COMMISSION_RESEARCH&report=${rep.code}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#002B49] hover:bg-[#004B87] text-white text-sm font-medium transition-colors"
+                    href={`/contact?cta=REQUEST_INTELLIGENCE&report=${encodeURIComponent(
+                      `${rep.code}: ${rep.title}`
+                    )}`}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white text-sm font-semibold transition-colors shrink-0"
                   >
-                    <span>Request Dossier</span>
+                    <span>Request Report</span>
                     <ArrowRight className="size-4" />
                   </Link>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 3. What Every Report Includes */}
+      <section className="py-14 sm:py-20 bg-[#F4F7FA] dark:bg-card/40 border-b border-border">
+        <div className="institutional-container space-y-8">
+          <div className="max-w-2xl space-y-2">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#167D3C]">
+              Deliverable Standard
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+              What Every Report Delivery Includes
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {DELIVERABLES_INCLUDED.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="p-6 border border-border bg-background space-y-3">
+                  <Icon className="size-5 text-[#004B87]" />
+                  <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-              </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Bespoke Commissioning Banner */}
-      <section className="py-16 bg-[#002B49] text-white">
+      {/* Bottom CTA */}
+      <section className="py-16 bg-[#002B49] text-white border-b border-[#12466E]">
         <div className="institutional-container flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-2xl space-y-2.5">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-200">
-              Bespoke Research Commissioning
+              Custom Research Desk
             </span>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-              Need a Custom Quantitative or Qualitative Study?
+              Need a Report Built Around Your Exact Market Question?
             </h2>
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-              Our Nairobi advisory desk designs custom empirical studies, IRB/ethics-compliant fieldwork protocols, and market entry diagnostics tailored to your commercial decision.
+            <p className="text-[15px] text-slate-200 leading-relaxed">
+              Reach out to our team in Nairobi to discuss a custom study scope, timeline, and budget.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href="/contact?cta=COMMISSION_RESEARCH"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#002B49] hover:bg-slate-100 text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
             >
-              <span>Commission a Study</span>
+              <span>Commission a Report</span>
               <ArrowRight className="size-4" />
             </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-3 border border-white/35 text-white hover:bg-white/10 text-sm font-medium transition-colors"
+            <a
+              href="tel:+254721154382"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition-colors"
             >
-              <Phone className="size-4" />
-              <span>Contact Nairobi HQ</span>
-            </Link>
+              <Phone className="size-4 text-[#22C55E]" />
+              <span>+254 721 154382</span>
+            </a>
           </div>
         </div>
       </section>
