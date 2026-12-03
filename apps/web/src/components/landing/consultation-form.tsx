@@ -16,11 +16,7 @@ import {
   ChevronDown,
   Check,
   Compass,
-  TrendingUp,
-  Search,
-  Handshake,
   Layers,
-  Sparkles,
 } from "lucide-react";
 
 export type CallToActionType =
@@ -48,63 +44,63 @@ export const OBJECTIVE_OPTIONS: DropdownItem[] = [
   {
     value: "COMMISSION_RESEARCH",
     label: "Commission a Research Study",
-    badge: "01 Research",
-    hint: "Quantitative & qualitative field research, retail kiosk censuses & consumer insights",
+    badge: "Research",
+    hint: "Quantitative & qualitative field studies, retail audits & consumer insights",
   },
   {
     value: "REQUEST_INTELLIGENCE",
     label: "Request Market Intelligence",
-    badge: "02 Intelligence",
-    hint: "Competitor tracking, pricing elasticity, market sizing & regulatory diagnostics",
+    badge: "Intelligence",
+    hint: "Competitor tracking, pricing analysis, market sizing & sector diagnostics",
   },
   {
     value: "EXPLORE_INVESTMENT",
-    label: "Explore Investment Opportunities",
-    badge: "03 Opportunity",
-    hint: "Opportunity screening, sector pipeline mapping & commercial feasibility",
+    label: "Explore Commercial & Investment Opportunities",
+    badge: "Opportunity",
+    hint: "Opportunity screening, sector mapping & commercial feasibility",
   },
   {
     value: "DISCUSS_MARKET_ENTRY",
-    label: "Discuss Market Entry",
-    badge: "05 Market Access",
-    hint: "Market-entry roadmaps, regulatory clearance & distribution channel architecture",
+    label: "Discuss Market Entry & Expansion",
+    badge: "Market Access",
+    hint: "Market-entry roadmaps, local partner identification & distribution strategy",
   },
   {
     value: "STRATEGIC_PARTNER",
-    label: "Become a Strategic Partner",
-    badge: "04 Intermediation",
-    hint: "B2B connections, distributor matching & verified supplier vetting",
+    label: "Marketplace Vendor / Strategic Partnership",
+    badge: "Partnership",
+    hint: "List products on Stratum Marketplace, B2B sourcing & distributor introductions",
   },
 ];
 
 export const SERVICE_OPTIONS: DropdownItem[] = [
-  { value: "01_RESEARCH", label: "01 Research Practice", badge: "Research", hint: "Consumer insights, retail audits, brand tracking" },
-  { value: "02_INTELLIGENCE", label: "02 Intelligence Practice", badge: "Intelligence", hint: "Competitor intelligence, pricing models, market sizing" },
-  { value: "03_OPPORTUNITY", label: "03 Opportunity Practice", badge: "Opportunity", hint: "Investment screening, sector mapping" },
-  { value: "04_INTERMEDIATION", label: "04 Intermediation Practice", badge: "Intermediation", hint: "B2B connections, distributor & supplier vetting" },
-  { value: "05_MARKET_ACCESS", label: "05 Market Access Practice", badge: "Market Access", hint: "Market-entry strategy, regulatory compliance" },
-  { value: "06_DIGITAL_MARKET", label: "06 Digital Market Practice", badge: "Digital Market", hint: "Digital ecosystem insights, tech platform data" },
-  { value: "MULTI_SERVICE", label: "Multi-Service / Integrated Scope", badge: "Integrated", hint: "Combined cross-practice commercial mandate" },
+  { value: "01_RESEARCH", label: "01 · Research Practice", badge: "Research", hint: "Consumer insights, retail audits, brand tracking" },
+  { value: "02_INTELLIGENCE", label: "02 · Intelligence Practice", badge: "Intelligence", hint: "Competitor intelligence, pricing models, market sizing" },
+  { value: "03_OPPORTUNITY", label: "03 · Opportunity Practice", badge: "Opportunity", hint: "Investment screening, sector mapping" },
+  { value: "04_INTERMEDIATION", label: "04 · Intermediation Practice", badge: "Intermediation", hint: "B2B connections, distributor & supplier vetting" },
+  { value: "05_MARKET_ACCESS", label: "05 · Market Access Practice", badge: "Market Access", hint: "Market-entry strategy & expansion support" },
+  { value: "06_DIGITAL_MARKET", label: "06 · Stratum Marketplace", badge: "Marketplace", hint: "Product listings, vendor onboarding & bulk orders" },
+  { value: "MULTI_SERVICE", label: "Integrated / Multi-Practice Scope", badge: "Integrated", hint: "Combined cross-practice commercial mandate" },
 ];
 
 export const TARGET_MARKET_OPTIONS: DropdownItem[] = [
-  { value: "Kenya", label: "Kenya (Domestic Market)", hint: "Urban and rural subnational corridors" },
-  { value: "East Africa", label: "East Africa (Kenya, Tanzania, Uganda, Rwanda)", hint: "EAC economic community trade belt" },
-  { value: "West Africa", label: "West Africa (Nigeria, Ghana, Côte d'Ivoire)", hint: "ECOWAS commercial & consumer hubs" },
-  { value: "Southern Africa", label: "Southern Africa (South Africa, Zambia, Angola)", hint: "SADC industrial & retail markets" },
-  { value: "Pan-African", label: "Pan-African Multi-Country Mandate", hint: "Multi-jurisdiction commercial scope" },
-  { value: "International Inbound", label: "International Inbound to Africa", hint: "Entry advisory from US/Europe/Asia" },
-  { value: "Other Emerging", label: "Other Emerging Markets", hint: "Custom emerging market scope" },
+  { value: "Kenya", label: "Kenya (Domestic Market)", hint: "Nairobi, Mombasa, Kisumu & regional counties" },
+  { value: "East Africa", label: "East Africa (Kenya, Tanzania, Uganda, Rwanda)", hint: "East African regional commercial corridors" },
+  { value: "West Africa", label: "West Africa", hint: "ECOWAS consumer & commercial markets" },
+  { value: "Southern Africa", label: "Southern Africa", hint: "SADC retail & industrial markets" },
+  { value: "Pan-African", label: "Multi-Country / Pan-African Scope", hint: "Cross-regional commercial mandate" },
+  { value: "International Inbound", label: "International Entry into Africa", hint: "Inbound advisory from Europe, Asia, or Americas" },
+  { value: "Other", label: "Other / Custom Geography", hint: "Specify target geography in your message" },
 ];
 
 export const TIMEFRAME_OPTIONS: DropdownItem[] = [
-  { value: "IMMEDIATE", label: "Immediate (< 30 Days)", hint: "Active mandate requiring urgent mobilization" },
+  { value: "IMMEDIATE", label: "Immediate (Within 30 Days)", hint: "Active requirement needing prompt scoping" },
   { value: "NEAR_TERM", label: "1 to 3 Months", hint: "Planning for the upcoming quarter" },
-  { value: "STRATEGIC", label: "3 to 6 Months", hint: "Strategic market expansion project" },
-  { value: "EXPLORATORY", label: "Exploratory / Planning", hint: "Early-stage feasibility and scoping" },
+  { value: "STRATEGIC", label: "3 to 6 Months", hint: "Mid-term strategic project or launch" },
+  { value: "EXPLORATORY", label: "Exploratory / Early Planning", hint: "Initial feasibility conversation" },
 ];
 
-function ModernDropdown({
+function InstitutionalDropdown({
   label,
   options,
   value,
@@ -135,38 +131,33 @@ function ModernDropdown({
   }, []);
 
   return (
-    <div className="space-y-1.5" ref={dropdownRef}>
-      <label className="block text-xs font-semibold text-foreground">
-        {label} {required && <span className="text-red-500">*</span>}
+    <div className="space-y-2" ref={dropdownRef}>
+      <label className="block text-sm font-medium text-foreground">
+        {label} {required && <span className="text-red-600">*</span>}
       </label>
       <div className="relative">
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-left text-xs transition-all ${
+          className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-[2px] border text-left text-sm transition-colors cursor-pointer ${
             isOpen
-              ? "border-primary ring-2 ring-primary/20 bg-background shadow-xs"
-              : "border-border/80 bg-background hover:border-foreground/30 hover:bg-muted/30"
+              ? "border-[#004B87] ring-1 ring-[#004B87] bg-background"
+              : "border-border bg-background hover:border-[#004B87]/60"
           }`}
         >
-          <div className="flex items-center gap-2 truncate">
-            {Icon && <Icon className="size-3.5 text-primary shrink-0" />}
+          <div className="flex items-center gap-2.5 truncate">
+            {Icon && <Icon className="size-4 text-[#004B87] shrink-0" />}
             <span className="truncate font-medium text-foreground">{selected.label}</span>
-            {selected.badge && (
-              <span className="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.2 rounded bg-primary/10 text-primary border border-primary/20 shrink-0">
-                {selected.badge}
-              </span>
-            )}
           </div>
           <ChevronDown
-            className={`size-3.5 text-muted-foreground shrink-0 transition-transform duration-200 ${
-              isOpen ? "rotate-180 text-foreground" : ""
+            className={`size-4 text-muted-foreground shrink-0 transition-transform duration-150 ${
+              isOpen ? "rotate-180 text-[#004B87]" : ""
             }`}
           />
         </button>
 
         {isOpen && (
-          <div className="absolute z-50 mt-1 w-full rounded-xl border border-border/80 bg-background/98 backdrop-blur-xl shadow-xl p-1 space-y-0.5 max-h-64 overflow-y-auto animate-in fade-in-50 zoom-in-98 duration-100">
+          <div className="absolute z-50 mt-1 w-full rounded-[2px] border border-border bg-background shadow-xl py-1 max-h-64 overflow-y-auto">
             {options.map((opt) => {
               const isSelected = opt.value === value;
               return (
@@ -177,28 +168,21 @@ function ModernDropdown({
                     onChange(opt.value);
                     setIsOpen(false);
                   }}
-                  className={`w-full flex items-start justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-xs transition-colors cursor-pointer ${
+                  className={`w-full flex items-start justify-between gap-3 px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? "bg-primary/10 text-primary font-semibold"
-                      : "text-foreground hover:bg-muted/70"
+                      ? "bg-[#F4F7FA] dark:bg-muted text-[#002B49] dark:text-sky-300 font-semibold"
+                      : "text-foreground hover:bg-[#F4F7FA]/70 dark:hover:bg-muted/60"
                   }`}
                 >
-                  <div className="space-y-0.5 truncate">
-                    <div className="flex items-center gap-1.5 truncate">
-                      <span className="truncate">{opt.label}</span>
-                      {opt.badge && (
-                        <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-muted text-muted-foreground shrink-0">
-                          {opt.badge}
-                        </span>
-                      )}
-                    </div>
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="text-sm truncate">{opt.label}</div>
                     {opt.hint && (
-                      <p className="text-[10px] text-muted-foreground font-normal truncate">
+                      <p className="text-xs text-muted-foreground font-normal truncate">
                         {opt.hint}
                       </p>
                     )}
                   </div>
-                  {isSelected && <Check className="size-3.5 text-primary shrink-0 mt-0.5" />}
+                  {isSelected && <Check className="size-4 text-[#167D3C] shrink-0 mt-0.5" />}
                 </button>
               );
             })}
@@ -218,6 +202,7 @@ function ConsultationFormContent({
   const searchParams = useSearchParams();
   const urlCta = searchParams?.get("cta") as string | null;
   const urlService = searchParams?.get("service") as string | null;
+  const urlProduct = searchParams?.get("product") as string | null;
 
   const [selectedObjective, setSelectedObjective] = useState<string>(
     urlCta && OBJECTIVE_OPTIONS.some((o) => o.value === urlCta) ? urlCta : initialCta
@@ -226,6 +211,7 @@ function ConsultationFormContent({
     if (urlService && SERVICE_OPTIONS.some((s) => s.value === urlService)) {
       return urlService;
     }
+    if (urlService === "STRATUM_DIGITAL") return "06_DIGITAL_MARKET";
     const effectiveCta = urlCta && OBJECTIVE_OPTIONS.some((o) => o.value === urlCta) ? urlCta : initialCta;
     if (effectiveCta === "COMMISSION_RESEARCH") return "01_RESEARCH";
     if (effectiveCta === "REQUEST_INTELLIGENCE") return "02_INTELLIGENCE";
@@ -240,10 +226,11 @@ function ConsultationFormContent({
   const [phone, setPhone] = useState("");
   const [targetMarket, setTargetMarket] = useState<string>(TARGET_MARKET_OPTIONS[0].value);
   const [expectedTimeframe, setExpectedTimeframe] = useState<string>(TIMEFRAME_OPTIONS[1].value);
-  const [businessChallenge, setBusinessChallenge] = useState("");
+  const [businessChallenge, setBusinessChallenge] = useState(
+    urlProduct ? `Marketplace inquiry regarding: ${urlProduct}\n\n` : ""
+  );
   const [submitted, setSubmitted] = useState(false);
 
-  // Sync with objective changes
   const handleObjectiveChange = (newCta: string) => {
     setSelectedObjective(newCta);
     let mappedService = "01_RESEARCH";
@@ -261,10 +248,17 @@ function ConsultationFormContent({
     if (urlCta && OBJECTIVE_OPTIONS.some((o) => o.value === urlCta)) {
       handleObjectiveChange(urlCta);
     }
-    if (urlService && SERVICE_OPTIONS.some((s) => s.value === urlService)) {
+    if (urlService === "STRATUM_DIGITAL") {
+      setRequiredService("06_DIGITAL_MARKET");
+    } else if (urlService && SERVICE_OPTIONS.some((s) => s.value === urlService)) {
       setRequiredService(urlService);
     }
-  }, [urlCta, urlService]);
+    if (urlProduct) {
+      setBusinessChallenge((prev) =>
+        prev.trim().length > 0 ? prev : `Marketplace inquiry regarding: ${urlProduct}\n\n`
+      );
+    }
+  }, [urlCta, urlService, urlProduct]);
 
   const handleServiceChange = (serviceId: string) => {
     setRequiredService(serviceId);
@@ -281,57 +275,57 @@ function ConsultationFormContent({
 
   if (submitted) {
     return (
-      <div className={`p-6 sm:p-8 rounded-2xl border border-border/80 bg-card text-center space-y-4 shadow-sm ${className}`}>
-        <div className="size-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/20">
+      <div className={`border border-border border-t-[3px] border-t-[#167D3C] bg-card p-8 sm:p-10 text-center space-y-6 ${className}`}>
+        <div className="size-12 bg-[#167D3C]/10 text-[#167D3C] mx-auto flex items-center justify-center border border-[#167D3C]/25">
           <CheckCircle2 className="size-6" />
         </div>
-        <div className="space-y-1">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-            BRIEF RECEIVED &bull; NAIROBI OFFICE
+        <div className="space-y-2 max-w-md mx-auto">
+          <span className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#167D3C]">
+            Inquiry Received &middot; Nairobi Desk
           </span>
-          <h3 className="text-lg font-bold text-foreground">
-            Thank you, {contactName || "Executive"}.
+          <h3 className="text-2xl font-semibold text-foreground">
+            Thank you, {contactName || "Partner"}.
           </h3>
-          <p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
-            Your mandate briefing on behalf of <strong className="text-foreground">{organisation || "your organization"}</strong> regarding{" "}
-            <strong className="text-foreground">{selectedServiceObj.label}</strong> has been logged for evaluation.
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Your inquiry on behalf of <strong className="text-foreground">{organisation || "your organization"}</strong> for{" "}
+            <strong className="text-foreground">{selectedServiceObj.label}</strong> has been logged for review by our team.
           </p>
         </div>
 
-        <div className="p-3.5 rounded-xl border border-border/80 bg-muted/30 max-w-sm mx-auto text-left space-y-1.5 text-xs">
-          <div className="flex items-center justify-between text-muted-foreground pb-1.5 border-b border-border/60 text-[11px]">
-            <span>Practice Desk:</span>
-            <span className="text-primary font-bold">{selectedServiceObj.badge}</span>
+        <div className="p-5 border border-border bg-[#F4F7FA] dark:bg-muted/30 max-w-md mx-auto text-left space-y-2.5 text-sm">
+          <div className="flex items-center justify-between pb-2 border-b border-border">
+            <span className="text-muted-foreground">Assigned Practice</span>
+            <span className="text-[#004B87] dark:text-sky-300 font-semibold">{selectedServiceObj.badge}</span>
           </div>
-          <div className="flex items-center justify-between text-muted-foreground text-[11px]">
-            <span>Target Region:</span>
-            <span className="text-foreground font-semibold">{targetMarket}</span>
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">Target Market</span>
+            <span className="text-foreground font-medium">{targetMarket}</span>
           </div>
-          <div className="flex items-center justify-between text-muted-foreground text-[11px]">
-            <span>Direct Line:</span>
-            <span className="text-foreground font-semibold">+254 721 154382</span>
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">Direct Desk Line</span>
+            <span className="font-mono text-xs text-foreground font-semibold">+254 721 154382</span>
           </div>
         </div>
 
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => {
               setSubmitted(false);
               setBusinessChallenge("");
             }}
-            className="w-full sm:w-auto px-4 py-2 rounded-lg border border-border bg-background text-xs font-semibold hover:bg-muted transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-[2px] border border-border bg-background text-sm font-semibold hover:bg-muted transition-colors cursor-pointer"
           >
-            Submit Another Brief
+            Submit Another Inquiry
           </button>
           <a
             href="https://wa.me/254721154382"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[2px] bg-[#167D3C] text-white text-sm font-semibold hover:bg-[#126630] transition-colors"
           >
-            <MessageSquare className="size-3.5" />
-            <span>Chat on WhatsApp</span>
+            <MessageSquare className="size-4" />
+            <span>Continue on WhatsApp</span>
           </a>
         </div>
       </div>
@@ -339,170 +333,182 @@ function ConsultationFormContent({
   }
 
   return (
-    <div className={`rounded-2xl border border-border/80 bg-card p-5 sm:p-7 shadow-sm space-y-5 ${className}`}>
-      {/* Header Strip */}
-      <div className="flex items-center justify-between gap-3 border-b border-border/60 pb-3.5">
-        <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary">
-            CONFIDENTIAL BRIEFING MEMO
+    <div className={`border border-border border-t-[3px] border-t-[#002B49] bg-card p-7 sm:p-9 space-y-8 ${className}`}>
+      {/* Form Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
+        <div className="space-y-1">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
+            Project &amp; Advisory Intake
           </span>
-          <h3 className="text-base sm:text-lg font-bold text-foreground">
-            Commission a Strategic Consultation Brief
+          <h3 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+            Send Us Your Brief
           </h3>
         </div>
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold shrink-0">
-          <Lock className="size-3" />
-          <span>Bilateral NDA</span>
+        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground shrink-0">
+          <Lock className="size-3.5 text-[#167D3C]" />
+          <span>Treated Strictly Confidentially</span>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Row 1: Objective Selector (Modern Dropdown) */}
-        <ModernDropdown
-          label="Primary Strategic Objective"
-          options={OBJECTIVE_OPTIONS}
-          value={selectedObjective}
-          onChange={handleObjectiveChange}
-          icon={Compass}
-          required
-        />
+      <form onSubmit={handleSubmit} className="space-y-7">
+        {/* Step 01: Scope & Practice */}
+        <div className="space-y-5">
+          <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            <span className="text-[#004B87]">01</span>
+            <span>Engagement Scope</span>
+          </div>
 
-        {/* Row 2: Contact Person & Work Email (2 Columns) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-foreground">
-              Contact Person <span className="text-red-500">*</span>
-            </label>
-            <div className="relative">
-              <User className="absolute left-3 top-2.5 size-3.5 text-muted-foreground" />
-              <input
-                type="text"
-                required
-                placeholder="Full Name"
-                value={contactName}
-                onChange={(e) => setContactName(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-border/80 bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-all"
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <InstitutionalDropdown
+              label="Primary Objective"
+              options={OBJECTIVE_OPTIONS}
+              value={selectedObjective}
+              onChange={handleObjectiveChange}
+              icon={Compass}
+              required
+            />
+
+            <InstitutionalDropdown
+              label="Practice Line"
+              options={SERVICE_OPTIONS}
+              value={requiredService}
+              onChange={handleServiceChange}
+              icon={Layers}
+              required
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <InstitutionalDropdown
+              label="Target Geography"
+              options={TARGET_MARKET_OPTIONS}
+              value={targetMarket}
+              onChange={setTargetMarket}
+              icon={Globe2}
+              required
+            />
+
+            <InstitutionalDropdown
+              label="Expected Timeframe"
+              options={TIMEFRAME_OPTIONS}
+              value={expectedTimeframe}
+              onChange={setExpectedTimeframe}
+              icon={Clock}
+              required
+            />
+          </div>
+        </div>
+
+        {/* Step 02: Contact Details */}
+        <div className="space-y-5 border-t border-border pt-6">
+          <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            <span className="text-[#004B87]">02</span>
+            <span>Your Contact Details</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-2">
+              <label className="block text-sm font-medium text-foreground">
+                Full Name <span className="text-red-600">*</span>
+              </label>
+              <div className="relative">
+                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                <input
+                  type="text"
+                  required
+                  placeholder="Jane Mwangi"
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-[2px] border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-[#004B87] focus:border-[#004B87] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-sm font-medium text-foreground">
+                Work Email <span className="text-red-600">*</span>
+              </label>
+              <div className="relative">
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                <input
+                  type="email"
+                  required
+                  placeholder="name@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-[2px] border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-[#004B87] focus:border-[#004B87] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-sm font-medium text-foreground">
+                Organisation <span className="text-red-600">*</span>
+              </label>
+              <div className="relative">
+                <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                <input
+                  type="text"
+                  required
+                  placeholder="Company or Institution Name"
+                  value={organisation}
+                  onChange={(e) => setOrganisation(e.target.value)}
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-[2px] border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-[#004B87] focus:border-[#004B87] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-sm font-medium text-foreground">
+                Phone / WhatsApp <span className="text-muted-foreground font-normal">(Optional)</span>
+              </label>
+              <div className="relative">
+                <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                <input
+                  type="tel"
+                  placeholder="+254 7XX XXX XXX"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-[2px] border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-[#004B87] focus:border-[#004B87] transition-colors"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-foreground">
-              Work Email <span className="text-red-500">*</span>
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-foreground">
+              Project Objectives &amp; Details <span className="text-red-600">*</span>
             </label>
-            <div className="relative">
-              <Mail className="absolute left-3 top-2.5 size-3.5 text-muted-foreground" />
-              <input
-                type="email"
-                required
-                placeholder="name@company.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-border/80 bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-all"
-              />
-            </div>
+            <textarea
+              required
+              rows={4}
+              placeholder="Outline your key research question, target market, product inquiry, or partnership goals..."
+              value={businessChallenge}
+              onChange={(e) => setBusinessChallenge(e.target.value)}
+              className="w-full p-3.5 rounded-[2px] border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-[#004B87] focus:border-[#004B87] leading-relaxed transition-colors"
+            />
           </div>
         </div>
 
-        {/* Row 3: Organisation & Phone (2 Columns) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-foreground">
-              Organisation Name <span className="text-red-500">*</span>
-            </label>
-            <div className="relative">
-              <Building2 className="absolute left-3 top-2.5 size-3.5 text-muted-foreground" />
-              <input
-                type="text"
-                required
-                placeholder="Company / Institution"
-                value={organisation}
-                onChange={(e) => setOrganisation(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-border/80 bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-all"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-foreground">
-              Phone / WhatsApp <span className="text-muted-foreground font-normal">(Optional)</span>
-            </label>
-            <div className="relative">
-              <Phone className="absolute left-3 top-2.5 size-3.5 text-muted-foreground" />
-              <input
-                type="tel"
-                placeholder="+254 721 154382 / WhatsApp"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-border/80 bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-all"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Row 4: Target Market & Timeframe (2 Modern Dropdowns side-by-side) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 border-t border-border/60 pt-3.5">
-          <ModernDropdown
-            label="Target Market / Geography"
-            options={TARGET_MARKET_OPTIONS}
-            value={targetMarket}
-            onChange={setTargetMarket}
-            icon={Globe2}
-            required
-          />
-
-          <ModernDropdown
-            label="Expected Timeframe"
-            options={TIMEFRAME_OPTIONS}
-            value={expectedTimeframe}
-            onChange={setExpectedTimeframe}
-            icon={Clock}
-            required
-          />
-        </div>
-
-        {/* Row 5: Required Service Practice Dropdown */}
-        <div className="border-t border-border/60 pt-3.5">
-          <ModernDropdown
-            label="Assigned Practice Line"
-            options={SERVICE_OPTIONS}
-            value={requiredService}
-            onChange={handleServiceChange}
-            icon={Layers}
-            required
-          />
-        </div>
-
-        {/* Row 6: Business Challenge Textarea */}
-        <div className="space-y-1.5 border-t border-border/60 pt-3.5">
-          <div className="flex items-center justify-between">
-            <label className="block text-xs font-semibold text-foreground">
-              Commercial Requirement &amp; Scope <span className="text-red-500">*</span>
-            </label>
-            <span className="text-[10px] text-muted-foreground">Describe your strategic challenge</span>
-          </div>
-          <textarea
-            required
-            rows={3}
-            placeholder="Briefly outline your challenge: e.g., We are expanding into Kenya and require consumer price sensitivity data in informal retail kiosks, or we need screened distributor partners..."
-            value={businessChallenge}
-            onChange={(e) => setBusinessChallenge(e.target.value)}
-            className="w-full p-3 rounded-lg border border-border/80 bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary leading-relaxed transition-all"
-          />
-        </div>
-
-        {/* Submit Bar */}
-        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-border/60">
-          <div className="text-[11px] text-muted-foreground">
-            Direct hotline: <a href="tel:+254721154382" className="text-foreground font-semibold hover:underline">+254 721 154382</a> &bull; <a href="mailto:info@stratumresearchltd.com" className="text-foreground font-semibold hover:underline">info@stratumresearchltd.com</a>
-          </div>
+        {/* Submit Row */}
+        <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-border">
+          <p className="text-xs text-muted-foreground">
+            Prefer direct contact? Call{" "}
+            <a href="tel:+254721154382" className="font-mono font-semibold text-foreground hover:text-[#004B87]">
+              +254 721 154382
+            </a>{" "}
+            or email{" "}
+            <a href="mailto:info@stratumresearchltd.com" className="font-mono font-semibold text-foreground hover:text-[#004B87]">
+              info@stratumresearchltd.com
+            </a>
+          </p>
 
           <button
             type="submit"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider shadow-sm hover:bg-primary/90 transition-all cursor-pointer active:scale-[0.99] shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white font-semibold text-sm transition-colors cursor-pointer shrink-0"
           >
-            <span>Submit Brief</span>
-            <Send className="size-3" />
+            <span>Submit Inquiry</span>
+            <Send className="size-4" />
           </button>
         </div>
       </form>
@@ -514,8 +520,8 @@ export function ConsultationForm(props: ConsultationFormProps) {
   return (
     <Suspense
       fallback={
-        <div className="p-8 rounded-2xl border border-border/80 bg-card text-center text-xs text-muted-foreground animate-pulse">
-          Loading mandate briefing workspace...
+        <div className="p-10 border border-border bg-card text-center text-sm text-muted-foreground">
+          Loading consultation form...
         </div>
       }
     >

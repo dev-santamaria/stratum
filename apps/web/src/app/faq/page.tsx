@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { MobilePwaBar } from "@/components/navigation/mobile-pwa-bar";
+import { InstitutionalPageHeader } from "@/components/institutional/page-header";
 import {
   HelpCircle,
   ShieldCheck,
@@ -28,82 +29,82 @@ interface FaqItem {
 const FAQ_DATA: FaqItem[] = [
   {
     category: "scoping",
-    badge: "INTAKE & REVIEW",
+    badge: "Intake & Review",
     question: "What happens immediately after submitting an enquiry brief?",
     answer:
-      "Our team at our Nairobi headquarters reviews your target market requirements, assesses methodological feasibility, and prepares a tailored scoping memo. This memo outlines recommended sampling parameters, expected milestones, deliverable formats, and timeline considerations without obligation.",
+      "Our team at our Nairobi headquarters reviews your target market requirements, evaluates methodological feasibility, and prepares a tailored scoping memo outlining recommended sampling parameters, expected milestones, deliverable formats, and timeline considerations without obligation.",
   },
   {
     category: "scoping",
-    badge: "PHASED SCOPING",
+    badge: "Phased Scoping",
     question: "Can an organization commission a phased pilot or exploratory study?",
     answer:
-      "Yes. We frequently structure engagements modularly. Phase 1 typically evaluates preliminary feasibility, market sizing, or exploratory consumer intercepts. Upon client review and sign-off, Phase 2 scales into full quantitative subnational fieldwork or direct partner intermediation.",
+      "Yes. We frequently structure engagements modularly. Phase 1 typically evaluates preliminary feasibility, market sizing, or exploratory consumer intercepts. Upon client review and sign-off, Phase 2 scales into full quantitative subnational fieldwork or partner intermediation.",
   },
   {
     category: "scoping",
-    badge: "DELIVERABLES",
+    badge: "Deliverables",
     question: "What format do Stratum project deliverables take?",
     answer:
       "Deliverables are tailored to decision-makers. Depending on the service line, they include clean microdata files (Excel/CSV/SPSS), statistical cross-tabulations, visual executive slide decks, competitor margin benchmarks, or screened distributor due-diligence dossiers.",
   },
   {
     category: "research",
-    badge: "RESEARCH RIGOR",
+    badge: "Research Rigor",
     question: "What professional standards govern Stratum's empirical research?",
     answer:
-      "Stratum enforces double-blind survey protocols, algorithmic GPS validation, and supervisory back-checks on field interviews. All survey designs and data collection conform strictly with the ESOMAR International Code on Market and Social Research and the Kenya Data Protection Act (KDPA 2019).",
+      "Stratum enforces double-blind survey protocols, GPS location verification, and supervisory back-checks on field interviews. All survey designs and data collection prioritize informed respondent consent, ethical research conduct, and applicable data privacy protections.",
   },
   {
     category: "research",
-    badge: "INFORMAL TRADE",
+    badge: "Informal Trade",
     question: "How does Stratum capture data in informal retail channels (dukas, kiosks, and open-air markets)?",
     answer:
-      "Between 70% and 85% of retail trade in Eastern Africa and emerging corridors occurs in informal trade channels that standard desk research misses. Stratum deploys native-language field enumerators directly into open-air wholesale hubs and residential neighborhood kiosks to track real shelf prices, out-of-stock frequencies, and consumer purchasing patterns.",
+      "A large share of everyday retail trade across East Africa occurs in informal channels that standard desk research misses. Stratum deploys trained local-language field researchers directly into open-air wholesale hubs and neighborhood kiosks to record actual shelf prices, out-of-stock frequencies, and purchasing behavior.",
   },
   {
     category: "research",
-    badge: "FIELD MOBILIZATION",
+    badge: "Field Mobilization",
     question: "How quickly can field studies be mobilized in target markets?",
     answer:
-      "For East African projects directed from our Nairobi headquarters, initial field reconnaissance and questionnaire piloting can typically commence within 5 to 7 business days following bilateral scoping approval. Full-scale fieldwork sweeps typically deliver validated preliminary findings within 2 to 3 weeks.",
+      "For East African projects directed from our Nairobi headquarters, initial field reconnaissance and questionnaire piloting typically commence within 5 to 7 business days following bilateral scoping approval, with validated preliminary findings delivered based on agreed geographic complexity.",
   },
   {
     category: "nda",
-    badge: "DATA PRIVACY & NDA",
+    badge: "Data Privacy & NDA",
     question: "How are confidentiality and intellectual property governed?",
     answer:
-      "Stratum operates under strict bilateral mutual Non-Disclosure Agreements (NDAs) executed prior to sharing proprietary product formulations, pricing targets, or commercial expansion theses. All client briefings and analytical outputs are treated under strict legal privilege.",
+      "Stratum operates under strict bilateral mutual Non-Disclosure Agreements (NDAs) executed prior to sharing proprietary product formulations, pricing targets, or commercial expansion theses. All client briefings and analytical outputs are handled under strict confidentiality.",
   },
   {
     category: "nda",
-    badge: "IP OWNERSHIP",
+    badge: "IP Ownership",
     question: "Who owns the commissioned research data and final outputs?",
     answer:
-      "Upon completion and settlement of a custom commissioned research mandate, the client holds full and exclusive proprietary ownership of the customized dataset, analysis, and strategic recommendations.",
+      "Upon completion and settlement of a custom commissioned research mandate, the client holds exclusive proprietary ownership of the customized dataset, analysis, and strategic recommendations.",
   },
   {
     category: "intermediation",
-    badge: "PARTNER VETTING",
+    badge: "Partner Vetting",
     question: "How does Stratum handle partner vetting and business intermediation?",
     answer:
-      "Our commercial intermediation practice conducts multi-layered due diligence on potential local distributors, suppliers, and strategic partners. This includes corporate registry verification, physical warehouse visits, supply capacity audits, and reference checks before introductions are formalized.",
+      "Our commercial intermediation practice conducts structured due diligence on potential local distributors, suppliers, and strategic partners—including registry verification, physical warehouse visits, capacity checks, and reference reviews prior to formal introductions.",
   },
   {
     category: "intermediation",
-    badge: "STRATUM IDENTITY",
+    badge: "Stratum Model",
     question: "How does Stratum differ from traditional research agencies and general consultancies?",
     answer:
-      "Traditional research agencies often deliver theoretical slides without commercial execution. General consultancies rely heavily on secondary desk research without grassroots presence in informal trade. Stratum integrates primary ground research, competitor intelligence, and direct business connections into one practical advisory model directed centrally from Nairobi.",
+      "Traditional research agencies often deliver theoretical decks without commercial follow-through, while general consultancies frequently rely on secondary desk estimates without grassroots informal-trade visibility. Stratum connects primary ground research, competitor intelligence, and vetted business intermediation under one Nairobi-directed practice.",
   },
 ];
 
 const CATEGORIES = [
-  { id: "all", label: "ALL QUESTIONS" },
-  { id: "scoping", label: "INTAKE & SCOPING" },
-  { id: "research", label: "FIELDWORK & RIGOR" },
-  { id: "nda", label: "CONFIDENTIALITY & NDAS" },
-  { id: "intermediation", label: "INTERMEDIATION & PARTNERSHIPS" },
+  { id: "all", label: "All Questions" },
+  { id: "scoping", label: "Intake & Scoping" },
+  { id: "research", label: "Fieldwork & Rigor" },
+  { id: "nda", label: "Confidentiality & NDAs" },
+  { id: "intermediation", label: "Intermediation & Partnerships" },
 ];
 
 export default function FaqPage() {
@@ -126,71 +127,59 @@ export default function FaqPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground pb-16 sm:pb-0">
+    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-[#002B49] selection:text-white pb-16 sm:pb-0">
       <Navbar />
 
-      {/* 1. HERO HEADER */}
-      <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-border/80 bg-background overflow-hidden">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none border border-border/80 bg-muted/40 text-xs font-mono font-semibold text-muted-foreground shadow-2xs">
-              <span className="text-primary font-bold">FREQUENTLY ASKED QUESTIONS</span>
-              <span className="text-border">•</span>
-              <span className="text-foreground">GOVERNANCE &amp; METHODOLOGY</span>
-            </div>
+      <InstitutionalPageHeader
+        variant="navy"
+        backgroundImage="/images/landing-executive.jpg"
+        breadcrumbs={[{ label: "Institution" }, { label: "Governance & FAQ" }]}
+        eyebrow="Frequently Asked Questions"
+        title="Everything You Need to Know About Engaging Stratum"
+        description="Clear answers regarding our scoping process, primary research standards, bilateral NDAs, business intermediation protocols, and project deliverables."
+        actions={
+          <>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
+            >
+              <span>Submit Enquiry Brief</span>
+              <ArrowRight className="size-4" />
+            </Link>
+            <a
+              href="tel:+254721154382"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
+            >
+              <PhoneCall className="size-4 text-sky-200" />
+              <span>+254 721 154382</span>
+            </a>
+            <a
+              href="https://wa.me/254721154382"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-emerald-400/40 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-100 text-sm font-medium transition-colors"
+            >
+              <MessageSquare className="size-4" />
+              <span>WhatsApp Desk</span>
+            </a>
+          </>
+        }
+      />
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium text-foreground tracking-tight leading-[1.2]">
-              Everything You Need to Know About Engaging Stratum
-            </h1>
-
-            <p className="text-xs sm:text-sm lg:text-base text-muted-foreground leading-relaxed max-w-3xl font-normal">
-              Clear answers regarding our intake process, empirical research standards, bilateral NDAs, business intermediation protocols, and project deliverables from our Nairobi headquarters.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider shadow-sm hover:bg-primary/90 transition-all"
-              >
-                <span>SUBMIT ENQUIRY BRIEF</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-              <a
-                href="tel:+254721154382"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none border border-border/80 bg-card hover:bg-muted text-foreground text-xs font-semibold uppercase tracking-wider transition-all"
-              >
-                <PhoneCall className="size-3.5 text-primary" />
-                <span>+254 721 154382</span>
-              </a>
-              <a
-                href="https://wa.me/254721154382"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none border border-emerald-600/40 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider hover:bg-emerald-100/50 transition-all"
-              >
-                <MessageSquare className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                <span>WHATSAPP DESK</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. CATEGORY FILTER & SEARCH BAR */}
-      <section className="py-6 border-b border-border/80 bg-muted/15">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            {/* Category tabs */}
-            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+      {/* Category Filter & Search */}
+      <section className="py-6 border-b border-border bg-[#F4F7FA] dark:bg-card/40">
+        <div className="institutional-container">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-none text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer border ${
+                  className={`px-4 py-2 rounded-[2px] text-sm font-medium transition-colors cursor-pointer border ${
                     activeCategory === cat.id
-                      ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                      : "bg-background text-muted-foreground border-border/80 hover:bg-muted hover:text-foreground"
+                      ? "bg-[#002B49] text-white border-[#002B49] font-semibold"
+                      : "bg-background text-foreground border-border hover:border-[#004B87]"
                   }`}
                 >
                   {cat.label}
@@ -198,30 +187,29 @@ export default function FaqPage() {
               ))}
             </div>
 
-            {/* Search Input */}
-            <div className="relative w-full md:w-80">
-              <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground pointer-events-none" />
+            <div className="relative w-full lg:w-80">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search questions or keywords..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 rounded-none border border-border/80 bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full pl-10 pr-4 py-2 rounded-[2px] border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-[#004B87]"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. FAQ ACCORDION GRID */}
-      <section className="py-12 sm:py-16 border-b border-border/80 bg-background">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10">
+      {/* Accordion Grid */}
+      <section className="py-16 sm:py-24 border-b border-border bg-background">
+        <div className="institutional-container">
           {filteredFaqs.length === 0 ? (
-            <div className="p-12 text-center space-y-3 bg-muted/20 border border-border/80 rounded-none max-w-xl mx-auto">
+            <div className="p-12 text-center space-y-4 bg-[#F4F7FA] dark:bg-card/40 border border-border max-w-xl mx-auto">
               <HelpCircle className="size-8 text-muted-foreground mx-auto" />
-              <h3 className="text-base font-bold text-foreground">No questions found</h3>
-              <p className="text-xs text-muted-foreground">
-                No matching questions found for &ldquo;{searchQuery}&rdquo;. Try another term or contact our team directly.
+              <h3 className="text-lg font-semibold text-foreground">No matching questions found</h3>
+              <p className="text-sm text-muted-foreground">
+                No questions matched &ldquo;{searchQuery}&rdquo;. Try another keyword or contact our Nairobi desk directly.
               </p>
               <button
                 type="button"
@@ -229,50 +217,50 @@ export default function FaqPage() {
                   setSearchQuery("");
                   setActiveCategory("all");
                 }}
-                className="px-4 py-2 rounded-none bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider"
+                className="px-5 py-2.5 rounded-[2px] bg-[#002B49] text-white text-sm font-semibold cursor-pointer"
               >
-                CLEAR SEARCH
+                Reset Search
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
               {filteredFaqs.map((faq, index) => {
                 const isOpen = openIndex === index;
                 return (
                   <div
                     key={faq.question}
-                    className={`rounded-none border transition-all ${
+                    className={`border transition-colors ${
                       isOpen
-                        ? "border-primary bg-primary/5 shadow-xs"
-                        : "border-border/80 bg-card hover:border-primary/50 shadow-2xs"
+                        ? "border-[#004B87] border-t-[3px] border-t-[#002B49] bg-[#F4F7FA]/60 dark:bg-card"
+                        : "border-border bg-card hover:border-[#004B87]"
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => toggleFaq(index)}
-                      className="w-full p-5 text-left flex items-start justify-between gap-4 cursor-pointer"
+                      className="w-full p-6 text-left flex items-start justify-between gap-4 cursor-pointer"
                     >
-                      <div className="space-y-1.5">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-none bg-muted text-primary border border-border/80 uppercase">
+                      <div className="space-y-2">
+                        <span className="text-xs font-mono font-semibold uppercase tracking-[0.1em] text-[#004B87] block">
                           {faq.badge}
                         </span>
-                        <h3 className="text-sm sm:text-base font-bold text-foreground leading-snug">
+                        <h3 className="text-base sm:text-lg font-semibold text-foreground leading-snug">
                           {faq.question}
                         </h3>
                       </div>
                       <ChevronDown
-                        className={`size-4 text-muted-foreground shrink-0 transition-transform duration-200 mt-1 ${
-                          isOpen ? "rotate-180 text-primary" : ""
+                        className={`size-5 text-muted-foreground shrink-0 transition-transform duration-200 mt-1 ${
+                          isOpen ? "rotate-180 text-[#004B87]" : ""
                         }`}
                       />
                     </button>
 
                     {isOpen && (
-                      <div className="px-5 pb-5 pt-1 text-xs text-muted-foreground leading-relaxed border-t border-border/60 space-y-3 animate-in fade-in-50">
+                      <div className="px-6 pb-6 pt-4 text-[15px] text-muted-foreground leading-relaxed border-t border-border space-y-4">
                         <p>{faq.answer}</p>
-                        <div className="flex items-center gap-2 text-[10px] font-mono text-muted-foreground pt-1">
-                          <CheckCircle2 className="size-3 text-emerald-500" />
-                          <span>STANDARD STRATUM ENGAGEMENT PROTOCOL</span>
+                        <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground pt-1">
+                          <CheckCircle2 className="size-3.5 text-[#167D3C]" />
+                          <span>Standard Stratum Engagement Protocol</span>
                         </div>
                       </div>
                     )}
@@ -284,36 +272,36 @@ export default function FaqPage() {
         </div>
       </section>
 
-      {/* 4. GOVERNANCE & ETHICS ASSURANCE STRIP */}
-      <section className="py-12 border-b border-border/80 bg-muted/15">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="flex items-center gap-3 p-4 rounded-none border border-border/80 bg-card">
-              <ShieldCheck className="size-5 text-emerald-500 shrink-0" />
-              <div>
-                <h4 className="font-bold text-xs text-foreground uppercase">Strict Bilateral NDA Protocol</h4>
-                <p className="text-muted-foreground text-[11px] leading-relaxed">
-                  Every commercial briefing is protected under enforceable non-disclosure covenants.
+      {/* Governance Strip */}
+      <section className="py-14 border-b border-border bg-[#F4F7FA] dark:bg-card/40">
+        <div className="institutional-container">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="flex items-start gap-4 p-6 border border-border bg-background">
+              <ShieldCheck className="size-5 text-[#167D3C] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h4 className="font-semibold text-sm text-foreground">Bilateral NDA Protocol</h4>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Every commercial briefing is protected under enforceable mutual confidentiality agreements.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-4 rounded-none border border-border/80 bg-card">
-              <FileText className="size-5 text-primary shrink-0" />
-              <div>
-                <h4 className="font-bold text-xs text-foreground uppercase">ESOMAR &amp; KDPA Aligned</h4>
-                <p className="text-muted-foreground text-[11px] leading-relaxed">
-                  Field research conforms to international market research codes and Kenya data privacy law.
+            <div className="flex items-start gap-4 p-6 border border-border bg-background">
+              <FileText className="size-5 text-[#004B87] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h4 className="font-semibold text-sm text-foreground">Research Ethics &amp; Privacy</h4>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Field research prioritizes informed respondent consent, ethical conduct, and responsible data handling.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-4 rounded-none border border-border/80 bg-card">
-              <Building2 className="size-5 text-blue-500 shrink-0" />
-              <div>
-                <h4 className="font-bold text-xs text-foreground uppercase">Nairobi Headquarters</h4>
-                <p className="text-muted-foreground text-[11px] leading-relaxed">
-                  Centrally directed from Delta Corner Tower, Westlands, ensuring consistent quality control.
+            <div className="flex items-start gap-4 p-6 border border-border bg-background">
+              <Building2 className="size-5 text-[#002B49] dark:text-sky-300 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h4 className="font-semibold text-sm text-foreground">Nairobi Headquarters</h4>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Centrally directed from Delta Corner Tower, Westlands, ensuring disciplined quality control.
                 </p>
               </div>
             </div>
@@ -321,50 +309,40 @@ export default function FaqPage() {
         </div>
       </section>
 
-      {/* 5. SIGNATURE CORPORATE CTA BANNER */}
-      <section className="py-12 sm:py-16 bg-[#002B49] text-white rounded-none border-b border-border/80">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 text-center space-y-4 max-w-4xl">
-          <span className="text-xs font-mono font-bold tracking-widest text-[#48cae4] uppercase">
-            COMMISSION A MANDATE
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-white">
-            Ready to Scope Your Next Research or Intelligence Study?
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Submit an intake brief or connect directly with our Nairobi advisory desk to discuss commercial scope, sample sizes, and empirical timelines.
-          </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+      {/* Bottom CTA */}
+      <section className="py-16 sm:py-20 bg-[#002B49] text-white border-b border-[#12466E]">
+        <div className="institutional-container flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-200">
+              Commission a Mandate
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Ready to Scope Your Next Research or Intelligence Study?
+            </h2>
+            <p className="text-[15px] sm:text-base text-slate-200 leading-relaxed">
+              Submit an intake brief or connect directly with our Nairobi advisory desk to discuss scope, sample design, and timelines.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-white text-[#002B49] font-bold text-xs uppercase tracking-wider hover:bg-slate-100 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
             >
-              <span>SUBMIT SCOPING BRIEF</span>
-              <ArrowRight className="size-3.5" />
+              <span>Submit Scoping Brief</span>
+              <ArrowRight className="size-4" />
             </Link>
             <a
               href="tel:+254721154382"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-none border border-white/30 text-white hover:bg-white/10 text-xs font-bold uppercase tracking-wider transition-all"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition-colors"
             >
-              <PhoneCall className="size-3.5" />
-              <span>CALL +254 721 154382</span>
-            </a>
-            <a
-              href="https://wa.me/254721154382"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-none border border-emerald-500/50 bg-emerald-600/20 text-emerald-300 hover:bg-emerald-600/30 text-xs font-bold uppercase tracking-wider transition-all"
-            >
-              <MessageSquare className="size-3.5" />
-              <span>WHATSAPP DESK</span>
+              <PhoneCall className="size-4" />
+              <span>+254 721 154382</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Global Footer */}
       <Footer />
-
-      {/* Mobile PWA Bottom Bar */}
       <MobilePwaBar />
     </div>
   );

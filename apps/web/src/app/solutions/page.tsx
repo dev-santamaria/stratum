@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { MobilePwaBar } from "@/components/navigation/mobile-pwa-bar";
+import { InstitutionalPageHeader } from "@/components/institutional/page-header";
 import {
   ArrowRight,
   TrendingUp,
@@ -15,30 +16,23 @@ import {
   CheckCircle2,
   Phone,
   HelpCircle,
-  FileText,
-  Workflow,
-  Search,
-  Building2,
-  Clock,
-  ShieldCheck,
 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Tailored Research — Strategic Solutions | Stratum",
   description:
-    "Stratum offers tailored research to businesses and entrepreneurs seeking to gather exclusive insights and intelligence on their specific brand, products or services.",
+    "Stratum offers tailored research to businesses and entrepreneurs seeking exclusive insights and intelligence on their brand, products, or target markets.",
 };
 
 interface SolutionItem {
   id: string;
   number: string;
   name: string;
-  kicker: string;
+  category: string;
   tagline: string;
   description: string;
-  bgClass: string;
-  borderClass: string;
-  accentBadgeClass: string;
+  accent: string;
+  iconBg: string;
   icon: React.ElementType;
   keyPoints: string[];
   deliverable: string;
@@ -51,126 +45,120 @@ const STRATUM_SOLUTIONS: SolutionItem[] = [
     id: "market-opportunity",
     number: "01",
     name: "Market Opportunity Intelligence",
-    kicker: "SOLUTION 01 // OPPORTUNITY SIZING",
-    tagline: "Identify, Size & Quantify Real Demand Across Emerging Corridors",
+    category: "Opportunity Sizing",
+    tagline: "Identify, size, and quantify demand across emerging corridors.",
     description:
-      "We help clients identify and assess market opportunities by analysing consumer needs, market dynamics, competition, informal trade distribution, and potential demand across urban and transport nodes.",
-    bgClass: "bg-[#002B49] text-white",
-    borderClass: "border-[#003A63] hover:border-sky-400/60",
-    accentBadgeClass: "bg-white/10 text-sky-200 border-white/20",
+      "We help organisations evaluate commercial opportunities by analysing unmet consumer needs, competitive structure, informal trade distribution, and realistic demand across urban and regional nodes.",
+    accent: "border-t-[#002B49]",
+    iconBg: "bg-[#002B49] text-white",
     icon: TrendingUp,
     keyPoints: [
-      "Informal vs. modern channel commercial volume sizing",
-      "Category stockout & replacement brand audit",
-      "Wholesaler margin & distributor discount triangulation",
+      "Informal vs. modern channel commercial sizing",
+      "Category stockout & replacement brand checks",
+      "Wholesaler margin & distributor pricing triangulation",
     ],
     deliverable: "Addressable Market Sizing Blueprint & Whitespace Map",
-    ctaLabel: "REQUEST INTELLIGENCE",
+    ctaLabel: "Request Intelligence",
     ctaHref: "/contact?cta=REQUEST_INTELLIGENCE&solution=market-opportunity",
   },
   {
     id: "consumer-intelligence",
     number: "02",
     name: "Consumer Intelligence",
-    kicker: "SOLUTION 02 // CONSUMER BEHAVIOUR",
-    tagline: "Understand the Why Behind Everyday Purchasing Decisions",
+    category: "Consumer Behaviour",
+    tagline: "Understand the drivers behind everyday purchasing decisions.",
     description:
-      "Through targeted fieldwork, we uncover what consumers need, want, prefer, and experience, capturing the socio-cultural and economic drivers behind everyday household basket allocations.",
-    bgClass: "bg-[#167D3C] text-white",
-    borderClass: "border-[#1B9447] hover:border-emerald-300/60",
-    accentBadgeClass: "bg-white/10 text-emerald-100 border-white/20",
+      "Through targeted field and digital research, we uncover what consumers need, prefer, and experience—capturing the socio-cultural and economic dynamics behind everyday household basket allocation.",
+    accent: "border-t-[#167D3C]",
+    iconBg: "bg-[#167D3C] text-white",
     icon: Users2,
     keyPoints: [
-      "Household wallet share & inflation coping strategies",
-      "Brand switching triggers & private-label substitutions",
-      "Single-coin physical price resistance thresholds",
+      "Household wallet share & inflation coping behavior",
+      "Brand switching triggers & value-tier substitutions",
+      "Price sensitivity & pack-size elasticity thresholds",
     ],
-    deliverable: "Household Wallet Share Log & Elasticity Curves",
-    ctaLabel: "COMMISSION CONSUMER STUDY",
+    deliverable: "Household Wallet Share & Elasticity Diagnostic",
+    ctaLabel: "Commission Consumer Study",
     ctaHref: "/contact?cta=COMMISSION_RESEARCH&solution=consumer-intelligence",
   },
   {
     id: "product-concept-testing",
     number: "03",
     name: "Product & Concept Testing",
-    kicker: "SOLUTION 03 // FORMULATION & PACKAGING",
-    tagline: "Test Formulations, Flavours & Packaging Before Commercialisation",
+    category: "Formulation & Packaging",
+    tagline: "Test formulations, packaging, and concepts before scaling.",
     description:
-      "De-risk capital investment and manufacturing runs. We evaluate product concepts, recipe formulations, sensory characteristics, pack ergonomics, and purchase intent across targeted demographic segments.",
-    bgClass: "bg-[#004B87] text-white",
-    borderClass: "border-[#0060AD] hover:border-cyan-300/60",
-    accentBadgeClass: "bg-white/10 text-cyan-100 border-white/20",
+      "De-risk manufacturing and launch capital. We evaluate product concepts, recipe formulations, sensory characteristics, packaging ergonomics, and purchase intent across target demographic cohorts.",
+    accent: "border-t-[#004B87]",
+    iconBg: "bg-[#004B87] text-white",
     icon: FlaskConical,
     keyPoints: [
-      "Localized palate, flavour & sensory profile trials",
-      "Packaging humidity resistance, friction & sachet durability",
-      "Net purchase intent vs. incumbent market leaders",
+      "Localized flavour, aroma & sensory profile trials",
+      "Packaging handling & sachet durability feedback",
+      "Net purchase intent against incumbent leaders",
     ],
     deliverable: "Sensory Evaluation Diagnostic & Concept Scorecard",
-    ctaLabel: "TEST A NEW CONCEPT",
+    ctaLabel: "Test a New Concept",
     ctaHref: "/contact?cta=COMMISSION_RESEARCH&solution=product-testing",
   },
   {
     id: "brand-intelligence",
     number: "04",
     name: "Brand Intelligence & Tracking",
-    kicker: "SOLUTION 04 // EQUITY & HEALTH",
-    tagline: "Continuously Monitor Health, Perception & Competitive Velocity",
+    category: "Brand Equity & Health",
+    tagline: "Monitor perception, awareness, and competitive momentum.",
     description:
-      "We establish longitudinal tracking panels that measure unprompted awareness, brand consideration, customer sentiment, Net Promoter Scores (NPS), and competitive vulnerability across diverse trade corridors.",
-    bgClass: "bg-[#1E293B] text-white",
-    borderClass: "border-[#334155] hover:border-indigo-400/60",
-    accentBadgeClass: "bg-white/10 text-indigo-200 border-white/20",
+      "We establish structured tracking waves measuring unaided and aided awareness, brand consideration, customer sentiment, Net Promoter Scores (NPS), and competitive shifts across priority markets.",
+    accent: "border-t-[#002B49]",
+    iconBg: "bg-[#002B49] text-white",
     icon: Sparkles,
     keyPoints: [
-      "Brand recall conversion to physical kiosk availability",
-      "Customer advocacy & reputational churn drivers",
-      "Competitor counter-moves & loyalty erosion telemetry",
+      "Brand recall conversion into physical shelf availability",
+      "Customer advocacy & churn friction drivers",
+      "Competitor promotional & positioning monitoring",
     ],
-    deliverable: "Quarterly Brand Health Tracker & NPS Sentiment Index",
-    ctaLabel: "TRACK YOUR BRAND",
+    deliverable: "Periodic Brand Health Tracker & NPS Index",
+    ctaLabel: "Track Your Brand",
     ctaHref: "/contact?cta=COMMISSION_RESEARCH&solution=brand-tracking",
   },
   {
     id: "market-entry-expansion",
     number: "05",
     name: "Market Entry & Expansion",
-    kicker: "SOLUTION 05 // JURISDICTIONAL ROADMAPS",
-    tagline: "Practically Explore New Jurisdictions With Ground-Level Execution",
+    category: "Jurisdictional Roadmaps",
+    tagline: "Explore new markets with grounded operational execution.",
     description:
-      "Moving beyond theoretical macroeconomic slide decks, Stratum builds turnkey route-to-market roadmaps analyzing AfCFTA tariff implications, local regulatory licensing, co-packer verification, and distributor economics.",
-    bgClass: "bg-[#0A3D62] text-white",
-    borderClass: "border-[#0E5284] hover:border-sky-300/60",
-    accentBadgeClass: "bg-white/10 text-sky-100 border-white/20",
+      "Moving beyond high-level macroeconomic summaries, Stratum builds practical route-to-market roadmaps assessing regional trade frameworks, regulatory steps, local co-packers, and distributor unit economics.",
+    accent: "border-t-[#167D3C]",
+    iconBg: "bg-[#167D3C] text-white",
     icon: Globe2,
     keyPoints: [
-      "Tariff optimization, standards & non-tariff barrier audits",
-      "Tier-1 distributor balance sheet & logistics fleet audits",
-      "Working capital hedging under foreign exchange volatility",
+      "Standards, licensing & non-tariff barrier reviews",
+      "Distributor capability & warehousing assessments",
+      "Working capital & pricing structure planning",
     ],
-    deliverable: "Turnkey Route-to-Market Strategy & Distributor Dossier",
-    ctaLabel: "DISCUSS MARKET ENTRY",
+    deliverable: "Route-to-Market Strategy & Partner Shortlist",
+    ctaLabel: "Discuss Market Entry",
     ctaHref: "/contact?cta=DISCUSS_MARKET_ENTRY&solution=market-entry",
   },
   {
     id: "business-intermediation",
     number: "06",
     name: "Business & Investment Intermediation",
-    kicker: "SOLUTION 06 // BILATERAL MATCHMAKING",
-    tagline: "Bridge Investment Gaps Through Bilateral Strategic Matchmaking",
+    category: "Bilateral Matchmaking",
+    tagline: "Bridge commercial and investment gaps with vetted partners.",
     description:
-      "Stratum operates dedicated bilateral sourcing and deal-facilitation desks. We bridge institutional capital, private equity, commercial enterprises, and vetted regional suppliers under confidential bilateral NDAs.",
-    bgClass: "bg-[#002B49] text-white",
-    borderClass: "border-[#004B87] hover:border-sky-300/60",
-    accentBadgeClass: "bg-white/10 text-sky-200 border-white/20",
+      "Stratum operates structured B2B sourcing and partner facilitation desks—connecting enterprises, institutional investors, and vetted regional distributors or suppliers under mutual confidentiality agreements.",
+    accent: "border-t-[#004B87]",
+    iconBg: "bg-[#004B87] text-white",
     icon: Handshake,
     keyPoints: [
-      "Actionable regional co-investment & acquisition targets",
-      "Direct Asian & African factory technical inspections",
-      "Confidential deal room repository & JV term-sheet structuring",
+      "Vetted regional commercial & co-investment introductions",
+      "Counterparty readiness & site verification support",
+      "Confidential deal room & partnership framing",
     ],
-    deliverable: "Bilateral Partner Dossier & Confidential Deal Room",
-    ctaLabel: "EXPLORE OPPORTUNITIES",
+    deliverable: "Bilateral Partner Dossier & Deal Room Support",
+    ctaLabel: "Explore Intermediation",
     ctaHref: "/contact?cta=EXPLORE_INVESTMENT&solution=business-intermediation",
   },
 ];
@@ -178,136 +166,123 @@ const STRATUM_SOLUTIONS: SolutionItem[] = [
 const PROBLEM_SOLVER_QUESTIONS = [
   {
     question: "Explore Market Opportunities",
-    answer: "Understand market dynamics, consumer demand, competitive landscapes, and emerging opportunities before entering or expanding into a market.",
+    answer: "Understand market dynamics, consumer demand, competitive landscapes, and emerging whitespace before entering or expanding.",
     solutionId: "market-opportunity",
-    serviceRef: "02 INTELLIGENCE",
+    serviceRef: "Intelligence",
   },
   {
     question: "Understand Consumer Behaviour",
-    answer: "Discover what consumers need, want, prefer, experience, and why they make everyday basket allocations.",
+    answer: "Discover what consumers need, prefer, and experience—and why they allocate household spend the way they do.",
     solutionId: "consumer-intelligence",
-    serviceRef: "01 RESEARCH",
+    serviceRef: "Research",
   },
   {
-    question: "Meet New Investors & Business Partners",
-    answer: "Identify relevant investors, businesses, strategic partners, suppliers, distributors, and other commercial connections.",
+    question: "Meet Investors & Business Partners",
+    answer: "Identify aligned investors, suppliers, distributors, and strategic commercial partners under structured confidentiality.",
     solutionId: "business-intermediation",
-    serviceRef: "04 INTERMEDIATION",
+    serviceRef: "Intermediation",
   },
   {
     question: "Track Your Brand",
-    answer: "Monitor brand health, consumer perception, competitive performance, and key brand performance indicators.",
+    answer: "Monitor brand health, awareness, perception, and competitive standing across key customer segments.",
     solutionId: "brand-intelligence",
-    serviceRef: "01 RESEARCH",
+    serviceRef: "Research",
   },
   {
-    question: "Assess Consumer Satisfaction",
-    answer: "Hear directly from consumers and understand their experiences with your brand, products, and services.",
+    question: "Assess Customer Satisfaction",
+    answer: "Hear directly from end-users and trade customers about friction points across your products and service delivery.",
     solutionId: "consumer-intelligence",
-    serviceRef: "01 RESEARCH",
+    serviceRef: "Research",
   },
   {
     question: "Test a New Product",
-    answer: "Test concepts, products, flavours, packaging, positioning, and consumer reception before making major commercial decisions.",
+    answer: "Validate concepts, recipes, packaging formats, and pricing before committing major launch capital.",
     solutionId: "product-concept-testing",
-    serviceRef: "01 RESEARCH",
+    serviceRef: "Research",
   },
   {
-    question: "Monitor Brand Performance",
-    answer: "Establish and utilise relevant KPIs to measure, track, and improve brand performance across target markets.",
-    solutionId: "brand-intelligence",
-    serviceRef: "02 INTELLIGENCE",
+    question: "Plan Regional Expansion",
+    answer: "Evaluate distribution partners, regulatory steps, and pricing strategy before entering a new East African market.",
+    solutionId: "market-entry-expansion",
+    serviceRef: "Market Access",
   },
 ];
 
 export default function SolutionsPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground pb-16 sm:pb-0">
-      {/* 1. Global Navigation Bar */}
+    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-[#002B49] selection:text-white pb-16 sm:pb-0">
       <Navbar />
 
-      {/* 2. Hero Header: Minimalist Inter Typography, Sharp Edges */}
-      <section className="py-12 sm:py-16 border-b border-border/80 bg-slate-50 dark:bg-card/40">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-none border border-border/80 bg-background text-[11px] font-mono font-semibold text-primary shadow-2xs">
-              <Workflow className="size-3 text-primary shrink-0" />
-              <span>OUR SOLUTIONS &bull; TAILORED RESEARCH DESK</span>
-            </div>
+      <InstitutionalPageHeader
+        variant="navy"
+        backgroundImage="/images/landing-consumer.jpg"
+        breadcrumbs={[{ label: "Capabilities" }, { label: "Tailored Solutions" }]}
+        eyebrow="Tailored Research Desk"
+        title="Tailored Research Solutions"
+        description="Stratum designs bespoke research and advisory mandates for enterprises, investors, and entrepreneurs seeking exclusive empirical intelligence on their brand, products, or target markets."
+        actions={
+          <>
+            <Link
+              href="/contact?cta=COMMISSION_RESEARCH"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
+            >
+              <span>Commission a Study</span>
+              <ArrowRight className="size-4" />
+            </Link>
+            <a
+              href="#problem-solver"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
+            >
+              <HelpCircle className="size-4" />
+              <span>What Do You Need to Know?</span>
+            </a>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/25 hover:bg-white/10 text-slate-100 text-sm font-medium transition-colors"
+            >
+              <span>Our 6 Services</span>
+            </Link>
+          </>
+        }
+      />
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium text-foreground tracking-tight leading-tight">
-              Tailored Research
-            </h1>
-
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-3xl font-normal">
-              Stratum offers tailored research to businesses and entrepreneurs seeking to gather exclusive insights and intelligence on their specific brand, products or services.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <Link
-                href="/contact?cta=COMMISSION_RESEARCH"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-primary text-primary-foreground font-semibold text-xs uppercase tracking-wider hover:bg-primary/90 transition-all shadow-xs"
-              >
-                <span>COMMISSION A STUDY</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-              <a
-                href="#problem-solver"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none border border-border/80 bg-card hover:bg-muted text-foreground text-xs font-semibold uppercase tracking-wider transition-all shadow-2xs"
-              >
-                <HelpCircle className="size-3.5 text-primary" />
-                <span>WHAT DO YOU NEED TO KNOW?</span>
-              </a>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none border border-border/80 bg-card hover:bg-muted text-foreground text-xs font-semibold uppercase tracking-wider transition-all shadow-2xs"
-              >
-                <span>OUR 6 SERVICES</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. "WHAT DO YOU NEED TO KNOW?" PROBLEM SOLVER (Sharp Rectangular Cards) */}
-      <section id="problem-solver" className="py-14 sm:py-20 border-b border-border/80 bg-background scroll-mt-20">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
-          <div className="max-w-3xl space-y-1.5">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary">
-              DECISION-GRADE PROBLEM SOLVER
+      {/* Problem Solver Navigation */}
+      <section id="problem-solver" className="py-16 sm:py-24 border-b border-border bg-background scroll-mt-24">
+        <div className="institutional-container space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
+              Decision-Led Scoping
             </span>
-            <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Tell Us What You Need to Understand. We’ll Help You Find the Answer.
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+              Tell Us What You Need to Understand. We&apos;ll Help You Find the Answer.
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Every mandate begins with a fundamental commercial question. Select the challenge facing your leadership team to inspect our tailored solution methodology:
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
+              Every engagement starts with a clear business question. Select the objective closest to your mandate to jump directly to the matching solution.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {PROBLEM_SOLVER_QUESTIONS.map((item, idx) => (
               <a
-                key={idx}
+                key={item.question}
                 href={`#${item.solutionId}`}
-                className="p-5 rounded-none border border-border/80 bg-card hover:border-primary/60 hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 group flex flex-col justify-between space-y-3 cursor-pointer"
+                className="p-6 border border-border bg-card hover:border-[#004B87] transition-colors group flex flex-col justify-between space-y-4 cursor-pointer"
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[10px] font-mono border-b border-border/60 pb-2">
-                    <span className="font-bold text-primary px-2 py-0.5 rounded-none bg-primary/10 border border-primary/20">
-                      QUESTION 0{idx + 1}
-                    </span>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-xs font-mono border-b border-border pb-2.5">
+                    <span className="font-semibold text-[#004B87]">0{idx + 1}</span>
                     <span className="text-muted-foreground uppercase">{item.serviceRef}</span>
                   </div>
-                  <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
+                  <h3 className="text-base font-semibold text-foreground group-hover:text-[#004B87] dark:group-hover:text-sky-300 transition-colors leading-snug">
                     {item.question}
                   </h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {item.answer}
                   </p>
                 </div>
-                <div className="pt-2 text-xs font-semibold text-primary flex items-center gap-1 group-hover:underline">
-                  <span className="uppercase text-[11px] tracking-wider">EXPLORE SCOPE</span>
-                  <ArrowRight className="size-3 transition-transform group-hover:translate-x-1" />
+                <div className="pt-2 text-xs font-semibold text-[#004B87] flex items-center gap-1.5">
+                  <span>Explore Solution</span>
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
                 </div>
               </a>
             ))}
@@ -315,89 +290,89 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* 4. THE SIX TAILORED SOLUTIONS: Tall WordPress-Style Sharp-Edged Colored Cards */}
-      <section className="py-14 sm:py-20 border-b border-border/80 bg-slate-50 dark:bg-card/40">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-10">
-          <div className="max-w-3xl space-y-1.5">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary">
-              COMPREHENSIVE SOLUTION SUITE
+      {/* Six Tailored Solutions */}
+      <section className="py-16 sm:py-24 border-b border-border bg-[#F4F7FA] dark:bg-card/40">
+        <div className="institutional-container space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#167D3C]">
+              Comprehensive Solution Suite
             </span>
-            <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Six Tailored Solutions For Emerging Markets
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+              Six Tailored Solutions for Growth Markets
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Designed around the commercial realities of businesses, brands, institutional investors, and expanding enterprises:
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
+              Structured around the commercial realities facing brands, investors, and regional operators.
             </p>
           </div>
 
-          {/* WordPress Grid: 6 Tall Sharp Cards with Colored Backgrounds */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {STRATUM_SOLUTIONS.map((sol) => {
               const Icon = sol.icon;
               return (
                 <div
                   key={sol.id}
                   id={sol.id}
-                  className={`${sol.bgClass} border ${sol.borderClass} rounded-none p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-sm transition-all duration-200 group hover:-translate-y-1 hover:shadow-md min-h-[480px] scroll-mt-24`}
+                  className={`bg-background border border-border border-t-[3px] ${sol.accent} p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:border-[#004B87] transition-colors scroll-mt-28`}
                 >
-                  {/* Top Section */}
                   <div className="space-y-4">
-                    {/* Number + Icon Strip */}
-                    <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                      <span className="font-mono text-xs font-bold tracking-wider opacity-90">
-                        {sol.kicker}
-                      </span>
-                      <div className="size-9 rounded-none bg-white/15 border border-white/20 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
-                        <Icon className="size-4.5" />
+                    <div className="flex items-center justify-between border-b border-border pb-4">
+                      <div className={`size-10 flex items-center justify-center ${sol.iconBg}`}>
+                        <Icon className="size-5" />
+                      </div>
+                      <div className="text-right">
+                        <span className="font-mono text-xs font-semibold text-muted-foreground block">
+                          Solution {sol.number}
+                        </span>
+                        <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#004B87]">
+                          {sol.category}
+                        </span>
                       </div>
                     </div>
 
-                    {/* Title + Tagline */}
-                    <div className="space-y-1">
-                      <h3 className="text-lg sm:text-xl font-medium tracking-tight text-white">
+                    <div className="space-y-1.5">
+                      <h3 className="text-xl font-semibold tracking-tight text-foreground">
                         {sol.name}
                       </h3>
-                      <p className="text-[11px] font-mono text-white/80 uppercase tracking-wider">
+                      <p className="text-sm font-medium text-[#167D3C] dark:text-emerald-400">
                         {sol.tagline}
                       </p>
                     </div>
 
-                    {/* Brief Description */}
-                    <p className="text-xs sm:text-sm text-white/90 leading-relaxed font-normal">
+                    <p className="text-[15px] text-muted-foreground leading-relaxed">
                       {sol.description}
                     </p>
 
-                    {/* Key Questions / Capabilities */}
-                    <div className="space-y-2 pt-2 border-t border-white/10">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-white/70 block">
-                        CORE BUSINESS FOCUS:
+                    <div className="space-y-2 pt-3 border-t border-border">
+                      <span className="text-xs font-semibold uppercase tracking-[0.1em] text-foreground block">
+                        Core Focus Areas
                       </span>
-                      {sol.keyPoints.map((pt) => (
-                        <div key={pt} className="flex items-start gap-2 text-xs text-white/90">
-                          <CheckCircle2 className="size-3.5 text-white/80 shrink-0 mt-0.5" />
-                          <span className="leading-snug">{pt}</span>
-                        </div>
-                      ))}
+                      <ul className="space-y-2">
+                        {sol.keyPoints.map((pt) => (
+                          <li key={pt} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <CheckCircle2 className="size-4 text-[#167D3C] shrink-0 mt-0.5" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
 
-                  {/* Bottom Deliverable & Action Button */}
-                  <div className="pt-4 border-t border-white/15 space-y-3">
-                    <div className="space-y-0.5">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-white/70 block">
-                        CORE DELIVERABLE:
+                  <div className="pt-4 border-t border-border space-y-4">
+                    <div className="space-y-1">
+                      <span className="text-xs font-mono uppercase tracking-[0.1em] text-muted-foreground block">
+                        Primary Deliverable
                       </span>
-                      <span className="text-xs font-medium text-white block">
+                      <span className="text-sm font-semibold text-foreground block">
                         {sol.deliverable}
                       </span>
                     </div>
 
                     <Link
                       href={sol.ctaHref}
-                      className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-none bg-white text-[#002B49] font-semibold text-xs uppercase tracking-wider hover:bg-slate-100 transition-colors shadow-xs"
+                      className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white font-semibold text-sm transition-colors"
                     >
                       <span>{sol.ctaLabel}</span>
-                      <ArrowRight className="size-3.5" />
+                      <ArrowRight className="size-4" />
                     </Link>
                   </div>
                 </div>
@@ -407,53 +382,41 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* 5. SIGNATURE MIDNIGHT NAVY CORPORATE CTA BANNER (#002B49) */}
-      <section className="py-12 sm:py-16 bg-[#002B49] text-white rounded-none border-b border-border/80">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-none bg-white/10 border border-white/20 text-[10px] font-mono text-white/90">
-                <Sparkles className="size-3 text-sky-300" />
-                <span>NAIROBI ADVISORY &bull; TAILORED RESEARCH DESK</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-white">
-                Understand the Market. Identify the Opportunity. Make Better Decisions.
-              </h2>
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-normal">
-                Whether you are entering a new market, launching a product, tracking your brand, evaluating an investment opportunity, or seeking strategic business connections, Stratum provides the intelligence to help you move forward.
-              </p>
-            </div>
+      {/* Bottom CTA */}
+      <section className="py-16 sm:py-20 bg-[#002B49] text-white border-b border-[#12466E]">
+        <div className="institutional-container flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-200">
+              Nairobi Tailored Research Desk
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Understand the Market. Identify the Opportunity. Make Better Decisions.
+            </h2>
+            <p className="text-[15px] sm:text-base text-slate-200 leading-relaxed">
+              Whether you are entering a new market, launching a product, tracking your brand, or evaluating an investment thesis, Stratum provides independent evidence to guide your move.
+            </p>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
-                href="/contact?cta=COMMISSION_RESEARCH"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-white text-[#002B49] font-semibold text-xs uppercase tracking-wider hover:bg-slate-100 transition-colors shadow-xs"
-              >
-                <span>COMMISSION A STUDY</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-none border border-white/30 bg-transparent text-white font-semibold text-xs uppercase tracking-wider hover:bg-white/10 transition-colors"
-              >
-                <Phone className="size-3.5" />
-                <span>CALL NAIROBI HQ</span>
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-none border border-white/30 bg-transparent text-white font-semibold text-xs uppercase tracking-wider hover:bg-white/10 transition-colors"
-              >
-                <span>EXPLORE OUR 6 SERVICES</span>
-              </Link>
-            </div>
+          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+            <Link
+              href="/contact?cta=COMMISSION_RESEARCH"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
+            >
+              <span>Commission a Study</span>
+              <ArrowRight className="size-4" />
+            </Link>
+            <a
+              href="tel:+254721154382"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition-colors"
+            >
+              <Phone className="size-4 text-[#22C55E]" />
+              <span>Call Nairobi HQ</span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Global Footer */}
       <Footer />
-
-      {/* Native Mobile PWA Bottom Bar */}
       <MobilePwaBar />
     </div>
   );

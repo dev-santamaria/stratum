@@ -1,275 +1,356 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  Pause,
+  Play,
 } from "lucide-react";
 
 interface HeroSlide {
   id: string;
-  badge: string;
-  kicker: string;
+  index: string;
+  shortLabel: string;
+  eyebrow: string;
   title: string;
-  tagline: string;
   subtitle: string;
   image: string;
   alt: string;
-  captionTitle: string;
-  captionDetail: string;
-  primaryCta: {
-    label: string;
-    href: string;
-  };
-  secondaryCta: {
-    label: string;
-    href: string;
-  };
+  fieldNoteTitle: string;
+  fieldNoteBody: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
 }
+
+const SLIDE_DURATION_MS = 7500;
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "slide-1",
-    badge: "PAN-AFRICAN INTELLIGENCE & ADVISORY",
-    kicker: "NAIROBI HQ • EAST AFRICA CORRIDOR",
-    title: "Bridging Investment Gaps Through Intelligence, Insight & Intermediation",
-    tagline: "Intelligence That Moves Business Forward",
+    id: "nairobi-hq",
+    index: "01",
+    shortLabel: "Nairobi HQ & Advisory",
+    eyebrow: "Stratum Research Ltd • Nairobi Headquarters",
+    title: "Primary Market Intelligence for Decisions That Cannot Afford Guesswork.",
     subtitle:
-      "Stratum is a market intelligence and business intermediation firm helping businesses, investors, brands, and entrepreneurs make informed commercial decisions in complex and emerging markets.",
+      "We combine ground-truth human fieldwork, public opinion polling, and vetted B2B commercial intermediation to help enterprises and investors navigate East Africa and emerging corridors.",
     image: "/images/landing-nairobi-skyline.jpg",
-    alt: "Stratum corporate headquarters in Nairobi Upper Hill overlooking East African financial hub",
-    captionTitle: "STRATUM NAIROBI HEADQUARTERS",
-    captionDetail: "Regional advisory desk coordinating subnational fieldwork and market intelligence.",
-    primaryCta: {
-      label: "PORTFOLIO",
-      href: "/portfolio",
-    },
-    secondaryCta: {
-      label: "COMMISSION A STUDY",
-      href: "/contact?cta=COMMISSION_RESEARCH",
-    },
+    alt: "Nairobi financial skyline overlooking East Africa commercial hub",
+    fieldNoteTitle: "Westlands Advisory Desk",
+    fieldNoteBody:
+      "Direct scoping, bilateral NDA execution, and double-blind empirical research coordination across East Africa.",
+    primaryCta: { label: "Commission a Study", href: "/contact?cta=COMMISSION_RESEARCH" },
+    secondaryCta: { label: "Explore Insights", href: "/insights" },
   },
   {
-    id: "slide-2",
-    badge: "PRIMARY GROUND TRUTH & INFORMAL TRADE",
-    kicker: "CONSUMER FIELD RESEARCH",
+    id: "informal-retail",
+    index: "02",
+    shortLabel: "Informal Retail Ground Truth",
+    eyebrow: "Primary Fieldwork • Traditional Trade Channels",
     title: "See the Opportunity. Understand the Market. Make the Connection.",
-    tagline: "Empirical Ground Truth Where Real Commerce Transacts",
     subtitle:
-      "Capturing authentic consumer demand where over 80% of retail transactions occur—in informal kiosks, wholesale open-air markets, and neighborhood distribution nodes.",
+      "Capturing authentic consumer demand where everyday retail commerce actually transacts—inside neighborhood dukas, open-air wholesale markets, and subnational distribution corridors.",
     image: "/images/landing-market-produce.jpg",
-    alt: "Field research and commodity price audits in open-air retail trade hubs",
-    captionTitle: "PRIMARY COMMODITY TELEMETRY",
-    captionDetail: "GPS-tagged field audits, daily price elasticity, and informal distributor networks.",
-    primaryCta: {
-      label: "COMMISSION A STUDY",
-      href: "/contact?cta=COMMISSION_RESEARCH",
-    },
-    secondaryCta: {
-      label: "METHODOLOGY",
-      href: "/how-we-work",
-    },
+    alt: "Vibrant East African open-air retail market and trade activity",
+    fieldNoteTitle: "GPS-Geofenced Field Audits",
+    fieldNoteBody:
+      "Vernacular interviews, off-shelf pricing sweeps, and working-capital turnover telemetry verified on the ground.",
+    primaryCta: { label: "Our 5-Stage Methodology", href: "/how-we-work" },
+    secondaryCta: { label: "Inspect Sample Briefs", href: "/research-briefs" },
   },
   {
-    id: "slide-3",
-    badge: "CROSS-BORDER COMMERCIAL EXPANSION",
-    kicker: "GROWTH HUBS & URBAN CENTERS",
-    title: "Connecting Businesses to High-Growth Emerging Markets",
-    tagline: "Actionable Intelligence for Scalable Capital Deployment",
+    id: "growth-gateways",
+    index: "03",
+    shortLabel: "Commercial Expansion",
+    eyebrow: "Market Access & Feasibility • Emerging Gateways",
+    title: "Connecting Enterprises to High-Growth African Commercial Markets.",
     subtitle:
-      "We provide multi-market feasibility analysis, partner due diligence, and regulatory intelligence across fast-growing African commercial capitals.",
+      "Multi-market feasibility sizing, competitor margin diagnostics, and physical partner due diligence structured for confident capital deployment across frontier urban centers.",
     image: "/images/landing-skyline.jpg",
-    alt: "Modern African metropolitan business towers and cross-border commercial skyline",
-    captionTitle: "METROPOLITAN TRADE GATEWAYS",
-    captionDetail: "Cross-border sector mapping, market sizing, and commercial due diligence.",
-    primaryCta: {
-      label: "PORTFOLIO",
-      href: "/portfolio",
-    },
-    secondaryCta: {
-      label: "CONTACT STRATUM",
-      href: "/contact",
-    },
+    alt: "Modern African metropolitan business district skyline",
+    fieldNoteTitle: "Counterparty Due Diligence",
+    fieldNoteBody:
+      "On-site warehouse verification, regulatory licensing checks, and structured bilateral Deal Rooms.",
+    primaryCta: { label: "Explore 6 Services", href: "/services" },
+    secondaryCta: { label: "Industry Practices", href: "/industries" },
   },
   {
-    id: "slide-4",
-    badge: "STRATEGIC FORESIGHT & SATELLITE PERSPECTIVE",
-    kicker: "PAN-AFRICAN VANTAGE",
-    title: "Clear Foresight Across Dynamic Frontier Economies",
-    tagline: "A Broader Vantage Point for Confident Strategic Moves",
+    id: "macro-foresight",
+    index: "04",
+    shortLabel: "Polling & Applied A.I.",
+    eyebrow: "Stratum Polls & Stratum A.I. • Longitudinal Foresight",
+    title: "Clear Empirical Foresight Across Dynamic Frontier Economies.",
     subtitle:
-      "Elevate above fragmented market noise with comprehensive industry benchmarks, predictive consumer trajectories, and bilateral deal screening.",
+      "Pairing recurring public opinion pulses and applied econometric models with hands-on corporate A.I. enablement so leadership teams act on verified signals rather than market noise.",
     image: "/images/landing-savannah-aerial.jpg",
-    alt: "Aerial landscape view symbolizing broad market foresight and perspective",
-    captionTitle: "MACRO MARKET HORIZONS",
-    captionDetail: "Strategic forecasting, supply chain mapping, and whitespace identification.",
-    primaryCta: {
-      label: "PORTFOLIO",
-      href: "/portfolio",
-    },
-    secondaryCta: {
-      label: "RESEARCH BRIEFS",
-      href: "/research-briefs",
-    },
+    alt: "Expansive aerial African landscape symbolizing strategic foresight",
+    fieldNoteTitle: "Stratum Polls & A.I. Lab",
+    fieldNoteBody:
+      "Post-stratified opinion tracking, anomaly-checked datasets, and workplace A.I. productivity training.",
+    primaryCta: { label: "Open Stratum Polls", href: "/polls" },
+    secondaryCta: { label: "View Portfolio Pillars", href: "/portfolio" },
   },
   {
-    id: "slide-5",
-    badge: "LOGISTICS & MARITIME TRADE CORRIDORS",
-    kicker: "TRADE FLOWS & SUPPLY CHAINS",
-    title: "Navigating Supply Chains & Strategic Trade Corridors",
-    tagline: "Empirical Insights into Tariffs, Ports & Distribution Networks",
+    id: "trade-corridors",
+    index: "05",
+    shortLabel: "Bilateral Trade Corridors",
+    eyebrow: "South-South Intermediation • Maritime & Overland Corridors",
+    title: "Navigating Supply Chains & Cross-Border Trade Corridors.",
     subtitle:
-      "Evaluate cross-border freight corridors, port turnaround velocities, and regional wholesale networks to establish resilient supply chains.",
+      "Evaluating port turnaround dynamics, direct factory sourcing between Asia and Africa, and escrow-backed commercial marketplace execution via Stratum Digital.",
     image: "/images/landing-port.jpg",
-    alt: "Maritime shipping port and logistics corridor infrastructure",
-    captionTitle: "CORRIDOR LOGISTICS",
-    captionDetail: "Port clearance telemetry, cross-border road transit, and wholesale margin audits.",
-    primaryCta: {
-      label: "COMMISSION A STUDY",
-      href: "/contact?cta=COMMISSION_RESEARCH",
-    },
-    secondaryCta: {
-      label: "INDUSTRY PRACTICES",
-      href: "/industries",
-    },
+    alt: "Maritime container port and cross-border logistics infrastructure",
+    fieldNoteTitle: "Stratum Digital & Escrow",
+    fieldNoteBody:
+      "Verified supplier storefronts, B2B trade auctions, and milestone-protected cross-border settlement.",
+    primaryCta: { label: "Visit Marketplace", href: "/marketplace" },
+    secondaryCta: { label: "Discuss Market Entry", href: "/contact?cta=DISCUSS_MARKET_ENTRY" },
   },
 ];
 
+/**
+ * Innovative Gartner-grade photographic Hero Carousel featuring:
+ *   - Smooth crossfading full-bleed photography with architectural Midnight Navy mask
+ *   - Dynamic active-slide Field Briefing panel + anchored Institutional Gateway links
+ *   - Interactive bottom 5-chapter index rail with animated progress bar & pause/play control
+ */
 export function HeroCarousel() {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [current, setCurrent] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const [isHovered, setIsHovered] = useState(false);
 
   const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    setCurrent((prev) => (prev + 1) % HERO_SLIDES.length);
   }, []);
 
   const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+    setCurrent((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   }, []);
 
-  const goToSlide = (index: number) => {
-    setCurrentSlide(index);
-  };
-
   useEffect(() => {
-    if (isPlaying) {
-      timerRef.current = setInterval(() => {
-        nextSlide();
-      }, 7000);
-    }
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isPlaying, nextSlide]);
+    if (!isPlaying || isHovered) return;
+    const timer = setInterval(nextSlide, SLIDE_DURATION_MS);
+    return () => clearInterval(timer);
+  }, [isPlaying, isHovered, nextSlide]);
 
-  const slide = HERO_SLIDES[currentSlide];
+  const activeSlide = HERO_SLIDES[current];
 
   return (
     <section
-      className="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-center border-b border-border/80 bg-slate-950 overflow-hidden"
-      onMouseEnter={() => setIsPlaying(false)}
-      onMouseLeave={() => setIsPlaying(true)}
-      aria-label="Stratum Featured Intelligence Slider"
+      aria-label="Featured institutional highlights"
+      className="relative bg-[#002B49] text-white overflow-hidden border-b border-[#12466E]"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      {/* 1. FULL-BLEED BACKGROUND PHOTOGRAPHIC SLIDES */}
-      {HERO_SLIDES.map((s, idx) => (
-        <div
-          key={s.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            currentSlide === idx ? "opacity-100 z-0" : "opacity-0 pointer-events-none"
-          }`}
-        >
-          <Image
-            src={s.image}
-            alt={s.alt}
-            fill
-            priority={idx === 0}
-            className="object-cover transition-transform duration-1000 scale-[1.02]"
-            sizes="100vw"
-          />
-        </div>
-      ))}
-
-      {/* 2. ASYMMETRIC GRADIENT OVERLAY (Deep on left for text legibility, 100% transparent on right so photography is vivid and visible) */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.88)_0%,rgba(2,6,23,0.92)_60%,rgba(2,6,23,0.65)_100%)] sm:bg-[linear-gradient(90deg,#020617_0%,#020617_38%,rgba(2,6,23,0.75)_54%,rgba(2,6,23,0.18)_70%,transparent_85%)] z-10 pointer-events-none" />
-
-      {/* 3. FOREGROUND EDITORIAL CONTENT (Thin Inter Typography, Minimal, Mobile-First) */}
-      <div className="relative z-20 mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 py-12 sm:py-16 lg:py-20 flex flex-col justify-between min-h-[540px] sm:min-h-[600px] lg:min-h-[640px]">
-        
-        {/* Main Content Area (Positioned Left, allowing right side of photo to shine) */}
-        <div className="max-w-2xl space-y-4 sm:space-y-5 my-auto">
-          
-          {/* Refined Headline — Scaled to Thin, Elegant Inter Proportion (Non-Bulky) */}
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-normal sm:font-medium text-white tracking-tight leading-snug max-w-xl transition-all duration-300">
-            {slide.title}
-          </h1>
-
-          {/* Tagline / Sub-heading */}
-          <div className="text-xs sm:text-[13px] font-medium text-emerald-400 tracking-normal border-l-2 border-emerald-400 pl-3 py-0.5">
-            {slide.tagline}
-          </div>
-
-          {/* Description Paragraph: Brief, Clean */}
-          <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed font-normal max-w-xl transition-opacity duration-300">
-            {slide.subtitle}
-          </p>
-
-          {/* Action Buttons in CAPS */}
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <Link
-              href={slide.primaryCta.href}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none bg-primary text-primary-foreground font-semibold text-xs uppercase tracking-wider shadow-md hover:bg-primary/90 transition-all active:scale-[0.99] cursor-pointer"
+      {/* 1. Crossfading Full-Bleed Background Photography Layer */}
+      <div className="absolute inset-0 z-0">
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === current;
+          return (
+            <div
+              key={slide.id}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+                isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
             >
-              <span>{slide.primaryCta.label}</span>
-              <ArrowRight className="size-3.5" />
-            </Link>
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={idx === 0}
+                className={`object-cover object-center transition-transform duration-[8000ms] ease-out ${
+                  isActive ? "scale-105" : "scale-100"
+                }`}
+                sizes="100vw"
+              />
+              {/* Crisp Architectural Midnight Navy Editorial Gradient Mask */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#04182B]/96 via-[#002B49]/88 to-[#002B49]/62" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#04182B]/85 via-transparent to-[#04182B]/35" />
+            </div>
+          );
+        })}
+      </div>
 
-            <Link
-              href={slide.secondaryCta.href}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none border border-white/30 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs uppercase tracking-wider transition-all backdrop-blur-md cursor-pointer"
-            >
-              <span>{slide.secondaryCta.label}</span>
-              <ArrowRight className="size-3.5 -rotate-45 text-emerald-400" />
-            </Link>
+      {/* 2. Main Editorial Hero Grid */}
+      <div className="relative z-10 institutional-container pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[430px] lg:min-h-[470px]">
+          {/* Left 7 Columns: Dynamic Slide Headline & CTAs */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="h-0.5 w-10 bg-[#22C55E]" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-200">
+                {activeSlide.eyebrow}
+              </span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight leading-[1.08] text-white">
+              {activeSlide.title}
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl font-normal">
+              {activeSlide.subtitle}
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              <Link
+                href={activeSlide.primaryCta.href}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-white text-[#002B49] hover:bg-slate-100 text-[15px] font-semibold transition-colors rounded-[2px]"
+              >
+                <span>{activeSlide.primaryCta.label}</span>
+                <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                href={activeSlide.secondaryCta.href}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-white/40 bg-[#002B49]/40 backdrop-blur-xs hover:bg-white/15 text-white text-[15px] font-medium transition-colors rounded-[2px]"
+              >
+                <span>{activeSlide.secondaryCta.label}</span>
+              </Link>
+            </div>
           </div>
 
+          {/* Right 5 Columns: Anchored Institutional Gateway + Active Slide Focus Card */}
+          <div className="lg:col-span-5">
+            <div className="bg-white/98 text-[#0C1E33] border-t-[4px] border-t-[#167D3C] shadow-2xl">
+              {/* Dynamic Active Field Focus */}
+              <div className="px-6 sm:px-7 py-5 bg-[#F4F7FA] border-b border-border space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold uppercase tracking-[0.12em] text-[#167D3C]">
+                    Active Desk Focus
+                  </span>
+                  <span className="font-mono text-muted-foreground">
+                    {activeSlide.index} / 0{HERO_SLIDES.length}
+                  </span>
+                </div>
+                <h2 className="text-base font-semibold text-foreground">
+                  {activeSlide.fieldNoteTitle}
+                </h2>
+                <p className="text-sm text-muted-foreground leading-snug">
+                  {activeSlide.fieldNoteBody}
+                </p>
+              </div>
+
+              {/* Quick Institutional Entrypoints */}
+              <div className="divide-y divide-border">
+                <Link
+                  href="/how-we-work"
+                  className="flex items-center justify-between gap-4 px-6 sm:px-7 py-4 hover:bg-[#F4F7FA] transition-colors group"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-foreground group-hover:text-[#004B87]">
+                      5-Stage Research &amp; Quality Methodology
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Ethical fieldwork, informed consent &amp; double-blind quality review
+                    </p>
+                  </div>
+                  <ArrowRight className="size-4 text-muted-foreground group-hover:text-[#004B87] shrink-0" />
+                </Link>
+
+                <Link
+                  href="/polls"
+                  className="flex items-center justify-between gap-4 px-6 sm:px-7 py-4 hover:bg-[#F4F7FA] transition-colors group"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-foreground group-hover:text-[#004B87]">
+                      Stratum Polls &amp; Public Sentiment
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Open community pulses and longitudinal regional waves
+                    </p>
+                  </div>
+                  <ArrowRight className="size-4 text-muted-foreground group-hover:text-[#004B87] shrink-0" />
+                </Link>
+
+                <Link
+                  href="/marketplace"
+                  className="flex items-center justify-between gap-4 px-6 sm:px-7 py-4 hover:bg-[#F4F7FA] transition-colors group"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-foreground group-hover:text-[#004B87]">
+                      Stratum Marketplace &amp; Products
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Curated commercial goods, regional products &amp; vetted sellers
+                    </p>
+                  </div>
+                  <ArrowRight className="size-4 text-muted-foreground group-hover:text-[#004B87] shrink-0" />
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
 
-        {/* Bottom Floating Bar: Minimalist Slide Counter & Prev/Next Controls (Pure Controls, No Location/Caption Clutter) */}
-        <div className="pt-6 flex items-center justify-between border-t border-white/15 text-white/80">
-          {/* Simple Tab Indicator */}
-          <div className="flex items-center gap-2 text-[11px] font-mono text-slate-300">
-            <span className="size-2 rounded-none bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-white/90 uppercase tracking-wider">STRATUM PAN-AFRICAN INTELLIGENCE</span>
+      {/* 3. INNOVATIVE INTERACTIVE CHAPTER INDEX RAIL */}
+      <div className="relative z-10 border-t border-white/15 bg-[#04182B]/80 backdrop-blur-md">
+        <div className="institutional-container flex items-stretch justify-between gap-4">
+          {/* Desktop 5-Chapter Interactive Tabs */}
+          <div className="hidden md:grid grid-cols-5 flex-1 divide-x divide-white/10">
+            {HERO_SLIDES.map((slide, idx) => {
+              const isActive = idx === current;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setCurrent(idx)}
+                  className={`relative text-left px-4 py-4 transition-colors cursor-pointer group ${
+                    isActive
+                      ? "bg-white/10 text-white"
+                      : "text-slate-300 hover:bg-white/5 hover:text-white"
+                  }`}
+                >
+                  {/* Animated Top Accent Line */}
+                  <span
+                    className={`absolute top-0 left-0 h-[3px] transition-all duration-500 ${
+                      isActive ? "w-full bg-[#22C55E]" : "w-0 bg-sky-400 group-hover:w-1/3"
+                    }`}
+                  />
+                  <div className="font-mono text-[11px] text-sky-300 mb-0.5">{slide.index}</div>
+                  <div className="text-xs font-medium leading-snug truncate">
+                    {slide.shortLabel}
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Modern Navigation Arrows */}
-          <div className="flex items-center gap-2">
+          {/* Mobile Slide Indicator */}
+          <div className="flex md:hidden items-center gap-2 py-3.5 text-xs text-slate-200">
+            <span className="font-mono font-semibold text-[#22C55E]">{activeSlide.index}</span>
+            <span className="truncate font-medium">{activeSlide.shortLabel}</span>
+          </div>
+
+          {/* Compact Carousel Controls (Prev / Play-Pause / Next) */}
+          <div className="flex items-center gap-1.5 py-2.5 pl-3 border-l border-white/10 shrink-0">
             <button
               type="button"
               onClick={prevSlide}
-              className="size-9 rounded-none border border-white/20 bg-black/40 hover:bg-white/20 hover:border-white/50 text-white flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
               aria-label="Previous slide"
-              title="Previous slide"
+              className="p-2 border border-white/20 hover:bg-white/15 text-white transition-colors cursor-pointer"
             >
-              <ChevronLeft className="size-5" />
+              <ChevronLeft className="size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsPlaying((p) => !p)}
+              aria-label={isPlaying ? "Pause carousel" : "Play carousel"}
+              className="p-2 border border-white/20 hover:bg-white/15 text-white transition-colors cursor-pointer"
+            >
+              {isPlaying ? <Pause className="size-4" /> : <Play className="size-4" />}
             </button>
             <button
               type="button"
               onClick={nextSlide}
-              className="size-9 rounded-none border border-white/20 bg-black/40 hover:bg-white/20 hover:border-white/50 text-white flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
               aria-label="Next slide"
-              title="Next slide"
+              className="p-2 border border-white/20 hover:bg-white/15 text-white transition-colors cursor-pointer"
             >
-              <ChevronRight className="size-5" />
+              <ChevronRight className="size-4" />
             </button>
           </div>
         </div>
-
       </div>
     </section>
   );

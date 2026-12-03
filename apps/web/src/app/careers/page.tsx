@@ -1,8 +1,10 @@
 import React from "react";
 import Link from "next/link";
+import { Metadata } from "next";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { MobilePwaBar } from "@/components/navigation/mobile-pwa-bar";
+import { InstitutionalPageHeader } from "@/components/institutional/page-header";
 import {
   Briefcase,
   Users2,
@@ -13,7 +15,6 @@ import {
   MapPin,
   Mail,
   ShieldCheck,
-  Clock,
   Building2,
   Award,
   Handshake,
@@ -21,377 +22,337 @@ import {
   TrendingUp,
   Zap,
   HeartHandshake,
+  Lock,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Careers & Field Fellowship at Stratum — Volunteering, Gigs & Careers",
+export const metadata: Metadata = {
+  title: "Careers & Field Fellowship — Volunteering, Gigs & Staff Roles | Stratum",
   description:
-    "Explore career, volunteering, and on-demand gig opportunities with Stratum Research Ltd. Join our grassroots field envoy fellowship, develop verified empirical research skills, and advance to permanent leadership.",
+    "Explore career, volunteering, and on-demand field gig pathways with Stratum Research Ltd. Join our grassroots Field Envoy Fellowship and grow with our Nairobi research desk.",
 };
 
-const OPEN_ROLES = [
+const ELEVATION_PATHWAYS = [
   {
-    title: "Senior Consumer Research Analyst",
-    department: "Quantitative & Econometric Modeling",
-    location: "East Africa HQ (Nairobi) / Hybrid",
-    type: "Full-Time",
-    experience: "5+ Years Experience",
+    step: "01",
+    stage: "Grassroots Intake",
+    title: "Field Volunteership Fellowship",
+    accent: "border-t-[#002B49]",
+    iconBg: "bg-[#002B49] text-white",
+    icon: GraduationCap,
     description:
-      "Design quantitative survey instruments, manage panel validation workflows, and translate raw consumer telemetry into client-ready commercial intelligence and price elasticity models.",
-    responsibilities: [
-      "Develop econometric regression models on consumer price resistance and basket allocation",
-      "Supervise statistical sampling power calculations across subnational demographic tiers",
-      "Author executive board dossiers for Fortune 500 and regional enterprise leadership",
+      "Our foundational entry pathway for university students, early-career researchers, and community field contributors. Fellows receive structured training in digital survey instruments, GPS-verified fieldwork, dialect interviewing, and ethical research practices.",
+    benefits: [
+      "Structured training in digital fieldwork and ethical data collection",
+      "Field logistics support and mobile data allowances on active assignments",
+      "Verified Stratum Field Fellowship credential upon cohort completion",
+      "Mentorship from research leads and quantitative analysts",
     ],
+    ctaText: "Apply for Field Fellowship",
+    ctaSubject: "Field Volunteer Fellowship Application",
   },
   {
-    title: "Lead Field Operations Coordinator",
-    department: "Fieldwork & Ground Telemetry",
-    location: "West Africa Corridor (ECOWAS Belt) / Field-Based",
-    type: "Full-Time",
-    experience: "4+ Years Experience",
+    step: "02",
+    stage: "Paid Sprint Roster",
+    title: "On-Demand Project & Gig Enumerator",
+    accent: "border-t-[#167D3C]",
+    iconBg: "bg-[#167D3C] text-white",
+    icon: Zap,
     description:
-      "Coordinate enumerator networks across informal kiosk retail hubs, ensure GPS geofence audit compliance, and oversee retail price and stockout audits across major commercial corridors.",
-    responsibilities: [
-      "Manage field squads conducting daily retail kiosk audits and open-air market intercepts",
-      "Enforce Tier-01 GPS geofencing and Tier-02 acoustic IDI audio validation protocols",
-      "Coordinate multilingual dialect translations across Pidgin, Yoruba, and Hausa",
+      "Trained fellows and vetted enumerators join our project-based field roster for commissioned client sprints—spanning retail kiosk audits, consumer intercepts, mystery shopping, and wholesale price tracking with clear milestone compensation.",
+    benefits: [
+      "Milestone-based compensation per verified assignment",
+      "Flexible project sprint windows aligned with active studies",
+      "Transparent quality review and direct payout settlement",
+      "Priority roster invitations for regional commercial studies",
     ],
+    ctaText: "Join On-Demand Field Roster",
+    ctaSubject: "Project Gig Enumerator Roster Application",
   },
   {
-    title: "Deal Room Associate — Asia & Africa Corridors",
-    department: "B2B Intermediation & Sourcing",
-    location: "East Africa HQ (Nairobi) & China Trade Desk",
-    type: "Full-Time",
-    experience: "3+ Years Experience",
+    step: "03",
+    stage: "Career Progression",
+    title: "Contractual & Full-Time Research Staff",
+    accent: "border-t-[#004B87]",
+    iconBg: "bg-[#004B87] text-white",
+    icon: TrendingUp,
     description:
-      "Support bilateral distributor matchmaking, facilitate commercial introductions with China and India supply partners, and maintain confidential Deal Room repositories under bilateral NDAs.",
-    responsibilities: [
-      "Conduct due diligence on Tier-1 distributor warehousing, balance sheets, and distribution reach",
-      "Coordinate direct factory inspections across Shenzhen, Guangzhou, and Gujarat belts",
-      "Draft commercial supply agreements, escrow terms, and bilateral milestone schedules",
+      "High-performing roster members and experienced professionals advance into permanent or contractual appointments as Field Operations Coordinators, Quantitative Analysts, Qualitative Moderators, and Advisory Associates.",
+    benefits: [
+      "Salaried or long-term contractual roles anchored at Nairobi HQ",
+      "Leadership over regional fieldwork squads and QA reviews",
+      "Co-authorship on client dossiers and public research briefs",
+      "Cross-practice exposure across Polls, Consulting, Digital, and AI",
     ],
-  },
-  {
-    title: "Qualitative Research Moderator (IDIs & Ethnography)",
-    department: "Qualitative & Behavioral Intelligence",
-    location: "Southern Africa Corridor / Field & Remote",
-    type: "Full-Time",
-    experience: "3+ Years Experience",
-    description:
-      "Moderate in-depth ethnographic interviews, sensory concept evaluations, and synthesize behavioral consumer drivers across township retail and informal trading environments.",
-    responsibilities: [
-      "Conduct native-vernacular qualitative depth interviews in informal retail clusters",
-      "Analyze acoustic speech-to-text transcripts for unvarnished sentiment and category loyalty",
-      "Translate cultural nuances and consumption rituals into concrete marketing strategies",
-    ],
-  },
-  {
-    title: "Econometric Data Scientist (Intelligence Graph)",
-    department: "Data Infrastructure & Analytics",
-    location: "East Africa HQ (Nairobi) / Hybrid",
-    type: "Full-Time",
-    experience: "4+ Years Experience",
-    description:
-      "Build and maintain the queryable Stratum Intelligence Graph, integrating mobile money transaction pacing, customs manifest data, and subnational inflation indicators.",
-    responsibilities: [
-      "Develop automated data pipelines reconciling wholesale invoices against retail shelf sweeps",
-      "Engineer machine learning algorithms detecting anomalous enumerator reporting and fraud",
-      "Architect client-facing interactive analytical dashboards with low-latency telemetry query",
-    ],
+    ctaText: "Review Practice Mandates",
+    ctaLink: "#vacancies",
   },
 ];
 
 const LIFE_AT_STRATUM = [
   {
+    index: "01",
     title: "Learn and Grow",
     icon: Sparkles,
     description:
-      "Continuous professional growth, formal mentorship from sector directors, and training in state-of-the-art econometric tools.",
+      "Continuous professional development, mentorship from senior research leads, and hands-on exposure to modern survey and econometric tooling.",
   },
   {
+    index: "02",
     title: "Work Across Diverse Markets",
     icon: Globe2,
     description:
-      "Exposure to cross-border commercial corridors spanning East, West, Southern Africa, and Asia trade gateways.",
+      "Collaborate on commercial questions spanning East African urban corridors, emerging informal trade hubs, and cross-border value chains.",
   },
   {
-    title: "Collaborate with Multidisciplinary Teams",
+    index: "03",
+    title: "Multidisciplinary Collaboration",
     icon: Users2,
     description:
-      "Work alongside native dialect ethnographers, quantitative survey methodologists, supply chain operators, and legal counsel.",
+      "Work alongside quantitative analysts, qualitative moderators, field supervisors, software engineers, and trade advisory specialists.",
   },
   {
-    title: "Develop Research & Analytical Skills",
+    index: "04",
+    title: "Build Empirical Rigor",
     icon: TrendingUp,
     description:
-      "Master double-blind sample power calibration, GPS spatial outlet audits, and predictive pricing resistance curves.",
+      "Master questionnaire design, statistical sampling calibration, GPS-verified retail audits, and disciplined insight synthesis.",
   },
   {
-    title: "Engage with Real Businesses & Consumers",
+    index: "05",
+    title: "Engage Real Markets & People",
     icon: Handshake,
     description:
-      "Direct field interaction in the open-air wholesale corridors and neighborhood kiosks where real economic decisions happen.",
+      "Direct field engagement in the open-air markets, neighborhood dukas, and enterprises where authentic economic decisions happen.",
   },
   {
-    title: "Contribute to High-Impact Projects",
+    index: "06",
+    title: "Contribute to High-Impact Work",
     icon: Award,
     description:
-      "Your research shapes million-dollar investment allocations, regional market entry roadmaps, and healthcare supply chains.",
+      "Produce independent evidence that helps founders, enterprises, and capital allocators build sustainable products and distribution systems.",
   },
 ];
 
-const ELEVATION_PATHWAYS = [
+const OPEN_ROLES = [
   {
-    step: "01",
-    stage: "VOLUNTEERSHIP & FELLOWSHIP",
-    badge: "GRASSROOTS INTAKE",
-    bgColor: "bg-[#002B49]",
-    accentColor: "text-[#48cae4]",
-    icon: GraduationCap,
-    title: "Field Volunteership Fellowship",
+    code: "STR-HR-01",
+    title: "Consumer & Market Research Analyst",
+    department: "Quantitative & Econometric Practice",
+    location: "Westlands, Nairobi / Hybrid",
+    type: "Full-Time / Rolling Intake",
     description:
-      "The foundational entry point for local youth, university students, and community researchers. Volunteers gain hands-on training in satellite GPS geofencing, dialect interview techniques, and ESOMAR research ethics while supporting grassroots field audits.",
-    benefits: [
-      "Certified Training in Digital Fieldwork & Telemetry",
-      "Field Logistics Allowance & Mobile Data Stipends",
-      "Formal Stratum Empirical Researcher Credential",
-      "Direct Mentorship from Senior Sector Directors",
+      "Design quantitative survey instruments, supervise sampling frames and data validation, and synthesize primary field observations into client-ready market intelligence and pricing models.",
+    responsibilities: [
+      "Design structured survey questionnaires and statistical weighting schemes",
+      "Audit incoming primary datasets for quality, consistency, and outlier behavior",
+      "Author executive research briefs and board-ready analytical memoranda",
     ],
-    ctaText: "APPLY AS FIELD VOLUNTEER",
-    ctaSubject: "Field Volunteer Fellowship Application",
   },
   {
-    step: "02",
-    stage: "PROJECT-BASED & GIG ROSTER",
-    badge: "PAID SPRINT CONTRACTS",
-    bgColor: "bg-[#167D3C]",
-    accentColor: "text-emerald-200",
-    icon: Zap,
-    title: "On-Demand Project & Gig Enumerator",
+    code: "STR-HR-02",
+    title: "Field Operations Coordinator",
+    department: "Fieldwork & Ground Telemetry",
+    location: "Nairobi & Regional Corridors / Field-Based",
+    type: "Full-Time / Project-Linked",
     description:
-      "Certified volunteers advance to our paid project-based gig network. Deployed on demand for commercial client sprints—including 500-kiosk retail audits, sensory consumer taste-tests, and cross-border wholesale price surveys with milestone-based pay.",
-    benefits: [
-      "Paid Milestone Compensation per Verified POS Audit",
-      "Flexible Project Sprints (1 to 4 Weeks Duration)",
-      "Automated Payouts upon Spatial & Acoustic Clearance",
-      "Priority Selection for Multilateral FMCG & Fintech Audits",
+      "Coordinate enumerator squads across retail kiosk clusters and consumer intercepts, enforce GPS verification and quality checklists, and manage field timelines.",
+    responsibilities: [
+      "Recruit, train, and supervise grassroots field fellows and gig enumerators",
+      "Enforce GPS-verified sampling boundaries and supervisor re-contact checks",
+      "Coordinate bilingual and regional dialect fieldwork across target counties",
     ],
-    ctaText: "JOIN ON-DEMAND GIG ROSTER",
-    ctaSubject: "Project Gig Enumerator Roster Application",
   },
   {
-    step: "03",
-    stage: "PERMANENT & CONTRACTUAL ELEVATION",
-    badge: "CAREER ADVANCEMENT",
-    bgColor: "bg-[#004B87]",
-    accentColor: "text-sky-200",
-    icon: TrendingUp,
-    title: "Permanent & Full-Time Career Elevation",
+    code: "STR-HR-03",
+    title: "B2B Intermediation & Trade Associate",
+    department: "Commercial Advisory & Deal Room",
+    location: "Nairobi HQ / Hybrid",
+    type: "Full-Time / Rolling Intake",
     description:
-      "Top-performing gig enumerators and volunteers who maintain over 99.4% audit precision are formally elevated into permanent contractual employment as Field Operations Coordinators, Data Quality Managers, and Regional Supervisors.",
-    benefits: [
-      "Full-Time Salaried Employment with Comprehensive Benefits",
-      "Regional Team Leadership & Enumerator Squad Oversight",
-      "Direct Involvement in High-Level C-Suite Dossier Synthesis",
-      "Cross-Corridor Rotation (East, West & Southern Africa)",
+      "Support distributor vetting, cross-border supplier due diligence, and structured commercial introductions governed under bilateral confidentiality protocols.",
+    responsibilities: [
+      "Conduct desktop and on-site readiness checks on regional distribution partners",
+      "Maintain structured client brief documentation and partner comparison matrices",
+      "Support scoping calls between African buyers and global supply partners",
     ],
-    ctaText: "REVIEW PERMANENT ROLES",
-    ctaLink: "#vacancies",
+  },
+  {
+    code: "STR-HR-04",
+    title: "Qualitative Research Moderator (IDIs & FGDs)",
+    department: "Qualitative & Behavioral Practice",
+    location: "Nairobi / Field & Remote",
+    type: "Contractual / Project Roster",
+    description:
+      "Moderate in-depth interviews (IDIs), focus group discussions, and ethnographic consumer studies across urban and peri-urban trading environments.",
+    responsibilities: [
+      "Facilitate structured interviews in English, Kiswahili, and regional languages",
+      "Synthesize behavioral themes, friction points, and unmet category needs",
+      "Collaborate with quantitative analysts to triangulate survey findings",
+    ],
+  },
+  {
+    code: "STR-HR-05",
+    title: "Data & Applied AI Engineer",
+    department: "Stratum A.I. & Digital Infrastructure",
+    location: "Nairobi HQ / Remote-Friendly",
+    type: "Full-Time / Rolling Intake",
+    description:
+      "Build data ingestion pipelines, analytical dashboards, and responsible NLP/clustering workflows supporting Stratum Polls, Research Studio, and client telemetry portals.",
+    responsibilities: [
+      "Develop clean Postgres/Drizzle data models and reproducible analytical pipelines",
+      "Build automated anomaly detection for incoming field survey submissions",
+      "Support internal research workspace tooling and client intelligence views",
+    ],
   },
 ];
 
 export default function CareersPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
+    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-[#002B49] selection:text-white pb-16 sm:pb-0">
       <Navbar />
 
-      {/* 1. HERO HEADER */}
-      <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden stratum-grid-bg border-b border-border/80">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6">
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none border border-border/80 bg-card text-xs font-mono font-semibold text-muted-foreground shadow-2xs">
-              <span className="text-primary font-bold">CAREERS AT STRATUM</span>
-              <span className="text-border">•</span>
-              <span className="text-foreground">CURIOSITY DRIVES BETTER QUESTIONS</span>
+      <InstitutionalPageHeader
+        variant="navy"
+        backgroundImage="/images/landing-executive.jpg"
+        breadcrumbs={[{ label: "Institution" }, { label: "Careers & Fellowship" }]}
+        eyebrow="Careers, Volunteering & Field Fellowship"
+        title="Curiosity Drives Better Questions. Better Questions Drive Better Insights."
+        description="Join a community of researchers, field fellows, analysts, and strategists dedicated to understanding real markets and helping organisations make sound decisions."
+        actions={
+          <>
+            <a
+              href="#volunteering"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
+            >
+              <span>Field Fellowship &amp; Gigs</span>
+              <ArrowRight className="size-4" />
+            </a>
+            <a
+              href="#vacancies"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
+            >
+              <Briefcase className="size-4" />
+              <span>Practice Roles</span>
+            </a>
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/25 hover:bg-white/10 text-slate-100 text-sm font-medium transition-colors"
+            >
+              <Lock className="size-4 text-sky-200" />
+              <span>Staff &amp; Fellow Portal</span>
+            </Link>
+          </>
+        }
+        aside={
+          <div className="bg-white/5 border border-white/15 p-6 space-y-4">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-sky-200">
+              <Building2 className="size-4 text-[#22C55E]" />
+              <span>Talent Architecture</span>
             </div>
-
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium text-foreground tracking-tight leading-[1.2]">
-              Curiosity Drives Better Questions. Better Questions Drive Better Insights.
-            </h1>
-
-            <div className="space-y-3 text-xs sm:text-sm lg:text-base text-muted-foreground leading-relaxed max-w-3xl font-normal">
-              <p>
-                <strong className="text-foreground">Do You Want to Work With Us at Stratum?</strong>
-              </p>
-              <p>
-                Welcome to a community of researchers, analysts, field professionals, strategists, and business minds driven by curiosity and a passion for understanding people, markets, and businesses.
-              </p>
-              <p>
-                At Stratum, you will have opportunities to learn, contribute, develop new skills, work across diverse markets, and grow professionally while contributing to research that helps businesses make better decisions.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="#life-at-stratum"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider shadow-sm hover:bg-primary/90 transition-all cursor-pointer"
-              >
-                <span>LIFE AT STRATUM</span>
-                <ArrowRight className="size-3.5" />
-              </a>
-              <a
-                href="#vacancies"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none border border-border/80 bg-card hover:bg-muted text-foreground text-xs font-semibold uppercase tracking-wider transition-all"
-              >
-                <Briefcase className="size-3.5 text-primary" />
-                <span>VIEW OPEN OPPORTUNITIES</span>
-              </a>
-            </div>
+            <dl className="space-y-3 text-sm border-t border-white/15 pt-4">
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-300">Primary Hub</dt>
+                <dd className="text-white font-medium text-right">Westlands, Nairobi</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-300">Entry Tracks</dt>
+                <dd className="text-white font-medium text-right">Fellows, Gigs &amp; Staff</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-300">Portal Access</dt>
+                <dd className="text-white font-medium text-right">Dedicated Workspace</dd>
+              </div>
+            </dl>
           </div>
+        }
+      />
 
-          {/* Unified Footprint Telemetry Ribbon */}
-          <div className="p-3 rounded-none border border-border/80 bg-card/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground font-mono">
-            <div className="flex items-center gap-2">
-              <span className="size-2 rounded-none bg-emerald-500 animate-pulse" />
-              <span className="text-foreground font-bold">TALENT PIPELINE:</span>
-              <span>1,600+ Field Network • Structured Volunteership • On-Demand Gig Sprints • Elevation to Staff</span>
-            </div>
-            <div className="flex items-center gap-3 text-[11px]">
-              <span className="text-primary font-bold">EAST AFRICA HQ COMMAND</span>
-              <span>•</span>
-              <span>Nairobi, Kenya</span>
-            </div>
-          </div>
-
-          {/* Scale Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2">
-            <div className="p-4 rounded-none border border-border/80 bg-card space-y-1">
-              <div className="flex items-center justify-between text-muted-foreground text-xs font-mono">
-                <span>CENTRAL COMMAND</span>
-                <Building2 className="size-3.5 text-primary" />
-              </div>
-              <div className="text-xl sm:text-2xl font-black font-mono text-foreground">Nairobi HQ</div>
-              <p className="text-[11px] text-muted-foreground">Operations &amp; Research Lab</p>
-            </div>
-
-            <div className="p-4 rounded-none border border-border/80 bg-card space-y-1">
-              <div className="flex items-center justify-between text-muted-foreground text-xs font-mono">
-                <span>FIELD NETWORK</span>
-                <Users2 className="size-3.5 text-emerald-500" />
-              </div>
-              <div className="text-xl sm:text-2xl font-black font-mono text-foreground">1,600+ Envoys</div>
-              <p className="text-[11px] text-muted-foreground">Volunteers, Gigs &amp; Full-Time</p>
-            </div>
-
-            <div className="p-4 rounded-none border border-border/80 bg-card space-y-1">
-              <div className="flex items-center justify-between text-muted-foreground text-xs font-mono">
-                <span>WORKING TONGUES</span>
-                <Globe2 className="size-3.5 text-blue-500" />
-              </div>
-              <div className="text-xl sm:text-2xl font-black font-mono text-foreground">42+ Dialects</div>
-              <p className="text-[11px] text-muted-foreground">English, Swahili, French &amp; More</p>
-            </div>
-
-            <div className="p-4 rounded-none border border-border/80 bg-card space-y-1">
-              <div className="flex items-center justify-between text-muted-foreground text-xs font-mono">
-                <span>TALENT ELEVATION</span>
-                <TrendingUp className="size-3.5 text-amber-500" />
-              </div>
-              <div className="text-xl sm:text-2xl font-black font-mono text-foreground">&gt; 60% Elevated</div>
-              <p className="text-[11px] text-muted-foreground">Field Volunteers Promoted to Staff</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. THREE-STAGE ELEVATION LADDER (WORDPRESS COLOR CARDS) */}
-      <section id="volunteering" className="py-12 sm:py-16 border-b border-border/80 bg-muted/15 scroll-mt-20">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border/80 pb-4">
-            <div className="max-w-3xl space-y-1.5">
-              <span className="text-xs font-mono font-bold tracking-wider text-primary uppercase">
-                GRASSROOTS TALENT ARCHITECTURE • VOLUNTEERING &amp; GIGS
+      {/* Three-Stage Talent Progression */}
+      <section id="volunteering" className="py-16 sm:py-24 border-b border-border bg-[#F4F7FA] dark:bg-card/40 scroll-mt-24">
+        <div className="institutional-container space-y-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-border pb-6">
+            <div className="max-w-3xl space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#167D3C]">
+                Grassroots Talent Architecture
               </span>
-              <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-tight">
-                From Field Volunteering to Permanent Leadership
+              <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+                From Field Volunteering to Research Leadership
               </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Stratum builds its 1,600+ field network from the ground up. Aspiring researchers and local community members join through structured volunteership, gain certified empirical training, earn through project gigs, and advance to permanent employment.
+              <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
+                Stratum builds its field and analytical capability from the ground up. Aspiring researchers can start through structured volunteering, gain verified field credentials, participate in paid project sprints, and progress into permanent staff roles.
               </p>
             </div>
             <a
-              href="mailto:careers@stratumresearchltd.com?subject=Field%20Talent%20Inquiry%20(Volunteering%20or%20Gigs)"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-none bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider shadow-sm hover:bg-primary/90 transition-all shrink-0 cursor-pointer"
+              href="mailto:careers@stratumresearchltd.com?subject=Field%20Network%20Inquiry%20(Fellowship%20or%20Gigs)"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white font-semibold text-sm transition-colors shrink-0"
             >
-              <HeartHandshake className="size-3.5" />
-              <span>REGISTER FOR FIELD NETWORK</span>
+              <HeartHandshake className="size-4" />
+              <span>Register for Field Network</span>
             </a>
           </div>
 
-          {/* 3-Stage Tall Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
             {ELEVATION_PATHWAYS.map((p) => {
               const IconComp = p.icon;
               return (
                 <div
                   key={p.step}
-                  className={`${p.bgColor} text-white p-7 sm:p-8 rounded-none border border-border/80 shadow-sm flex flex-col justify-between space-y-6 transition-transform hover:-translate-y-1 duration-200`}
+                  className={`bg-background border border-border border-t-[3px] ${p.accent} p-7 sm:p-8 flex flex-col justify-between space-y-6`}
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between border-b border-white/20 pb-3">
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-none bg-white/10 text-white border border-white/20">
-                        STAGE {p.step}
-                      </span>
-                      <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${p.accentColor}`}>
-                        {p.badge}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <div className="size-10 rounded-none bg-white/10 text-white flex items-center justify-center border border-white/20 shrink-0">
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between border-b border-border pb-4">
+                      <div className={`size-10 flex items-center justify-center ${p.iconBg}`}>
                         <IconComp className="size-5" />
                       </div>
-                      <h3 className="text-lg font-bold text-white leading-snug">
-                        {p.title}
-                      </h3>
+                      <div className="text-right">
+                        <span className="font-mono text-xs font-semibold text-muted-foreground block">
+                          Stage {p.step}
+                        </span>
+                        <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#004B87]">
+                          {p.stage}
+                        </span>
+                      </div>
                     </div>
 
-                    <p className="text-xs text-slate-200 leading-relaxed">
+                    <h3 className="text-xl font-semibold text-foreground leading-snug">
+                      {p.title}
+                    </h3>
+
+                    <p className="text-[15px] text-muted-foreground leading-relaxed">
                       {p.description}
                     </p>
 
-                    <div className="space-y-2 pt-3 border-t border-white/15">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300">
-                        Core Program Attributes:
+                    <div className="space-y-2.5 pt-4 border-t border-border">
+                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
+                        Key Program Elements
                       </span>
-                      <div className="space-y-1.5">
+                      <ul className="space-y-2">
                         {p.benefits.map((b) => (
-                          <div key={b} className="flex items-start gap-2 text-xs text-slate-100">
-                            <CheckCircle2 className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                            <span className="text-[11px] leading-tight">{b}</span>
-                          </div>
+                          <li key={b} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                            <CheckCircle2 className="size-4 text-[#167D3C] shrink-0 mt-0.5" />
+                            <span>{b}</span>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-white/20">
+                  <div className="pt-4 border-t border-border">
                     {p.ctaLink ? (
                       <a
                         href={p.ctaLink}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-none bg-white text-[#002B49] hover:bg-slate-100 text-xs font-bold uppercase tracking-wider transition-all text-center"
+                        className="w-full inline-flex items-center justify-between py-3 px-4 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white text-sm font-semibold transition-colors"
                       >
                         <span>{p.ctaText}</span>
-                        <ArrowRight className="size-3.5" />
+                        <ArrowRight className="size-4" />
                       </a>
                     ) : (
                       <a
                         href={`mailto:careers@stratumresearchltd.com?subject=${encodeURIComponent(p.ctaSubject || "Application")}`}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-none bg-white text-[#002B49] hover:bg-slate-100 text-xs font-bold uppercase tracking-wider transition-all text-center shadow-xs"
+                        className="w-full inline-flex items-center justify-between py-3 px-4 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white text-sm font-semibold transition-colors"
                       >
                         <span>{p.ctaText}</span>
-                        <ArrowRight className="size-3.5" />
+                        <ArrowRight className="size-4" />
                       </a>
                     )}
                   </div>
@@ -402,45 +363,42 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* 3. LIFE AT STRATUM */}
-      <section id="life-at-stratum" className="py-12 sm:py-16 border-b border-border/80 bg-background scroll-mt-20">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
-          <div className="max-w-3xl space-y-1.5">
-            <span className="text-xs font-mono font-bold tracking-wider text-primary uppercase">
-              LIFE AT STRATUM
+      {/* Life at Stratum */}
+      <section id="life-at-stratum" className="py-16 sm:py-24 border-b border-border bg-background scroll-mt-24">
+        <div className="institutional-container space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
+              Life at Stratum
             </span>
-            <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-tight">
-              A Community Driven by Curiosity &amp; Impact
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+              A Community Driven by Curiosity &amp; Empirical Impact
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              At Stratum, you will have opportunities to learn, contribute, develop new skills, work across diverse markets, and grow professionally while contributing to research that helps businesses make better decisions.
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
+              At Stratum, you will have opportunities to learn, contribute, develop new analytical skills, work across diverse markets, and grow professionally while producing evidence that guides real business decisions.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {LIFE_AT_STRATUM.map((item, idx) => {
+            {LIFE_AT_STRATUM.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="p-6 rounded-none border border-border/80 bg-card space-y-3 hover:border-primary/50 transition-all flex flex-col justify-between"
+                  className="p-7 border border-border bg-card space-y-4 flex flex-col justify-between"
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-3.5">
                     <div className="flex items-center justify-between">
-                      <div className="size-9 rounded-none bg-primary/10 text-primary flex items-center justify-center border border-primary/20">
-                        <Icon className="size-4.5" />
+                      <div className="size-10 bg-[#002B49]/8 dark:bg-primary/15 text-[#002B49] dark:text-sky-300 flex items-center justify-center">
+                        <Icon className="size-5" />
                       </div>
-                      <span className="text-xs font-mono font-bold text-muted-foreground">
-                        0{idx + 1}
+                      <span className="font-mono text-xs font-semibold text-muted-foreground">
+                        {item.index}
                       </span>
                     </div>
-                    <h3 className="text-base font-bold text-foreground">{item.title}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
+                    <h3 className="text-lg font-semibold text-foreground">{item.title}</h3>
+                    <p className="text-[15px] text-muted-foreground leading-relaxed">
                       {item.description}
                     </p>
-                  </div>
-                  <div className="pt-3 border-t border-border/60 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                    Stratum Culture &amp; Growth Pillar
                   </div>
                 </div>
               );
@@ -449,77 +407,75 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* 4. OPEN VACANCIES & ACTIVE MANDATES */}
-      <section id="vacancies" className="py-12 sm:py-16 bg-muted/15 border-b border-border/80 scroll-mt-20">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-border/80 pb-4">
-            <div className="max-w-2xl space-y-1.5">
-              <span className="text-xs font-mono font-bold tracking-wider text-primary uppercase">
-                CURRENT OPPORTUNITIES &amp; VACANCIES
+      {/* Practice Mandates & Rolling Talent Intake */}
+      <section id="vacancies" className="py-16 sm:py-24 bg-[#F4F7FA] dark:bg-card/40 border-b border-border scroll-mt-24">
+        <div className="institutional-container space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-6">
+            <div className="max-w-2xl space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
+                Practice Mandates &amp; Roster Intake
               </span>
-              <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-tight">
-                Open Permanent &amp; Contractual Vacancies
+              <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+                Current &amp; Rolling Talent Tracks
               </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                We are actively recruiting quantitative analysts, field operations coordinators, and cross-border trade associates.
+              <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
+                We welcome applications from quantitative researchers, field coordinators, qualitative moderators, data engineers, and B2B trade associates.
               </p>
             </div>
 
-            <div className="text-xs font-mono text-muted-foreground bg-card px-3 py-1.5 rounded-none border border-border/80 shrink-0">
-              <span className="text-primary font-bold">CENTRAL COMMAND:</span> NAIROBI, KENYA
+            <div className="text-xs font-mono text-foreground bg-background px-4 py-2.5 border border-border shrink-0">
+              <span className="text-[#004B87] font-semibold">HQ DESK:</span> Westlands, Nairobi
             </div>
           </div>
 
           <div className="space-y-4">
             {OPEN_ROLES.map((role) => (
               <div
-                key={role.title}
-                className="p-6 rounded-none border border-border/80 bg-card hover:border-primary/50 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-2xs"
+                key={role.code}
+                className="p-7 border border-border bg-background hover:border-[#004B87] transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-6"
               >
-                <div className="space-y-3 max-w-3xl">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-mono text-primary font-bold px-2 py-0.5 rounded-none bg-primary/10 border border-primary/20 uppercase">
+                <div className="space-y-3.5 max-w-3xl">
+                  <div className="flex flex-wrap items-center gap-3 text-xs">
+                    <span className="font-mono font-semibold text-[#004B87] bg-[#F4F7FA] dark:bg-muted px-2.5 py-1 border border-border">
+                      {role.code}
+                    </span>
+                    <span className="font-semibold text-foreground">
                       {role.department}
                     </span>
-                    <span className="text-border">•</span>
-                    <span className="flex items-center gap-1 text-muted-foreground font-mono">
-                      <MapPin className="size-3 text-primary shrink-0" /> {role.location}
+                    <span className="text-border">|</span>
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                      <MapPin className="size-3.5 text-[#167D3C]" />
+                      {role.location}
                     </span>
-                    <span className="text-border">•</span>
-                    <span className="text-foreground font-mono font-semibold">{role.type}</span>
-                    <span className="text-border">•</span>
-                    <span className="text-muted-foreground font-mono">{role.experience}</span>
+                    <span className="text-border">|</span>
+                    <span className="font-medium text-foreground">{role.type}</span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-foreground">{role.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <h3 className="text-xl font-semibold text-foreground">{role.title}</h3>
+
+                  <p className="text-[15px] text-muted-foreground leading-relaxed">
                     {role.description}
                   </p>
 
-                  <div className="space-y-1 pt-1">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                      Key Mandate Responsibilities:
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
-                      {role.responsibilities.map((resp) => (
-                        <div key={resp} className="flex items-start gap-1.5 text-xs text-foreground/90">
-                          <CheckCircle2 className="size-3 text-emerald-500 shrink-0 mt-0.5" />
-                          <span className="text-[11px] leading-tight">{resp}</span>
-                        </div>
-                      ))}
-                    </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                    {role.responsibilities.map((resp) => (
+                      <div key={resp} className="flex items-start gap-2 text-sm text-foreground/90">
+                        <CheckCircle2 className="size-4 text-[#167D3C] shrink-0 mt-0.5" />
+                        <span className="leading-snug">{resp}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-2">
+                <div className="shrink-0 flex flex-col gap-2 min-w-[200px]">
                   <a
-                    href={`mailto:careers@stratumresearchltd.com?subject=Application:%20${encodeURIComponent(role.title)}`}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-none bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider shadow-sm hover:bg-primary/90 transition-all text-center cursor-pointer"
+                    href={`mailto:careers@stratumresearchltd.com?subject=${encodeURIComponent(`Application: ${role.title} (${role.code})`)}`}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white font-semibold text-sm transition-colors text-center"
                   >
-                    <span>APPLY FOR ROLE</span>
-                    <ArrowRight className="size-3.5" />
+                    <span>Apply for Track</span>
+                    <ArrowRight className="size-4" />
                   </a>
-                  <span className="text-[10px] font-mono text-muted-foreground text-center">
+                  <span className="text-xs text-muted-foreground text-center">
                     Direct Talent Desk Review
                   </span>
                 </div>
@@ -527,81 +483,61 @@ export default function CareersPage() {
             ))}
           </div>
 
-          {/* Speculative Application Card */}
-          <div className="p-6 rounded-none border border-border/80 bg-card text-center space-y-3 shadow-2xs">
-            <div className="size-10 rounded-none bg-primary/10 text-primary mx-auto flex items-center justify-center border border-primary/20">
-              <Mail className="size-5" />
-            </div>
-            <h3 className="text-base font-bold text-foreground">
-              Don&apos;t See Your Exact Mandate?
-            </h3>
-            <p className="text-xs text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              We are always eager to review profiles from passionate quantitative researchers, data engineers, and emerging market specialists across Africa, China, India, and global hubs. Send an unsolicited application and CV to our central talent desk in Nairobi.
-            </p>
-            <div className="pt-1">
-              <a
-                href="mailto:careers@stratumresearchltd.com?subject=Unsolicited%20Application%20-%20Stratum%20Fellowship"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-none bg-muted/60 border border-border/80 text-xs font-mono font-bold text-primary hover:bg-muted transition-all uppercase"
-              >
-                <Mail className="size-3.5 text-primary" />
-                <span>CAREERS@STRATUMRESEARCHLTD.COM</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. INSTITUTIONAL ASSURANCES STRIP */}
-      <section className="py-12 sm:py-16 border-b border-border/80 bg-background">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border/80 pb-4">
-            <div className="max-w-3xl space-y-1.5">
-              <div className="text-xs font-mono font-bold tracking-wider text-primary uppercase">
-                INSTITUTIONAL ASSURANCES
+          {/* Unsolicited / Speculative Card */}
+          <div className="p-8 border border-border bg-background flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
+                <Mail className="size-4" />
+                <span>General Applications</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-tight">
-                Governance Standards Built for Boardrooms &amp; Capital Allocators
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Stratum combines rigorous field telemetry with legally binding bilateral NDAs and centralized command oversight.
+              <h3 className="text-xl font-semibold text-foreground">
+                Don&apos;t see your exact specialty listed?
+              </h3>
+              <p className="text-[15px] text-muted-foreground leading-relaxed">
+                Send your CV and a brief note on your research, field, or commercial background to our Nairobi talent desk. We review speculative profiles continuously as new project corridors open.
               </p>
             </div>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-none border border-border/80 bg-card hover:bg-muted text-foreground font-bold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer"
+            <a
+              href="mailto:careers@stratumresearchltd.com?subject=General%20Application%20-%20Stratum%20Research%20Ltd"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-[#002B49] text-[#002B49] dark:text-sky-300 dark:border-sky-400/50 hover:bg-[#002B49] hover:text-white font-semibold text-sm transition-colors shrink-0"
             >
-              <span>LEARN ABOUT STRATUM</span>
-              <ArrowRight className="size-3.5" />
-            </Link>
+              <Mail className="size-4" />
+              <span>careers@stratumresearchltd.com</span>
+            </a>
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="flex items-center gap-3 p-4 rounded-none border border-border/80 bg-card">
-              <ShieldCheck className="size-5 text-emerald-500 shrink-0" />
-              <div>
-                <h4 className="font-bold text-xs text-foreground uppercase">Strict Bilateral NDA Protocol</h4>
-                <p className="text-muted-foreground text-[11px]">
-                  All solution scoping and Deal Room data protected under binding non-disclosure agreements.
+      {/* Standards & Ethics Strip */}
+      <section className="py-14 bg-background border-b border-border">
+        <div className="institutional-container">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="flex items-start gap-4 p-6 border border-border bg-card">
+              <ShieldCheck className="size-5 text-[#167D3C] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h4 className="font-semibold text-sm text-foreground">Ethical Field Conduct</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  All staff, fellows, and gig contributors adhere to informed consent, respondent privacy, and high ethical research standards.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-4 rounded-none border border-border/80 bg-card">
-              <Clock className="size-5 text-primary shrink-0" />
-              <div>
-                <h4 className="font-bold text-xs text-foreground uppercase">Rapid 6-Hour Intake Window</h4>
-                <p className="text-muted-foreground text-[11px]">
-                  A specialized research lead will review your briefing and respond within 6 business hours.
+            <div className="flex items-start gap-4 p-6 border border-border bg-card">
+              <Lock className="size-5 text-[#004B87] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h4 className="font-semibold text-sm text-foreground">Dedicated Internal Portal</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Onboarded employees and fellows collaborate inside the Stratum Portal for assignments, messaging, and research drafting.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-4 rounded-none border border-border/80 bg-card">
-              <Building2 className="size-5 text-blue-500 shrink-0" />
-              <div>
-                <h4 className="font-bold text-xs text-foreground uppercase">Central Operations Command</h4>
-                <p className="text-muted-foreground text-[11px]">
-                  Headquartered in East Africa (Nairobi), orchestrating regional corridors globally.
+            <div className="flex items-start gap-4 p-6 border border-border bg-card">
+              <Building2 className="size-5 text-[#002B49] dark:text-sky-300 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h4 className="font-semibold text-sm text-foreground">Equal-Opportunity Meritocracy</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Advancement across fellowships, paid gigs, and full-time appointments is driven by verified quality, integrity, and curiosity.
                 </p>
               </div>
             </div>
@@ -609,40 +545,39 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* 6. SIGNATURE CORPORATE CTA BANNER */}
-      <section className="py-12 sm:py-16 bg-[#002B49] text-white rounded-none border-b border-border/80">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 text-center space-y-4 max-w-4xl">
-          <span className="text-xs font-mono font-bold tracking-widest text-[#48cae4] uppercase">
-            JOIN OUR TALENT NETWORK
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-white">
-            Ready to Build Your Career at the Frontier of Market Truth?
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Whether you are an aspiring grassroots researcher or an experienced econometrician, Stratum offers verified pathways to high-impact career growth.
-          </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+      {/* Bottom CTA */}
+      <section className="py-16 sm:py-20 bg-[#002B49] text-white border-b border-[#12466E]">
+        <div className="institutional-container flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-200">
+              Join Our Network
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Ready to Build Your Career at the Frontier of Market Truth?
+            </h2>
+            <p className="text-[15px] sm:text-base text-slate-200 leading-relaxed">
+              Whether you are starting through our grassroots Field Fellowship or bringing senior analytical experience, we invite you to connect with our team.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
             <a
               href="mailto:careers@stratumresearchltd.com?subject=Stratum%20Career%20Inquiry"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-white text-[#002B49] font-bold text-xs uppercase tracking-wider hover:bg-slate-100 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
             >
-              <span>APPLY TO TALENT DESK</span>
-              <ArrowRight className="size-3.5" />
+              <span>Apply to Talent Desk</span>
+              <ArrowRight className="size-4" />
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-none border border-white/30 text-white hover:bg-white/10 text-xs font-bold uppercase tracking-wider transition-all"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition-colors"
             >
-              <span>CONTACT NAIROBI HQ</span>
+              <span>Contact Nairobi HQ</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Global Comprehensive Footer */}
       <Footer />
-
-      {/* Native Mobile PWA Bottom Bar */}
       <MobilePwaBar />
     </div>
   );

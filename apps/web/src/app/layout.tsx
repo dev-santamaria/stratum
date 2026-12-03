@@ -1,45 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
+import { IBM_Plex_Sans, Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { CookieConsentBanner } from "@/components/cookies/cookie-consent-banner";
 
-const inter = Inter({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-ibm-plex-sans",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const satoshi = localFont({
-  src: [
-    {
-      path: "../../public/fonts/satoshi/Satoshi-Light.woff",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/satoshi/Satoshi-Regular.woff",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/satoshi/Satoshi-Medium.woff",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/satoshi/Satoshi-Bold.woff",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/satoshi/Satoshi-Black.woff",
-      weight: "900",
-      style: "normal",
-    },
-  ],
-  variable: "--font-satoshi",
+const sourceSerif4 = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-source-serif-4",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+  weight: ["400", "500", "600"],
 });
 
 export const viewport: Viewport = {
@@ -50,9 +32,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "STRATUM — Pan-African Market Intelligence & Intermediation",
+  title: {
+    default: "Stratum Research Ltd — Market Intelligence, Polling & Commercial Intermediation",
+    template: "%s | Stratum Research Ltd",
+  },
   description:
-    "Bridging investment gaps across Africa through first-hand consumer feedback, proprietary retail telemetry, and strategic B2B market intermediation.",
+    "Independent market intelligence, primary empirical fieldwork, public polling, and bilateral commercial intermediation across East Africa and emerging trade corridors.",
   applicationName: "STRATUM",
   appleWebApp: {
     capable: true,
@@ -75,8 +60,6 @@ export const metadata: Metadata = {
   },
 };
 
-import { CookieConsentBanner } from "@/components/cookies/cookie-consent-banner";
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -85,12 +68,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${satoshi.variable} h-full scroll-smooth antialiased`}
+      className={`${ibmPlexSans.variable} ${sourceSerif4.variable} ${ibmPlexMono.variable} h-full scroll-smooth antialiased`}
       suppressHydrationWarning
     >
       <head />
       <body
-        className="min-h-full flex flex-col font-sans bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground"
+        className="min-h-full flex flex-col font-sans bg-background text-foreground antialiased selection:bg-[#002B49] selection:text-white"
         suppressHydrationWarning
       >
         {children}

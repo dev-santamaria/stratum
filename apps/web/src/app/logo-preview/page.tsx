@@ -18,7 +18,9 @@ import {
   Palette,
   Compass,
   ArrowRight,
+  Mail,
 } from "lucide-react";
+import { EmailSignatureGenerator } from "@/components/brand/email-signature-generator";
 
 export default function LogoPreviewPage() {
   const [selectedSize, setSelectedSize] = useState<
@@ -68,10 +70,45 @@ export default function LogoPreviewPage() {
           <p className="text-base text-slate-600 max-w-3xl leading-relaxed">
             Preview the official STRATUM Research identity system featuring the Pan-African ribbon emblem, authoritative wordmark typography, and the unified Deep Navy &amp; African Emerald color architecture.
           </p>
+
+          {/* Quick Jump Anchor Bar */}
+          <div className="flex flex-wrap items-center gap-2 pt-2">
+            <a
+              href="#interactive-studio"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
+            >
+              <Sliders className="size-3 text-primary" /> Brand Studio
+            </a>
+            <a
+              href="#visual-hierarchy"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
+            >
+              <Eye className="size-3 text-primary" /> Scale Presets
+            </a>
+            <a
+              href="#emblem-assets"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
+            >
+              <Layers className="size-3 text-primary" /> Ribbon Emblem
+            </a>
+            <a
+              href="#color-architecture"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
+            >
+              <Palette className="size-3 text-primary" /> Color Architecture
+            </a>
+            <a
+              href="#email-signature-studio"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-900 transition-all shadow-xs ring-1 ring-emerald-500/20"
+            >
+              <Mail className="size-3.5 text-emerald-700" />
+              <span>Email Signature Studio</span>
+            </a>
+          </div>
         </div>
 
         {/* Interactive Sandbox Card */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-md p-6 sm:p-8 space-y-6">
+        <div id="interactive-studio" className="bg-white rounded-2xl border border-slate-200/90 shadow-md p-6 sm:p-8 space-y-6 scroll-mt-20">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <Sliders className="size-4 text-primary" /> Interactive Brand Studio
@@ -199,7 +236,7 @@ export default function LogoPreviewPage() {
         </div>
 
         {/* Matrix of Sizes */}
-        <div className="space-y-4">
+        <div id="visual-hierarchy" className="space-y-4 scroll-mt-20">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <Eye className="size-4 text-primary" /> Visual Hierarchy &amp; Scale Presets
           </div>
@@ -274,7 +311,7 @@ export default function LogoPreviewPage() {
         </div>
 
         {/* Icon-Only / App Mark Section */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-5">
+        <div id="emblem-assets" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-5 scroll-mt-20">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <Layers className="size-4 text-primary" /> Africa Ribbon Emblem &amp; Favicon (stratfavicon.png)
           </div>
@@ -321,7 +358,7 @@ export default function LogoPreviewPage() {
         </div>
 
         {/* Color Palette Specifications Directly from Logo */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-4">
+        <div id="color-architecture" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-4 scroll-mt-20">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <Palette className="size-4 text-primary" /> Harmonized Brand Color Architecture
           </div>
@@ -355,6 +392,9 @@ export default function LogoPreviewPage() {
             </div>
           </div>
         </div>
+
+        {/* Official Email Signature Template & Generator Studio */}
+        <EmailSignatureGenerator />
       </main>
 
       <Footer />

@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { MobilePwaBar } from "@/components/navigation/mobile-pwa-bar";
+import { InstitutionalPageHeader } from "@/components/institutional/page-header";
 import {
   ArrowRight,
   Cpu,
@@ -19,16 +20,16 @@ import {
 export const metadata: Metadata = {
   title: "Why Choose Stratum — Market Intelligence & Strategic Advantage",
   description:
-    "Discover why leading businesses, investors, and brands choose Stratum Research Ltd: client-centered approach, cutting-edge digital infrastructure, strategic AI models, and services beyond insights.",
+    "Discover why businesses, investors, and brands choose Stratum Research Ltd: client-centered methodology, modern digital infrastructure, applied AI models, and services beyond insights.",
 };
 
 interface WhyChooseItem {
+  index: string;
   kicker: string;
   title: string;
   description: string;
-  bgClass: string;
-  borderClass: string;
-  accentBadgeClass: string;
+  accent: string;
+  iconBg: string;
   icon: React.ElementType;
   ctaLabel: string;
   ctaHref: string;
@@ -36,297 +37,302 @@ interface WhyChooseItem {
 
 const WHY_CHOOSE_STRATUM: WhyChooseItem[] = [
   {
-    kicker: "CLIENT-FIRST PHILOSOPHY",
+    index: "01",
+    kicker: "Client-First Philosophy",
     title: "Client Centered Approach",
     description:
-      "Every research engagement is built around our clients' values, vision, and strategic priorities. We tailor scoping mandates to specific commercial objectives, ensuring close executive collaboration, transparent milestones, and direct senior partner accountability from scoping through final delivery.",
-    bgClass: "bg-[#002B49] text-white",
-    borderClass: "border-[#003A63] hover:border-sky-400/60",
-    accentBadgeClass: "bg-white/10 text-sky-200 border-white/20",
+      "Every research engagement is built around our clients' values, vision, and strategic priorities. We tailor scoping mandates to specific commercial objectives, ensuring close collaboration, transparent milestones, and direct senior accountability from scoping through final delivery.",
+    accent: "border-t-[#002B49]",
+    iconBg: "bg-[#002B49] text-white",
     icon: Users2,
     ctaLabel: "Discuss an Engagement",
     ctaHref: "/contact?cta=COMMISSION_RESEARCH",
   },
   {
-    kicker: "MODERN RESEARCH TECHNOLOGY",
-    title: "Cutting-Edge Digital Infrastructure for Research and Analysis",
+    index: "02",
+    kicker: "Modern Research Technology",
+    title: "Digital Infrastructure for Research and Analysis",
     description:
-      "Stratum deploys advanced digital infrastructure and automated data pipelines to collect, wrangle, clean, and validate field telemetry across diverse markets. We transform raw empirical data into live interactive dashboards and high-clarity visual reports that provide immediate, decision-ready clarity.",
-    bgClass: "bg-[#167D3C] text-white",
-    borderClass: "border-[#1B9447] hover:border-emerald-300/60",
-    accentBadgeClass: "bg-white/10 text-emerald-100 border-white/20",
+      "Stratum deploys modern digital infrastructure and structured data pipelines to collect, clean, and validate field telemetry across diverse markets. We transform raw empirical observations into clear interactive views and executive reports built for decision-makers.",
+    accent: "border-t-[#167D3C]",
+    iconBg: "bg-[#167D3C] text-white",
     icon: Database,
-    ctaLabel: "Explore Digital Analytics",
-    ctaHref: "/services#business-intelligence",
+    ctaLabel: "Explore Business Intelligence",
+    ctaHref: "/services#intelligence",
   },
   {
-    kicker: "APPLIED ARTIFICIAL INTELLIGENCE",
+    index: "03",
+    kicker: "Applied Artificial Intelligence",
     title: "Strategic Implementation of A.I. Models",
     description:
-      "We leverage applied Artificial Intelligence and machine learning to elevate analytical depth and forecast accuracy. By integrating natural language sentiment analysis, subnational consumer cohort clustering, and predictive econometric modeling, we validate complex market dynamics and deliver actionable foresight.",
-    bgClass: "bg-[#004B87] text-white",
-    borderClass: "border-[#0060AD] hover:border-cyan-300/60",
-    accentBadgeClass: "bg-white/10 text-cyan-100 border-white/20",
+      "We apply machine learning and natural language processing selectively to strengthen analytical depth—supporting open-ended sentiment coding, consumer cohort clustering, and econometric trend modeling grounded in verified primary data.",
+    accent: "border-t-[#004B87]",
+    iconBg: "bg-[#004B87] text-white",
     icon: Cpu,
-    ctaLabel: "View Stratum A.I.",
+    ctaLabel: "Explore Stratum A.I.",
     ctaHref: "/portfolio#stratum-ai",
   },
   {
-    kicker: "COMMERCIAL INFRASTRUCTURE",
+    index: "04",
+    kicker: "Commercial Enablement",
     title: "Services Beyond Market Insights",
     description:
-      "Beyond diagnostic research, Stratum bridges intelligence with active commercial enablement. Through Stratum Digital, we operate dedicated digital commerce infrastructure and storefronts that allow clients to reach global consumer bases, facilitate transactions, and expand cross-border commercial reach.",
-    bgClass: "bg-[#1E293B] text-white",
-    borderClass: "border-[#334155] hover:border-indigo-400/60",
-    accentBadgeClass: "bg-white/10 text-indigo-200 border-white/20",
+      "Beyond diagnostic studies, Stratum connects intelligence to execution. Through Stratum Digital and our business intermediation desk, we help clients reach target markets, evaluate channel partners, and expand cross-border commercial reach.",
+    accent: "border-t-[#002B49]",
+    iconBg: "bg-[#002B49] text-white",
     icon: Globe2,
     ctaLabel: "Explore Stratum Digital",
     ctaHref: "/portfolio#stratum-digital",
   },
   {
-    kicker: "COMPETITIVE POSITIONING",
-    title: "Stay Ahead of Competitors by Understanding Their Strategies",
+    index: "05",
+    kicker: "Competitive Positioning",
+    title: "Stay Ahead by Understanding Competitor Strategies",
     description:
-      "Through rigorous Conjoint and MixDiff econometric modeling, we deconstruct competitor market positioning, pricing elasticity, and distribution channels down to the granular detail. This equips clients with empirical trade-off intelligence and proactive tactical scenarios to consistently stay ahead.",
-    bgClass: "bg-[#0A3D62] text-white",
-    borderClass: "border-[#0E5284] hover:border-sky-300/60",
-    accentBadgeClass: "bg-white/10 text-sky-100 border-white/20",
+      "Through structured Conjoint and MaxDiff choice modeling alongside retail shelf and pricing audits, we help teams evaluate competitor positioning, price elasticity, and channel mechanics so strategic moves are backed by evidence.",
+    accent: "border-t-[#167D3C]",
+    iconBg: "bg-[#167D3C] text-white",
     icon: TrendingUp,
     ctaLabel: "Request Competitor Audit",
-    ctaHref: "/services#market-research",
+    ctaHref: "/services#research",
+  },
+];
+
+const METHODOLOGIES = [
+  {
+    index: "01",
+    icon: LineChart,
+    title: "Conjoint & MaxDiff Modeling",
+    description:
+      "Deconstruct consumer feature trade-offs, price sensitivity thresholds, and attribute valuation to guide product and pricing strategy.",
+  },
+  {
+    index: "02",
+    icon: Cpu,
+    title: "Sentiment & Cohort Clustering",
+    description:
+      "Combine structured surveys with natural language coding to segment subnational consumer cohorts across digital and traditional channels.",
+  },
+  {
+    index: "03",
+    icon: ShieldCheck,
+    title: "Field-Verified Ground Truth",
+    description:
+      "Primary empirical observations collected directly from neighborhood kiosks, open-air wholesale markets, and commercial distribution corridors.",
   },
 ];
 
 export default function WhyStratumPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground pb-16 sm:pb-0">
-      {/* 1. Global Navigation Bar */}
+    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-[#002B49] selection:text-white pb-16 sm:pb-0">
       <Navbar />
 
-      {/* 2. Page Hero Header: Minimal, Inter Typography, Sharp Edges */}
-      <section className="py-12 sm:py-16 border-b border-border/80 bg-slate-50 dark:bg-card/40">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="max-w-4xl space-y-4">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium text-foreground tracking-tight leading-tight">
-              Why Choose Stratum Research Ltd?
-            </h1>
+      <InstitutionalPageHeader
+        variant="navy"
+        backgroundImage="/images/landing-savannah-aerial.jpg"
+        breadcrumbs={[{ label: "Institution" }, { label: "Why Stratum" }]}
+        eyebrow="Our Institutional Advantage"
+        title="Why Choose Stratum Research Ltd?"
+        description="Stratum combines disciplined primary fieldwork, modern digital research infrastructure, applied analytical models, and commercial intermediation to help organisations operate with clarity across complex markets."
+        actions={
+          <>
+            <Link
+              href="/contact?cta=COMMISSION_RESEARCH"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
+            >
+              <span>Commission a Study</span>
+              <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
+            >
+              <span>Explore Our Portfolio</span>
+            </Link>
+            <Link
+              href="/how-we-work"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/25 hover:bg-white/10 text-slate-100 text-sm font-medium transition-colors"
+            >
+              <span>5-Stage Methodology</span>
+            </Link>
+          </>
+        }
+      />
 
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-3xl font-normal">
-              Stratum combines deep primary fieldwork, advanced digital research infrastructure, applied AI predictive models, and active commercial intermediation to give clients a decisive edge in complex and emerging markets.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <Link
-                href="/contact?cta=COMMISSION_RESEARCH"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-primary text-primary-foreground font-semibold text-xs uppercase tracking-wider hover:bg-primary/90 transition-all shadow-xs"
-              >
-                <span>COMMISSION A STUDY</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-              <Link
-                href="/portfolio"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none border border-border/80 bg-card hover:bg-muted text-foreground text-xs font-semibold uppercase tracking-wider transition-all shadow-2xs"
-              >
-                <span>PORTFOLIO</span>
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none border border-border/80 bg-card hover:bg-muted text-foreground text-xs font-semibold uppercase tracking-wider transition-all shadow-2xs"
-              >
-                <span>OUR 6 SERVICES</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. WHY CHOOSE STRATUM: 5 STRATEGIC PILLARS */}
-      <section className="py-14 sm:py-20 border-b border-border/80 bg-background">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-10">
-          
-          <div className="max-w-3xl space-y-1.5">
-            <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Why Choose Stratum?
+      {/* Five Operational Pillars */}
+      <section className="py-16 sm:py-24 border-b border-border bg-background">
+        <div className="institutional-container space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
+              Differentiating Capabilities
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+              Five Pillars That Distinguish Our Work
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Five clear operational pillars that distinguish our research, digital analytics, and commercial execution:
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
+              Built for boards, investors, and operating teams that need primary evidence tied directly to commercial execution.
             </p>
           </div>
 
-          {/* WordPress Grid: Sharp-Edged Colored Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {WHY_CHOOSE_STRATUM.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className={`${item.bgClass} border ${item.borderClass} rounded-none p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-sm transition-all duration-200 group hover:-translate-y-1 hover:shadow-md min-h-[340px]`}
+                  className={`bg-card border border-border border-t-[3px] ${item.accent} p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:border-[#004B87] transition-colors`}
                 >
-                  {/* Top Section */}
                   <div className="space-y-4">
-                    {/* Icon Strip */}
-                    <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                      <div className="size-9 rounded-none bg-white/15 border border-white/20 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
-                        <Icon className="size-4.5" />
+                    <div className="flex items-center justify-between border-b border-border pb-4">
+                      <div className={`size-10 flex items-center justify-center ${item.iconBg}`}>
+                        <Icon className="size-5" />
                       </div>
+                      <span className="font-mono text-xs font-semibold text-muted-foreground">
+                        {item.index}
+                      </span>
                     </div>
 
-                    {/* Kicker + Title */}
                     <div className="space-y-1.5">
-                      <span className="text-[10px] font-mono tracking-wider opacity-75 uppercase block">
+                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#004B87] block">
                         {item.kicker}
                       </span>
-                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug">
+                      <h3 className="text-xl font-semibold tracking-tight text-foreground leading-snug">
                         {item.title}
                       </h3>
                     </div>
 
-                    {/* Enhanced Description Paragraph */}
-                    <p className="text-xs sm:text-[13px] leading-relaxed text-white/90 font-normal">
+                    <p className="text-[15px] leading-relaxed text-muted-foreground">
                       {item.description}
                     </p>
                   </div>
 
-                  {/* Bottom Section: Action Button */}
-                  <div className="pt-4 border-t border-white/15">
+                  <div className="pt-4 border-t border-border">
                     <Link
                       href={item.ctaHref}
-                      className="inline-flex items-center justify-between w-full p-2.5 rounded-none bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all group/btn"
+                      className="inline-flex items-center justify-between w-full text-sm font-semibold text-[#004B87] hover:text-[#002B49] dark:text-sky-300 transition-colors group"
                     >
                       <span>{item.ctaLabel}</span>
-                      <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-1" />
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
                 </div>
               );
             })}
 
-            {/* 6th Card: Direct Engagement / Executive Summary Block */}
-            <div className="bg-card border border-border/80 rounded-none p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-sm min-h-[340px] hover:border-primary/50 transition-colors">
+            {/* 6th Card: Direct Advisory Engagement */}
+            <div className="bg-[#002B49] text-white border border-[#0E3F63] p-7 sm:p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-border/60 pb-4">
-                  <div className="size-9 rounded-none bg-primary/10 flex items-center justify-center text-primary">
-                    <Sparkles className="size-4.5" />
+                <div className="flex items-center justify-between border-b border-white/15 pb-4">
+                  <div className="size-10 bg-white/10 border border-white/20 flex items-center justify-center text-sky-200">
+                    <Sparkles className="size-5" />
                   </div>
+                  <span className="font-mono text-xs font-semibold text-sky-200">
+                    06
+                  </span>
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono tracking-wider text-muted-foreground uppercase block">
-                    EXECUTIVE MANDATE
+                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-sky-200 block">
+                    Executive Mandate
                   </span>
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground leading-snug">
+                  <h3 className="text-xl font-semibold tracking-tight text-white leading-snug">
                     Ready to Partner with Stratum?
                   </h3>
                 </div>
 
-                <p className="text-xs sm:text-[13px] leading-relaxed text-muted-foreground font-normal">
-                  Whether entering an emerging regional corridor, stress-testing competitor moves, or scaling through digital trade channels, our advisory desk provides double-blind statistical rigor, predictive modeling, and direct executive guidance tailored to your commercial objectives.
+                <p className="text-[15px] leading-relaxed text-slate-200">
+                  Whether entering a new East African market, evaluating competitor pricing, or expanding through digital trade channels, our advisory desk structures double-blind research tailored to your exact objectives.
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-border/60">
+              <div className="pt-4 border-t border-white/15">
                 <Link
                   href="/contact?cta=COMMISSION_RESEARCH"
-                  className="inline-flex items-center justify-between w-full p-2.5 rounded-none bg-primary text-primary-foreground font-semibold text-xs uppercase tracking-wider hover:bg-primary/90 transition-all shadow-xs group/btn"
+                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
                 >
-                  <span>COMMISSION A STUDY</span>
-                  <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-1" />
+                  <span>Commission a Study</span>
+                  <ArrowRight className="size-4" />
                 </Link>
               </div>
             </div>
-
           </div>
-
         </div>
       </section>
 
-      {/* 4. METHODOLOGY & ANALYTIC PRECISION (MixDiff, Conjoint, Field Telemetry) */}
-      <section className="py-12 sm:py-16 border-b border-border/80 bg-slate-50 dark:bg-card/40">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
-          
-          <div className="max-w-2xl space-y-1.5">
-            <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Advanced Research Methodologies
+      {/* Advanced Research Methodologies */}
+      <section className="py-16 sm:py-24 border-b border-border bg-[#F4F7FA] dark:bg-card/40">
+        <div className="institutional-container space-y-10">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#167D3C]">
+              Analytical Precision
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+              Research &amp; Analytical Methodologies
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              How our data science models translate market complexity into predictive foresight:
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
+              How our quantitative and qualitative practices convert complex market behavior into structured decision support.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            <div className="p-6 rounded-none border border-border/80 bg-card space-y-3 shadow-2xs">
-              <div className="size-9 rounded-none bg-primary/10 flex items-center justify-center text-primary">
-                <LineChart className="size-4.5" />
-              </div>
-              <h3 className="text-sm font-bold text-foreground uppercase tracking-wide">
-                Conjoint &amp; MixDiff Modeling
-              </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Deconstruct consumer trade-offs, price sensitivity elasticity, and feature valuation to decode competitor strategies to the last detail.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-none border border-border/80 bg-card space-y-3 shadow-2xs">
-              <div className="size-9 rounded-none bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-                <Cpu className="size-4.5" />
-              </div>
-              <h3 className="text-sm font-bold text-foreground uppercase tracking-wide">
-                Sentiment &amp; Cluster Analysis
-              </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Applied AI models segment subnational consumer cohorts and analyze organic sentiment across digital and traditional market channels.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-none border border-border/80 bg-card space-y-3 shadow-2xs">
-              <div className="size-9 rounded-none bg-[#004B87]/10 flex items-center justify-center text-[#004B87] dark:text-sky-400">
-                <ShieldCheck className="size-4.5" />
-              </div>
-              <h3 className="text-sm font-bold text-foreground uppercase tracking-wide">
-                Field-Verified Ground Truth
-              </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Empirical primary data collected directly from informal kiosks, wholesale open-air markets, and neighborhood retail distribution corridors.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {METHODOLOGIES.map((m) => {
+              const Icon = m.icon;
+              return (
+                <div key={m.title} className="p-7 border border-border bg-background space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="size-10 bg-[#002B49]/8 dark:bg-primary/15 text-[#002B49] dark:text-sky-300 flex items-center justify-center">
+                      <Icon className="size-5" />
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-muted-foreground">
+                      {m.index}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {m.title}
+                  </h3>
+                  <p className="text-[15px] text-muted-foreground leading-relaxed">
+                    {m.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
-
         </div>
       </section>
 
-      {/* 5. CORPORATE CTA BANNER: Sleek Midnight Navy (#002B49) */}
-      <section className="py-14 sm:py-18 bg-[#002B49] text-white border-b border-border/80">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="max-w-4xl mx-auto text-center space-y-5">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white leading-tight">
+      {/* Bottom CTA */}
+      <section className="py-16 sm:py-20 bg-[#002B49] text-white border-b border-[#12466E]">
+        <div className="institutional-container flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-200">
+              Start a Conversation
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
               Ready to Gather Ground Truth &amp; Execute Growth?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-2xl mx-auto font-normal">
-              Whether you need rapid opinion polling, distributor due diligence, retail outlet audits, or applied AI models, our Nairobi desk is ready to support your commercial mandate.
+            <p className="text-[15px] sm:text-base text-slate-200 leading-relaxed">
+              Speak with our Nairobi advisory desk to scope a study, review sample methodology, or explore distributor intermediation.
             </p>
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/contact?cta=COMMISSION_RESEARCH"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-md"
-              >
-                <span>COMMISSION A STUDY</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-none border border-white/30 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs uppercase tracking-wider transition-all backdrop-blur-md"
-              >
-                <span>CONTACT ADVISORY DESK</span>
-              </Link>
-            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+            <Link
+              href="/contact?cta=COMMISSION_RESEARCH"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
+            >
+              <span>Commission a Study</span>
+              <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition-colors"
+            >
+              <span>Contact Advisory Desk</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Global Footer */}
       <Footer />
-
-      {/* Mobile PWA Bottom Bar */}
       <MobilePwaBar />
     </div>
   );

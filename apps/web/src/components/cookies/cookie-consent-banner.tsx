@@ -105,22 +105,17 @@ export function CookieConsentBanner() {
           aria-label="Cookie consent banner"
           className="print:hidden fixed bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-auto sm:right-6 sm:max-w-xl z-50 animate-in fade-in slide-in-from-bottom-5 duration-300"
         >
-          <div className="rounded-2xl border border-border/80 bg-card/95 backdrop-blur-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+          <div className="rounded-[2px] border border-border border-t-[3px] border-t-[#002B49] bg-card/98 backdrop-blur-xl p-5 sm:p-6 shadow-2xl space-y-4">
             <div className="flex items-start gap-3.5">
-              <div className="size-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5 border border-primary/20">
-                <Cookie className="size-5" />
+              <div className="size-9 rounded-[2px] bg-[#002B49] text-white flex items-center justify-center shrink-0 mt-0.5">
+                <Cookie className="size-4.5" />
               </div>
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-foreground">
-                    Cookie & Telemetry Governance
-                  </h3>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-muted text-muted-foreground">
-                    GDPR • POPIA • NDPR
-                  </span>
-                </div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Cookie &amp; Privacy Preferences
+                </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Stratum uses necessary cookies to secure platform operations, and optional telemetry to analyze emerging market research engagement and optimize user workflows.
+                  Stratum uses essential cookies to keep the platform secure and optional analytics cookies to improve site performance.
                 </p>
               </div>
             </div>
@@ -148,14 +143,14 @@ export function CookieConsentBanner() {
                 <button
                   type="button"
                   onClick={handleRejectNonEssential}
-                  className="w-1/2 sm:w-auto px-3.5 py-1.5 rounded-lg border border-border/80 hover:bg-muted text-xs font-semibold text-foreground transition-all"
+                  className="w-1/2 sm:w-auto px-3.5 py-2 rounded-[2px] border border-border hover:bg-muted text-xs font-semibold text-foreground transition-colors cursor-pointer"
                 >
                   Reject Optional
                 </button>
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="w-1/2 sm:w-auto px-4 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold transition-all shadow-sm"
+                  className="w-1/2 sm:w-auto px-4 py-2 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Accept All
                 </button>
@@ -173,19 +168,19 @@ export function CookieConsentBanner() {
           aria-labelledby="cookie-settings-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md animate-in fade-in duration-200"
         >
-          <div className="relative w-full max-w-2xl rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl rounded-[2px] border border-border border-t-[3px] border-t-[#002B49] bg-card p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-border/60 pb-4">
+            <div className="flex items-start justify-between border-b border-border pb-4">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-bold text-primary">
-                  <ShieldCheck className="size-3.5" />
-                  PRIVACY PREFERENCE CENTER
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#004B87]">
+                  <ShieldCheck className="size-3.5 text-[#167D3C]" />
+                  <span>Privacy Preference Center</span>
                 </div>
-                <h2 id="cookie-settings-title" className="text-xl sm:text-2xl font-bold text-foreground">
-                  Cookie & Telemetry Settings
+                <h2 id="cookie-settings-title" className="text-xl sm:text-2xl font-semibold text-foreground">
+                  Cookie &amp; Privacy Settings
                 </h2>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Choose which cookies and data telemetry frameworks you permit Stratum to utilize during your platform sessions.
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Choose which optional cookies you allow Stratum to use during your session.
                 </p>
               </div>
               <button

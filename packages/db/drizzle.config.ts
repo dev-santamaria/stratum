@@ -4,7 +4,7 @@ import * as dotenv from "dotenv";
 dotenv.config({ path: "../../.env" });
 
 export default defineConfig({
-  schema: "./src/schema/*",
+  schema: "./src/schema/index.ts",
   out: "../../supabase/migrations",
   dialect: "postgresql",
   dbCredentials: {

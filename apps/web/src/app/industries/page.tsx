@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { MobilePwaBar } from "@/components/navigation/mobile-pwa-bar";
+import { InstitutionalPageHeader } from "@/components/institutional/page-header";
 import {
   ArrowRight,
   ShoppingBag,
@@ -22,12 +23,13 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Industries — Market Intelligence Across Diverse Sectors | Stratum",
+  title: "Industries — Market Intelligence Across 13 Commercial Sectors | Stratum",
   description:
     "Stratum provides specialized market research and intelligence across Consumer & Retail, Financial Services, Technology, Agriculture, Healthcare, Energy, and more.",
 };
 
 interface IndustryItem {
+  index: string;
   id: string;
   name: string;
   icon: React.ElementType;
@@ -37,156 +39,185 @@ interface IndustryItem {
 
 const INDUSTRIES_CATALOG: IndustryItem[] = [
   {
+    index: "01",
     id: "consumer-retail",
     name: "Consumer & Retail",
     icon: ShoppingBag,
-    headline: "Uncovering Retail Flows across Informal and Modern Trade",
+    headline: "Uncovering Retail Flows Across Informal and Modern Trade",
     description:
-      "From neighborhood dukas and open-air kiosks to modern retail chains, we capture ground-truth off-shelf velocity, stockout frequencies, and brand loyalty across traditional trade. Through GPS-geofenced kiosk censuses, single-coin price elasticity calibration, and wholesaler rebate mapping, we provide clear visibility into where informal consumer retail volume actually moves.",
+      "From neighborhood dukas and open-air kiosks to modern retail chains, we capture ground-truth off-shelf velocity, stockout frequencies, and brand loyalty across traditional trade—combining GPS-verified outlet audits, price sensitivity checks, and wholesaler margin mapping.",
   },
   {
+    index: "02",
     id: "financial-services",
     name: "Financial Services & Fintech",
     icon: Landmark,
     headline: "Mobile Money Adoption, Micro-Credit & Merchant Acceptance",
     description:
-      "We evaluate the operational transition between physical currency and digital rails across informal retail corridors. Our studies benchmark merchant mobile money acceptance, interchange friction points, SME cashflow volatility, and agency banking network penetration to guide digital financial product design and regulatory compliance.",
+      "We evaluate the transition between cash and digital rails across informal and formal corridors—benchmarking merchant mobile money acceptance, fee friction, SME cashflow cycles, and agency banking penetration.",
   },
   {
+    index: "03",
     id: "technology",
     name: "Technology & Digital Platforms",
     icon: Cpu,
-    headline: "Platform Adoption, Last-Mile Logistics & B2B SaaS Willingness-to-Pay",
+    headline: "Platform Adoption, Last-Mile Logistics & B2B SaaS Demand",
     description:
-      "We analyze technology adoption thresholds, digital platform unit economics, and software willingness-to-pay across frontier enterprise environments. Through structured decision-maker interviews, last-mile delivery route audits, and bandwidth-constrained app usability testing, we de-risk market expansion for B2B marketplaces and software platforms.",
+      "We analyze technology adoption thresholds, digital platform unit economics, and software willingness-to-pay through structured decision-maker interviews, last-mile route observations, and real-world usability testing.",
   },
   {
+    index: "04",
     id: "agriculture-food",
     name: "Agriculture & Food Systems",
     icon: Sprout,
-    headline: "Value Chain Mapping, Post-Harvest Cold Storage & Off-Grid Agri",
+    headline: "Value Chain Mapping, Post-Harvest Cold Storage & Inputs",
     description:
-      "We investigate farm-gate price realization, aggregator margin structures, post-harvest losses, and agricultural input distribution corridors. By auditing rural farmer cooperatives, modeling cold-chain refrigerated logistics economics, and evaluating export trade certification gateways, we connect agricultural potential with commercial scale.",
+      "We investigate farm-gate price realization, aggregator margin structures, post-harvest losses, and agricultural input distribution corridors across farmer cooperatives and regional produce hubs.",
   },
   {
+    index: "05",
     id: "healthcare",
     name: "Healthcare & Life Sciences",
     icon: Stethoscope,
-    headline: "Medicine Availability, Counterfeit Audits & Clinic Procurement",
+    headline: "Medicine Availability, Pharmacy Audits & Clinic Procurement",
     description:
-      "We monitor pharmaceutical supply chain integrity, community clinic procurement, and patient out-of-pocket healthcare expenditures. Through prescription audits, OTC brand substitution sweeps, and direct factory inspections of API manufacturers in Asian production corridors, we ensure pharmaceutical access and distribution compliance.",
+      "We study pharmaceutical supply availability, community clinic procurement patterns, OTC brand substitution, and out-of-pocket patient healthcare behavior to support compliant healthcare access.",
   },
   {
+    index: "06",
     id: "manufacturing",
     name: "Manufacturing & Industrial Goods",
     icon: Factory,
-    headline: "Plant Capacity Verification, Raw Material Sourcing & AfCFTA Readiness",
+    headline: "Plant Capacity Readiness, Input Sourcing & AfCFTA Alignment",
     description:
-      "We assess manufacturing capacity utilization, raw material input inflation, industrial energy benchmarks, and regional trade readiness under AfCFTA guidelines. Our teams conduct on-site physical production line audits, tariff classification reviews, and co-packer due diligence to support industrial expansion and import substitution.",
+      "We assess regional manufacturing demand, raw material input dynamics, industrial energy cost pressure, co-packer capability, and cross-border trade readiness under AfCFTA frameworks.",
   },
   {
+    index: "07",
     id: "energy",
     name: "Energy, Renewables & Utilities",
     icon: Zap,
-    headline: "Commercial Solar Feasibility, Off-Grid Demand & Utility Tariffs",
+    headline: "Commercial Solar Feasibility, Off-Grid Demand & Tariffs",
     description:
-      "We analyze commercial and industrial (C&I) solar economics, municipal grid reliability, and decentralized mini-grid viability across productive trade zones. By modeling diesel-replacement ROI, evaluating household willingness-to-pay for PAYG solar systems, and reviewing regulatory tariff structures, we support sustainable energy capital commitments.",
+      "We analyze commercial and industrial (C&I) solar demand, grid reliability, decentralized mini-grid economics, and household willingness-to-pay for clean energy and PAYG appliances.",
   },
   {
+    index: "08",
     id: "telecommunications",
     name: "Telecommunications & Connectivity",
     icon: PhoneCall,
-    headline: "Fiber Feasibility, Tower Economics & Data Basket Affordability",
+    headline: "Fiber Feasibility, Device Financing & Data Affordability",
     description:
-      "We evaluate subnational telecommunications spending, smart device financing adoption, fiber-to-the-home viability, and mobile network operator market share dynamics. We analyze consumer airtime wallet share, audit cell tower operating costs, and verify empirical field coverage to inform infrastructure investments.",
+      "We evaluate subnational connectivity spend, smart device financing adoption, fiber-to-the-home demand, and mobile operator perception across urban and peri-urban markets.",
   },
   {
+    index: "09",
     id: "mobility-transport",
     name: "Mobility, Logistics & Transport",
     icon: Truck,
-    headline: "Corridor Freight Rates, EV Fleet Trials & Border Transit Efficiency",
+    headline: "Corridor Freight Economics, EV Fleets & Transit Efficiency",
     description:
-      "We track cross-border logistics friction, port container dwell times, trucking freight tariffs, and urban mobility economics across regional transit corridors. Through total-cost-of-ownership (TCO) benchmarks for commercial EV fleets and customs forwarder due diligence, we provide actionable clarity on freight efficiency.",
+      "We track cross-border logistics friction, freight rate benchmarks, urban mobility adoption, and total-cost-of-ownership comparisons for commercial electric and conventional fleets.",
   },
   {
+    index: "10",
     id: "hospitality-tourism",
     name: "Hospitality & Tourism",
     icon: Hotel,
-    headline: "Corporate Lodging Trends, Guest Sentiment & Regional Conference Demand",
+    headline: "Corporate Lodging Trends, Guest Sentiment & Conference Demand",
     description:
-      "We measure corporate lodging demand, regional conference bookings, leisure expenditure, and guest satisfaction metrics across prime destination hubs. By benchmarking hotel RevPAR performance, tracking corporate negotiated rates, and analyzing regional aviation connectivity, we support hospitality investment and asset management.",
+      "We measure corporate travel demand, regional conference preferences, leisure expenditure, and guest experience drivers across key East African business and tourism destinations.",
   },
   {
+    index: "11",
     id: "media-entertainment",
     name: "Media & Entertainment",
     icon: Tv,
-    headline: "Audience Measurement, Local Language Audio & Creator Economics",
+    headline: "Audience Measurement, Local Language Audio & Creator Impact",
     description:
-      "We quantify vernacular broadcast listenership, television viewership patterns, mobile streaming subscription churn, and creator marketing conversion impact. Using daypart audience diary panels and localized ad-recall studies, we help media brands optimize content programming and advertising spend.",
+      "We study vernacular radio and digital listenership, streaming retention, content discovery habits, and ad-recall performance to guide media programming and commercial sponsorship.",
   },
   {
+    index: "12",
     id: "consumer-products",
     name: "Consumer Products & Personal Care",
     icon: Package,
-    headline: "Sachet Formats, Formulation Fit & Household Daily Expenditure",
+    headline: "Sachet Formats, Formulation Fit & Daily Household Spend",
     description:
-      "We examine daily personal care rituals, sachet format price thresholds, natural ingredient preferences, and distributor inventory turns across FMCG corridors. Our teams conduct in-home pantry audits, consumer sensory fragrance trials, and packaging durability testing to ensure market formulation fit.",
+      "We examine daily personal care routines, small-pack price thresholds, ingredient preferences, and retail shelf turns via in-home pantry studies and sensory concept testing.",
   },
   {
+    index: "13",
     id: "real-estate",
     name: "Real Estate & Construction",
     icon: Building,
-    headline: "Affordable Housing Demand, Building Material Costs & Commercial Land",
+    headline: "Housing Demand, Building Material Pricing & Commercial Yield",
     description:
-      "We track wholesale building material pricing, residential rental yield profiles, mortgage qualification barriers, and commercial industrial vacancy rates. Through hardware retail censuses, contractor interviews, and urban zoning reviews, we provide developers and financiers with empirical property intelligence.",
+      "We track hardware and building material pricing, residential rental demand, mortgage affordability barriers, and commercial space utilization through developer, contractor, and tenant research.",
   },
 ];
 
 export default function IndustriesPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground pb-16 sm:pb-0">
+    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-[#002B49] selection:text-white pb-16 sm:pb-0">
       <Navbar />
 
-      {/* 1. EXECUTIVE HEADER */}
-      <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-border/80 bg-background">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6">
-          <div className="max-w-4xl space-y-4">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium text-foreground tracking-tight leading-[1.2]">
-              Market Intelligence Across Diverse Sectors
-            </h1>
+      <InstitutionalPageHeader
+        variant="navy"
+        backgroundImage="/images/landing-port.jpg"
+        breadcrumbs={[{ label: "Capabilities" }, { label: "Industries" }]}
+        eyebrow="Sector Practice Coverage"
+        title="Market Intelligence Across Diverse Commercial Sectors"
+        description="Our research methodologies adapt to the structural realities of each sector—capturing both macroeconomic supply dynamics and localized consumer and B2B purchasing habits."
+        actions={
+          <>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
+            >
+              <span>Discuss Your Sector Mandate</span>
+              <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
+            >
+              <span>Explore Our 6 Services</span>
+            </Link>
+          </>
+        }
+      />
 
-            <p className="text-xs sm:text-sm lg:text-base text-muted-foreground leading-relaxed max-w-3xl font-normal">
-              Our work spans multiple industries and commercial sectors, providing clients with market intelligence tailored to their specific business environment. We capture both macro supply dynamics and localized consumer purchasing habits.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider shadow-sm hover:bg-primary/90 transition-all cursor-pointer"
-              >
-                <span>DISCUSS YOUR INDUSTRY MANDATE</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-none border border-border/80 bg-card hover:bg-muted text-foreground text-xs font-semibold uppercase tracking-wider transition-all"
-              >
-                <span>INSPECT 6 CORE SERVICES</span>
-              </Link>
-            </div>
-          </div>
+      {/* Sector Quick-Jump Directory */}
+      <section className="py-5 border-b border-border bg-[#F4F7FA] dark:bg-card/40">
+        <div className="institutional-container flex flex-wrap items-center gap-2">
+          <span className="text-xs font-mono uppercase tracking-[0.12em] text-muted-foreground mr-2">
+            Jump to Sector:
+          </span>
+          {INDUSTRIES_CATALOG.map((ind) => (
+            <a
+              key={ind.id}
+              href={`#${ind.id}`}
+              className="px-2.5 py-1 text-xs font-medium text-foreground bg-background border border-border hover:border-[#004B87] hover:text-[#004B87] transition-colors"
+            >
+              {ind.name}
+            </a>
+          ))}
         </div>
       </section>
 
-      {/* 2. INDUSTRIES MATRIX */}
-      <section className="py-12 sm:py-16 border-b border-border/80 bg-muted/15">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
-          <div className="max-w-3xl space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-medium text-foreground tracking-tight">
+      {/* Industries Matrix */}
+      <section className="py-16 sm:py-24 border-b border-border bg-background">
+        <div className="institutional-container space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
+              13 Dedicated Practice Areas
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
               Sector Expertise Grounded in Emerging Market Dynamics
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              In emerging economies, global industry assumptions frequently break down. We deploy specialized sector protocols designed for unmapped distribution channels, localized regulatory environments, and diverse consumer segments.
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
+              In fast-growing economies, imported assumptions frequently break down. We design sector-specific protocols tailored to unmapped trade channels, local regulations, and diverse household economics.
             </p>
           </div>
 
@@ -197,35 +228,38 @@ export default function IndustriesPage() {
                 <div
                   key={ind.id}
                   id={ind.id}
-                  className="p-6 rounded-none border border-border/80 bg-card hover:border-primary/50 transition-all duration-200 flex flex-col justify-between space-y-5 group shadow-2xs min-h-[320px]"
+                  className="p-7 border border-border border-t-[3px] border-t-[#002B49] bg-card hover:border-[#004B87] transition-colors flex flex-col justify-between space-y-6 group scroll-mt-28"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between border-b border-border/60 pb-3">
-                      <div className="size-9 rounded-none bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors border border-primary/20">
-                        <Icon className="size-4.5" />
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-border pb-3.5">
+                      <div className="size-10 bg-[#002B49]/8 dark:bg-primary/15 text-[#002B49] dark:text-sky-300 flex items-center justify-center group-hover:bg-[#002B49] group-hover:text-white transition-colors">
+                        <Icon className="size-5" />
                       </div>
+                      <span className="font-mono text-xs font-semibold text-muted-foreground">
+                        {ind.index}
+                      </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                    <h3 className="text-xl font-semibold text-foreground group-hover:text-[#004B87] dark:group-hover:text-sky-300 transition-colors">
                       {ind.name}
                     </h3>
 
-                    <div className="text-xs font-semibold text-primary/90 leading-snug">
+                    <p className="text-sm font-medium text-[#167D3C] dark:text-emerald-400 leading-snug">
                       {ind.headline}
-                    </div>
+                    </p>
 
-                    <p className="text-xs text-muted-foreground leading-relaxed">
+                    <p className="text-[15px] text-muted-foreground leading-relaxed">
                       {ind.description}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-border/60">
+                  <div className="pt-4 border-t border-border">
                     <Link
                       href={`/contact?industry=${ind.id}`}
-                      className="font-bold text-xs uppercase tracking-wider text-primary group-hover:underline flex items-center gap-1.5"
+                      className="inline-flex items-center justify-between w-full text-sm font-semibold text-[#004B87] hover:text-[#002B49] dark:text-sky-300 transition-colors"
                     >
-                      <span>COMMISSION STUDY IN {ind.name}</span>
-                      <ArrowRight className="size-3 transition-transform group-hover:translate-x-1" />
+                      <span>Commission {ind.name} Study</span>
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
                 </div>
@@ -235,28 +269,33 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      {/* 3. SIGNATURE CORPORATE CTA BANNER */}
-      <section className="py-12 sm:py-16 bg-[#002B49] text-white rounded-none border-b border-border/80">
-        <div className="mx-auto w-full max-w-[1536px] px-4 sm:px-6 lg:px-8 xl:px-10 text-center space-y-4 max-w-4xl">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-white">
-            Do You Need Intelligence in a Specialized Commercial Sector?
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Our multidisciplinary practice leads and field researchers design tailored survey instruments, regulatory scans, and B2B partner vetting for your exact sector challenge.
-          </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+      {/* Bottom CTA */}
+      <section className="py-16 sm:py-20 bg-[#002B49] text-white border-b border-[#12466E]">
+        <div className="institutional-container flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-200">
+              Custom Sector Research
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Need Intelligence in a Niche or Adjacent Commercial Sector?
+            </h2>
+            <p className="text-[15px] sm:text-base text-slate-200 leading-relaxed">
+              Our multidisciplinary research desk designs custom survey instruments, regulatory scans, and B2B partner vetting for specialized value chains.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-white text-[#002B49] font-bold text-xs uppercase tracking-wider hover:bg-slate-100 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
             >
-              <span>TALK TO STRATUM INDUSTRY DESK</span>
-              <ArrowRight className="size-3.5" />
+              <span>Talk to Industry Desk</span>
+              <ArrowRight className="size-4" />
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-none border border-white/30 text-white hover:bg-white/10 text-xs font-bold uppercase tracking-wider transition-all"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition-colors"
             >
-              <span>VIEW 6 CORE SERVICE LINES</span>
+              <span>View 6 Service Lines</span>
             </Link>
           </div>
         </div>

@@ -698,13 +698,13 @@ function SampleResearchBriefsContent() {
                   </p>
                 </div>
 
-                {/* Quality & ESOMAR Guarantee Stamp */}
+                {/* Quality Assurance Stamp */}
                 <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-muted-foreground uppercase">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="size-3.5 text-primary" />
-                    ESOMAR 2026 Standards
+                    Ethical Research Standards
                   </span>
-                  <span>Bilateral NDA Cleared</span>
+                  <span>Client Confidential</span>
                 </div>
               </div>
 
@@ -730,12 +730,12 @@ function SampleResearchBriefsContent() {
                 {/* Quick SLA Metrics */}
                 <div className="grid grid-cols-2 gap-2 text-[11px] font-mono">
                   <div className="p-2.5 rounded-none bg-muted/30 border border-border/60">
-                    <span className="text-muted-foreground text-[10px] uppercase block">Triage SLA:</span>
-                    <span className="font-bold text-foreground">&lt; 6 Hours</span>
+                    <span className="text-muted-foreground text-[10px] uppercase block">Desk Review:</span>
+                    <span className="font-bold text-foreground">Prompt Scoping</span>
                   </div>
                   <div className="p-2.5 rounded-none bg-muted/30 border border-border/60">
-                    <span className="text-muted-foreground text-[10px] uppercase block">Protection:</span>
-                    <span className="font-bold text-foreground">Bilateral NDA</span>
+                    <span className="text-muted-foreground text-[10px] uppercase block">Privacy:</span>
+                    <span className="font-bold text-foreground">Confidential Brief</span>
                   </div>
                 </div>
 
@@ -942,7 +942,7 @@ function SampleResearchBriefsContent() {
             {/* Modal Footer */}
             <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
               <span className="text-[11px] font-mono text-muted-foreground uppercase">
-                Methodology governed by ESOMAR guidelines &bull; Nairobi Operations Desk
+                Ethical fieldwork &amp; quality review &bull; Nairobi Operations Desk
               </span>
               <div className="flex items-center gap-2">
                 <button
