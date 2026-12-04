@@ -8,280 +8,142 @@ import { MobilePwaBar } from "@/components/navigation/mobile-pwa-bar";
 import { ConsultationForm } from "@/components/landing/consultation-form";
 import { InstitutionalPageHeader } from "@/components/institutional/page-header";
 import {
-  Clock,
-  Mail,
-  ShieldCheck,
-  ArrowRight,
-  MapPin,
-  MessageSquare,
-  Copy,
   Check,
+  Copy,
+  Mail,
+  MessageSquare,
   Phone,
-  HelpCircle,
-  Briefcase,
+  MapPin,
+  ArrowRight,
 } from "lucide-react";
 
-const INTAKE_STEPS = [
-  {
-    step: "01",
-    title: "Desk Review",
-    description: "Our Nairobi team reviews your objectives, target market, and timeline to route your inquiry to the right practice lead.",
-  },
-  {
-    step: "02",
-    title: "Scoping Call",
-    description: "We hold a focused discovery call to clarify research questions, sample scope, or commercial partnership needs.",
-  },
-  {
-    step: "03",
-    title: "Tailored Proposal",
-    description: "You receive a clear methodology outline, indicative timeline, and transparent engagement terms with no obligation.",
-  },
-];
-
 export default function ContactPage() {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copied, setCopied] = useState<"email" | "phone" | null>(null);
 
   const handleCopy = (text: string, type: "email" | "phone") => {
     navigator.clipboard.writeText(text);
-    if (type === "email") {
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } else {
-      setCopiedPhone(true);
-      setTimeout(() => setCopiedPhone(false), 2000);
-    }
+    setCopied(type);
+    setTimeout(() => setCopied(null), 2000);
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-[#002B49] selection:text-white pb-16 sm:pb-0">
+    <div className="flex flex-col min-h-screen bg-background text-foreground antialiased selection:bg-[#061E34] selection:text-white pb-16 sm:pb-0">
       <Navbar />
 
       <InstitutionalPageHeader
-        variant="navy"
-        backgroundImage="/images/landing-nairobi-skyline.jpg"
-        breadcrumbs={[{ label: "Contact Us" }]}
-        eyebrow="Nairobi, Kenya • Client Advisory Desk"
-        title="Start a Conversation With Stratum"
-        description="Commission a market study, discuss business intermediation, apply to sell on Stratum Marketplace, or connect directly with our team based in Nairobi, Kenya."
-        actions={
-          <>
-            <a
-              href="#consultation-intake"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white font-semibold text-sm transition-colors"
-            >
-              <span>Send a Brief</span>
-              <ArrowRight className="size-4" />
-            </a>
-            <a
-              href="tel:+254721154382"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
-            >
-              <Phone className="size-4 text-[#22C55E]" />
-              <span>+254 721 154382</span>
-            </a>
-            <a
-              href="https://wa.me/254721154382"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/25 hover:bg-white/10 text-slate-100 text-sm font-medium transition-colors"
-            >
-              <MessageSquare className="size-4 text-sky-200" />
-              <span>WhatsApp Desk</span>
-            </a>
-          </>
-        }
+        variant="paper"
+        breadcrumbs={[{ label: "Contact" }]}
+        eyebrow="Contact"
+        title="Tell us what you're trying to decide."
+        description="Share a little about your project. We'll use it to shape the first conversation."
       />
 
-      {/* Direct Contact Channels Strip (Clean 3-Column Architecture) */}
-      <section className="py-10 border-b border-border bg-[#F4F7FA] dark:bg-card/40">
+      {/* Clean Two-Column Contact Layout (Exact PDF Page 8 Pattern) */}
+      <main className="flex-1 py-14 sm:py-20 bg-background border-b border-border">
         <div className="institutional-container">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Channel 1: Phone & WhatsApp */}
-            <div className="bg-background border border-border border-t-[3px] border-t-[#002B49] p-6 flex flex-col justify-between space-y-5">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#004B87]">
-                    Telephone &amp; WhatsApp
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy("+254 721 154382", "phone")}
-                    className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground hover:text-[#004B87] cursor-pointer"
-                  >
-                    {copiedPhone ? <Check className="size-3.5 text-[#167D3C]" /> : <Copy className="size-3.5" />}
-                    <span>{copiedPhone ? "Copied" : "Copy"}</span>
-                  </button>
-                </div>
-                <div className="text-lg font-semibold font-mono text-foreground">
-                  +254 721 154382
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Direct line for client scoping, media inquiries, and marketplace support.
-                </p>
-              </div>
-              <div className="flex items-center gap-2.5 pt-2 border-t border-border">
-                <a
-                  href="tel:+254721154382"
-                  className="flex-1 text-center py-2 px-3 rounded-[2px] bg-[#002B49] hover:bg-[#003E6B] text-white text-xs font-semibold transition-colors"
-                >
-                  Call Desk
-                </a>
-                <a
-                  href="https://wa.me/254721154382"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 text-center py-2 px-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white text-xs font-semibold transition-colors"
-                >
-                  WhatsApp
-                </a>
-              </div>
-            </div>
-
-            {/* Channel 2: Email Desk */}
-            <div className="bg-background border border-border border-t-[3px] border-t-[#004B87] p-6 flex flex-col justify-between space-y-5">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#004B87]">
-                    Email Correspondence
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy("info@stratumresearchltd.com", "email")}
-                    className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground hover:text-[#004B87] cursor-pointer"
-                  >
-                    {copiedEmail ? <Check className="size-3.5 text-[#167D3C]" /> : <Copy className="size-3.5" />}
-                    <span>{copiedEmail ? "Copied" : "Copy"}</span>
-                  </button>
-                </div>
-                <a
-                  href="mailto:info@stratumresearchltd.com"
-                  className="text-base sm:text-lg font-semibold font-mono text-foreground hover:text-[#004B87] transition-colors block break-all"
-                >
-                  info@stratumresearchltd.com
-                </a>
-                <p className="text-sm text-muted-foreground">
-                  Send RFPs, research briefs, or vendor applications directly to our inbox.
-                </p>
-              </div>
-              <div className="pt-2 border-t border-border flex items-center justify-between text-xs">
-                <span className="text-muted-foreground">Careers &amp; Fellowship:</span>
-                <a href="mailto:careers@stratumresearchltd.com" className="font-mono font-semibold text-[#004B87] hover:underline">
-                  careers@stratumresearchltd.com
-                </a>
-              </div>
-            </div>
-
-            {/* Channel 3: Operations Base */}
-            <div className="bg-background border border-border border-t-[3px] border-t-[#167D3C] p-6 flex flex-col justify-between space-y-5">
-              <div className="space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#167D3C] block">
-                  Operations Base
-                </span>
-                <div className="text-lg font-semibold text-foreground">
-                  Nairobi, Kenya
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Remote-first advisory &amp; field operations across Kenya and East Africa. Virtual consultations available globally.
-                </p>
-              </div>
-              <div className="pt-2 border-t border-border flex items-center gap-2 text-xs font-mono text-muted-foreground">
-                <Clock className="size-3.5 text-[#167D3C] shrink-0" />
-                <span>Mon &ndash; Fri &middot; 08:00 &ndash; 18:00 EAT (UTC+3)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Split Intake Workspace: Form (8 cols) + Process & Guidance (4 cols) */}
-      <main id="consultation-intake" className="flex-1 py-16 sm:py-24 border-b border-border bg-background scroll-mt-24">
-        <div className="institutional-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Primary Consultation Form — NO double card wrapper */}
-            <div className="lg:col-span-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left: Frictionless 3-Field Form (7 cols) */}
+            <div className="lg:col-span-7">
               <ConsultationForm />
             </div>
 
-            {/* Right Rail: What Happens Next & Helpful Links */}
-            <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-              <div className="border border-border bg-[#F4F7FA] dark:bg-card p-6 sm:p-7 space-y-6">
-                <div className="space-y-1 border-b border-border pb-4">
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#004B87]">
-                    Engagement Process
+            {/* Right: Direct Channels + What Happens Next (5 cols) */}
+            <aside className="lg:col-span-5 space-y-6">
+              <div className="border border-border border-t-[3px] border-t-[#167D3C] bg-[#F4F7FA] dark:bg-card p-7 sm:p-8 space-y-6">
+                <div className="space-y-1.5">
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#167D3C]">
+                    Prefer to talk directly?
                   </span>
-                  <h2 className="text-lg font-semibold text-foreground">
-                    What Happens After You Reach Out
+                  <h2 className="text-2xl font-bold text-[#061E34] dark:text-white">
+                    Nairobi advisory desk
                   </h2>
                 </div>
 
-                <ol className="space-y-5">
-                  {INTAKE_STEPS.map((item) => (
-                    <li key={item.step} className="flex items-start gap-3.5">
-                      <span className="font-mono text-xs font-semibold text-white bg-[#002B49] px-2 py-1 shrink-0 mt-0.5">
-                        {item.step}
-                      </span>
-                      <div className="space-y-1">
-                        <h3 className="text-sm font-semibold text-foreground">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+                <div className="space-y-3.5 text-sm">
+                  <div className="flex items-center justify-between gap-2 p-3.5 bg-background border border-border">
+                    <a
+                      href="mailto:info@stratumresearchltd.com"
+                      className="inline-flex items-center gap-2 font-semibold text-[#167D3C] hover:underline truncate"
+                    >
+                      <Mail className="size-4 shrink-0" />
+                      <span className="truncate">info@stratumresearchltd.com</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy("info@stratumresearchltd.com", "email")}
+                      className="text-xs font-mono text-muted-foreground hover:text-foreground inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                    >
+                      {copied === "email" ? <Check className="size-3.5 text-[#167D3C]" /> : <Copy className="size-3.5" />}
+                      <span>{copied === "email" ? "Copied" : "Copy"}</span>
+                    </button>
+                  </div>
 
-              {/* Confidentiality Note */}
-              <div className="border border-border bg-card p-6 space-y-2.5">
-                <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                  <ShieldCheck className="size-4.5 text-[#167D3C]" />
-                  <span>Client Confidentiality</span>
+                  <div className="flex items-center justify-between gap-2 p-3.5 bg-background border border-border">
+                    <a
+                      href="https://wa.me/254721154382"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-semibold text-[#167D3C] hover:underline"
+                    >
+                      <MessageSquare className="size-4 shrink-0" />
+                      <span>WhatsApp: +254 721 154 382</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy("+254 721 154 382", "phone")}
+                      className="text-xs font-mono text-muted-foreground hover:text-foreground inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                    >
+                      {copied === "phone" ? <Check className="size-3.5 text-[#167D3C]" /> : <Copy className="size-3.5" />}
+                      <span>{copied === "phone" ? "Copied" : "Copy"}</span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-3 pt-1">
+                    <a
+                      href="tel:+254721154382"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-[2px] bg-[#061E34] hover:bg-[#0D3254] text-white text-xs font-semibold transition-colors"
+                    >
+                      <Phone className="size-3.5" />
+                      <span>Call Desk</span>
+                    </a>
+                    <a
+                      href="https://wa.me/254721154382"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-[2px] bg-[#167D3C] hover:bg-[#126630] text-white text-xs font-semibold transition-colors"
+                    >
+                      <MessageSquare className="size-3.5" />
+                      <span>Open WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  All project inquiries, commercial concepts, and partner briefs are handled in strict confidence. Formal non-disclosure agreements are available upon request prior to detailed scoping.
-                </p>
+
+                <div className="pt-5 border-t border-border space-y-2">
+                  <h3 className="text-base font-bold text-[#061E34] dark:text-white">
+                    What happens next
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    We review your question, clarify the scope with you, and outline what a study could cover.
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-border flex items-center gap-2 text-xs text-muted-foreground">
+                  <MapPin className="size-4 text-[#004B87] shrink-0" />
+                  <span>Operations base: Nairobi, Kenya (Remote-first advisory &amp; local fieldwork)</span>
+                </div>
               </div>
 
-              {/* Quick Navigation Links */}
-              <div className="border border-border bg-card divide-y divide-border">
+              <div className="border border-border bg-card p-5 flex items-center justify-between gap-4">
+                <div className="text-sm">
+                  <div className="font-semibold text-foreground">Want to see how a deliverable is structured?</div>
+                  <div className="text-xs text-muted-foreground">Inspect our illustrative sample brief before reaching out.</div>
+                </div>
                 <Link
-                  href="/faq"
-                  className="flex items-center justify-between gap-3 p-5 hover:bg-[#F4F7FA] dark:hover:bg-muted/40 transition-colors group"
+                  href="/portfolio"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#004B87] hover:underline shrink-0"
                 >
-                  <div className="flex items-center gap-3">
-                    <HelpCircle className="size-4.5 text-[#004B87]" />
-                    <div>
-                      <div className="text-sm font-semibold text-foreground group-hover:text-[#004B87]">
-                        Frequently Asked Questions
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        Timelines, deliverables &amp; scoping details
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowRight className="size-4 text-muted-foreground group-hover:text-[#004B87]" />
-                </Link>
-
-                <Link
-                  href="/careers"
-                  className="flex items-center justify-between gap-3 p-5 hover:bg-[#F4F7FA] dark:hover:bg-muted/40 transition-colors group"
-                >
-                  <div className="flex items-center gap-3">
-                    <Briefcase className="size-4.5 text-[#167D3C]" />
-                    <div>
-                      <div className="text-sm font-semibold text-foreground group-hover:text-[#004B87]">
-                        Careers &amp; Field Fellowship
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        Volunteering, gigs &amp; research roles
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowRight className="size-4 text-muted-foreground group-hover:text-[#004B87]" />
+                  <span>Our Work</span>
+                  <ArrowRight className="size-3.5" />
                 </Link>
               </div>
             </aside>

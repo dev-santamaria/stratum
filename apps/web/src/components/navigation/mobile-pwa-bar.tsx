@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, FileText, TrendingUp, Mail, Layers } from "lucide-react";
+import { Compass, FileText, Briefcase, Mail, Layers } from "lucide-react";
 
 export function MobilePwaBar() {
   const pathname = usePathname();
@@ -16,36 +16,36 @@ export function MobilePwaBar() {
       isActive: pathname === "/",
     },
     {
-      label: "Portfolio",
-      href: "/portfolio",
-      icon: Layers,
-      isActive: pathname === "/portfolio",
-    },
-    {
       label: "Services",
       href: "/services",
-      icon: TrendingUp,
-      isActive: pathname === "/services",
+      icon: Layers,
+      isActive: pathname.startsWith("/services"),
     },
     {
-      label: "Briefs",
-      href: "/research-briefs",
+      label: "Our Work",
+      href: "/portfolio",
+      icon: Briefcase,
+      isActive: pathname.startsWith("/portfolio"),
+    },
+    {
+      label: "Insights",
+      href: "/insights",
       icon: FileText,
-      isActive: pathname === "/research-briefs",
+      isActive: pathname.startsWith("/insights") || pathname.startsWith("/blogs"),
     },
     {
-      label: "Study",
-      href: "/contact?cta=COMMISSION_RESEARCH",
+      label: "Contact",
+      href: "/contact",
       icon: Mail,
-      isActive: pathname === "/contact",
+      isActive: pathname.startsWith("/contact"),
       highlight: true,
     },
   ];
 
   return (
     <aside
-      aria-label="Mobile Application Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-border/80 bg-background/95 backdrop-blur-xl px-2 py-1.5 shadow-2xl transition-all"
+      aria-label="Mobile Navigation"
+      className="fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-[#C2D2E2] bg-[#E5EDF5]/98 dark:bg-[#091D30]/98 backdrop-blur-md px-2 py-1.5 shadow-lg"
     >
       <nav className="flex items-center justify-around">
         {items.map((item) => {
@@ -55,7 +55,7 @@ export function MobilePwaBar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="flex flex-col items-center justify-center px-3 py-1 rounded-none bg-primary text-primary-foreground font-semibold text-[10px] shadow-xs active:scale-95 transition-transform"
+                className="flex flex-col items-center justify-center px-3 py-1 rounded-[2px] bg-[#167D3C] text-white font-semibold text-[10px]"
               >
                 <Icon className="size-4 mb-0.5" />
                 <span>{item.label}</span>
@@ -67,10 +67,10 @@ export function MobilePwaBar() {
             <Link
               key={item.label}
               href={item.href}
-              className={`flex flex-col items-center justify-center px-2 py-1 rounded-none text-[10px] transition-colors ${
+              className={`flex flex-col items-center justify-center px-2 py-1 text-[10px] transition-colors ${
                 item.isActive
-                  ? "text-primary font-bold"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "text-[#061E34] dark:text-white font-bold"
+                  : "text-[#35526E] dark:text-slate-300"
               }`}
             >
               <Icon className="size-4 mb-0.5" />

@@ -21,9 +21,8 @@ export interface InstitutionalPageHeaderProps {
 }
 
 /**
- * Unified Gartner-grade institutional page hero header used across external
- * pages to enforce consistent typographic scale, optional editorial photography,
- * hairline dividers, and generous breathing room.
+ * Prominent institutional page header with a deliberately darker, higher-contrast
+ * surface than the main page body so page identity and headings stand out clearly.
  */
 export function InstitutionalPageHeader({
   eyebrow,
@@ -39,13 +38,13 @@ export function InstitutionalPageHeader({
   const isNavy = variant === "navy";
   const bgClass =
     variant === "navy"
-      ? "bg-[#002B49] text-white border-b border-[#12466E]"
+      ? "bg-[#061E34] text-white border-b-2 border-[#167D3C]/60"
       : variant === "paper"
-        ? "bg-[#F4F7FA] dark:bg-card/50 text-foreground border-b border-border"
-        : "bg-background text-foreground border-b border-border";
+        ? "bg-[#E2EBF4] dark:bg-[#0E2439] text-[#061E34] dark:text-white border-b-2 border-[#C2D3E3] dark:border-[#1D3E5E]"
+        : "bg-[#EDF2F7] dark:bg-[#0D2134] text-[#061E34] dark:text-white border-b border-border";
 
   return (
-    <section className={`relative overflow-hidden py-14 sm:py-20 lg:py-24 ${bgClass}`}>
+    <section className={`relative overflow-hidden py-14 sm:py-18 lg:py-22 ${bgClass}`}>
       {isNavy && backgroundImage && (
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
@@ -53,10 +52,10 @@ export function InstitutionalPageHeader({
             alt=""
             fill
             priority
-            className="object-cover object-center opacity-25"
+            className="object-cover object-center opacity-22"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#002B49] via-[#002B49]/92 to-[#002B49]/72" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061E34] via-[#061E34]/94 to-[#061E34]/75" />
         </div>
       )}
 
@@ -64,17 +63,15 @@ export function InstitutionalPageHeader({
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className={`mb-6 flex flex-wrap items-center gap-1.5 text-xs ${
-              isNavy ? "text-slate-300" : "text-muted-foreground"
-            }`}
+            className={`mb-5 flex flex-wrap items-center gap-1.5 text-xs ${isNavy ? "text-slate-300" : "text-[#3B5570] dark:text-slate-300"
+              }`}
           >
             <Link
               href="/"
-              className={`transition-colors ${
-                isNavy ? "hover:text-white" : "hover:text-primary"
-              }`}
+              className={`transition-colors ${isNavy ? "hover:text-white" : "hover:text-[#061E34] dark:hover:text-white"
+                }`}
             >
-              Home
+              Stratum Research Ltd
             </Link>
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={idx}>
@@ -82,14 +79,13 @@ export function InstitutionalPageHeader({
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className={`transition-colors ${
-                      isNavy ? "hover:text-white" : "hover:text-primary"
-                    }`}
+                    className={`transition-colors ${isNavy ? "hover:text-white" : "hover:text-[#061E34] dark:hover:text-white"
+                      }`}
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className={isNavy ? "text-white font-medium" : "text-foreground font-medium"}>
+                  <span className={isNavy ? "text-white font-semibold" : "text-[#061E34] dark:text-white font-semibold"}>
                     {crumb.label}
                   </span>
                 )}
@@ -106,26 +102,23 @@ export function InstitutionalPageHeader({
                 aria-hidden="true"
               />
               <span
-                className={`text-xs font-semibold uppercase tracking-[0.14em] ${
-                  isNavy ? "text-sky-200" : "text-[#004B87]"
-                }`}
+                className={`text-xs font-bold uppercase tracking-[0.14em] ${isNavy ? "text-emerald-300" : "text-[#167D3C] dark:text-emerald-300"
+                  }`}
               >
                 {eyebrow}
               </span>
             </div>
 
             <h1
-              className={`text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-tight leading-[1.1] ${
-                editorialSerif ? "editorial-serif" : ""
-              } ${isNavy ? "text-white" : "text-foreground"}`}
+              className={`text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.12] ${editorialSerif ? "editorial-serif" : ""
+                } ${isNavy ? "text-white" : "text-[#061E34] dark:text-white"}`}
             >
               {title}
             </h1>
 
             <p
-              className={`text-base sm:text-[17px] leading-relaxed max-w-3xl font-normal ${
-                isNavy ? "text-slate-200" : "text-muted-foreground"
-              }`}
+              className={`text-base sm:text-[18px] leading-relaxed max-w-3xl font-normal ${isNavy ? "text-slate-200" : "text-[#2A435C] dark:text-slate-200"
+                }`}
             >
               {description}
             </p>

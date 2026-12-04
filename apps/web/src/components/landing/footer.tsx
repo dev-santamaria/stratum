@@ -75,10 +75,10 @@ export function Footer() {
           {/* Column 1: Institutional Identity & Nairobi HQ */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-block" aria-label="Stratum Research Ltd">
-              <StratumLogo size="md" variant="dark" />
+              <StratumLogo format="lockup" size="sm" variant="dark" showSubtitle />
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              Stratum Research Ltd is an independent market intelligence, primary empirical fieldwork, and commercial intermediation firm serving Africa and emerging corridors.
+              Stratum Research Ltd helps businesses, investors, brands and strategic partners understand markets, identify opportunities and execute growth strategies across Africa and emerging markets.
             </p>
             <div className="space-y-2.5 text-sm text-slate-300 pt-1">
               <div className="flex items-center gap-2.5">
@@ -144,7 +144,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/portfolio" className="text-slate-300 hover:text-white transition-colors">
-                  Four Strategic Pillars
+                  Our Work (Sample Briefs)
                 </Link>
               </li>
               <li>
@@ -169,7 +169,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/how-we-work" className="text-slate-300 hover:text-white transition-colors">
-                  5-Stage Methodology
+                  How We Work
                 </Link>
               </li>
             </ul>
@@ -203,7 +203,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/contact" className="text-slate-300 hover:text-white transition-colors">
-                  Contact Advisory Desk
+                  Contact Us
                 </Link>
               </li>
             </ul>
