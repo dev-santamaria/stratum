@@ -77,16 +77,7 @@ export function Navbar() {
     >
       {/* 1. Compact Midnight Navy Institutional Utility Strip */}
       <div className="hidden md:block w-full bg-[#061E34] text-slate-200 border-b border-[#113557]">
-        <div className="institutional-container h-9 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-3">
-            <span className="font-semibold text-white tracking-wide">
-              STRATUM RESEARCH LTD
-            </span>
-            <span className="text-slate-500">|</span>
-            <span className="text-slate-300">
-              Nairobi, Kenya &bull; Market Intelligence, Strategic Research &amp; Business Intermediation
-            </span>
-          </div>
+        <div className="institutional-container h-9 flex items-center justify-end text-xs">
           <div className="flex items-center gap-5">
             <a
               href="tel:+254721154382"
@@ -128,33 +119,30 @@ export function Navbar() {
         <nav aria-label="Primary" className="hidden xl:flex items-center gap-1">
           <Link
             href="/services"
-            className={`px-3 py-2 text-[14px] font-semibold transition-colors ${
-              isServicesActive
+            className={`px-3 py-2 text-[14px] font-semibold transition-colors ${isServicesActive
                 ? "text-[#061E34] dark:text-white border-b-2 border-[#167D3C]"
                 : "text-[#1E3A56] dark:text-slate-200 hover:text-[#061E34] dark:hover:text-white"
-            }`}
+              }`}
           >
             Services
           </Link>
 
           <Link
             href="/portfolio"
-            className={`px-3 py-2 text-[14px] font-semibold transition-colors ${
-              isWorkActive
+            className={`px-3 py-2 text-[14px] font-semibold transition-colors ${isWorkActive
                 ? "text-[#061E34] dark:text-white border-b-2 border-[#167D3C]"
                 : "text-[#1E3A56] dark:text-slate-200 hover:text-[#061E34] dark:hover:text-white"
-            }`}
+              }`}
           >
             Our Work
           </Link>
 
           <Link
             href="/how-we-work"
-            className={`px-3 py-2 text-[14px] font-semibold transition-colors ${
-              isMethodActive
+            className={`px-3 py-2 text-[14px] font-semibold transition-colors ${isMethodActive
                 ? "text-[#061E34] dark:text-white border-b-2 border-[#167D3C]"
                 : "text-[#1E3A56] dark:text-slate-200 hover:text-[#061E34] dark:hover:text-white"
-            }`}
+              }`}
           >
             How We Work
           </Link>
@@ -164,17 +152,15 @@ export function Navbar() {
               type="button"
               onClick={() => toggleMenu("insights")}
               aria-expanded={openMenu === "insights"}
-              className={`inline-flex items-center gap-1 px-3 py-2 text-[14px] font-semibold transition-colors cursor-pointer ${
-                openMenu === "insights" || isInsightsActive
+              className={`inline-flex items-center gap-1 px-3 py-2 text-[14px] font-semibold transition-colors cursor-pointer ${openMenu === "insights" || isInsightsActive
                   ? "text-[#061E34] dark:text-white border-b-2 border-[#167D3C]"
                   : "text-[#1E3A56] dark:text-slate-200 hover:text-[#061E34] dark:hover:text-white"
-              }`}
+                }`}
             >
               <span>Insights</span>
               <ChevronDown
-                className={`size-3.5 transition-transform duration-150 ${
-                  openMenu === "insights" ? "rotate-180" : ""
-                }`}
+                className={`size-3.5 transition-transform duration-150 ${openMenu === "insights" ? "rotate-180" : ""
+                  }`}
               />
             </button>
 
@@ -239,17 +225,15 @@ export function Navbar() {
               type="button"
               onClick={() => toggleMenu("about")}
               aria-expanded={openMenu === "about"}
-              className={`inline-flex items-center gap-1 px-3 py-2 text-[14px] font-semibold transition-colors cursor-pointer ${
-                openMenu === "about" || isAboutActive
+              className={`inline-flex items-center gap-1 px-3 py-2 text-[14px] font-semibold transition-colors cursor-pointer ${openMenu === "about" || isAboutActive
                   ? "text-[#061E34] dark:text-white border-b-2 border-[#167D3C]"
                   : "text-[#1E3A56] dark:text-slate-200 hover:text-[#061E34] dark:hover:text-white"
-              }`}
+                }`}
             >
               <span>About</span>
               <ChevronDown
-                className={`size-3.5 transition-transform duration-150 ${
-                  openMenu === "about" ? "rotate-180" : ""
-                }`}
+                className={`size-3.5 transition-transform duration-150 ${openMenu === "about" ? "rotate-180" : ""
+                  }`}
               />
             </button>
 
@@ -301,11 +285,10 @@ export function Navbar() {
 
           <Link
             href="/contact"
-            className={`px-3 py-2 text-[14px] font-semibold transition-colors ${
-              isContactActive
+            className={`px-3 py-2 text-[14px] font-semibold transition-colors ${isContactActive
                 ? "text-[#061E34] dark:text-white border-b-2 border-[#167D3C]"
                 : "text-[#1E3A56] dark:text-slate-200 hover:text-[#061E34] dark:hover:text-white"
-            }`}
+              }`}
           >
             Contact
           </Link>

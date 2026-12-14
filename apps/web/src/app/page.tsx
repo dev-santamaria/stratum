@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { MobilePwaBar } from "@/components/navigation/mobile-pwa-bar";
+import { HeroBgCarousel } from "@/components/landing/hero-bg-carousel";
 import {
   ArrowRight,
   CheckCircle2,
@@ -55,17 +56,7 @@ export default function Home() {
           1. SINGLE FOCUSED OPENING HERO (Strong Nairobi Image, Zero Jargon)
          ===================================================================== */}
       <section className="relative bg-[#061E34] text-white border-b-2 border-[#167D3C]/60 overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <Image
-            src="/images/landing-nairobi-skyline.jpg"
-            alt="Nairobi skyline — Stratum Research Ltd"
-            fill
-            priority
-            className="object-cover object-center opacity-25"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061E34] via-[#061E34]/94 to-[#061E34]/75" />
-        </div>
+        <HeroBgCarousel />
 
         <div className="relative z-10 institutional-container py-16 sm:py-22 lg:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
