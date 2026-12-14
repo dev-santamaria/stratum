@@ -71,13 +71,6 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Primary Pitch (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center gap-3">
-                <span className="h-0.5 w-8 bg-[#22C55E]" aria-hidden="true" />
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
-                  Kenya-Based Market Intelligence
-                </span>
-              </div>
-
               <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.08] text-white">
                 Know which African markets to enter, and how to enter them.
               </h1>
@@ -99,7 +92,7 @@ export default function Home() {
                   <ArrowRight className="size-4.5" />
                 </Link>
                 <Link
-                  href="/portfolio"
+                  href="/insights/nairobi-e-waste-collection-assessment"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[2px] border border-white/35 bg-white/10 hover:bg-white/20 text-white font-semibold text-base transition-colors"
                 >
                   <span>See a sample brief</span>
@@ -150,31 +143,58 @@ export default function Home() {
       </section>
 
       {/* =====================================================================
-          2. SEE WHAT YOU RECEIVE (Proof Immediately Below Opening)
+          2. SEE WHAT YOU RECEIVE (Live Public-Source Sample & Market Note)
          ===================================================================== */}
       <section className="py-12 sm:py-16 bg-[#F4F7FA] dark:bg-card/40 border-b border-border">
-        <div className="institutional-container">
-          <div className="bg-background border border-border border-l-4 border-l-[#167D3C] p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-2xs">
-            <div className="space-y-2 max-w-3xl">
+        <div className="institutional-container grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-background border border-border border-l-4 border-l-[#167D3C] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-2xs">
+            <div className="space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#167D3C]">
                 <FileText className="size-4" />
-                <span>See What You Receive</span>
+                <span>Research Sample &middot; Public-Source Study</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#061E34] dark:text-white tracking-tight">
-                Kenya market-entry feasibility brief
+              <h2 className="text-xl sm:text-2xl font-bold text-[#061E34] dark:text-white tracking-tight">
+                Can Nairobi’s offices and campuses support reliable e-waste collection?
               </h2>
-              <p className="text-base text-muted-foreground leading-relaxed">
-                Illustrative sample. See the structure of a decision memo, from demand and channels to risks and next steps.
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                A preliminary market assessment of retired institutional IT equipment in Nairobi County—showing how Stratum weighs evidence, risks, and next steps.
               </p>
             </div>
 
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[2px] border-2 border-[#061E34] dark:border-sky-300 text-[#061E34] dark:text-white hover:bg-[#061E34] hover:text-white font-semibold text-sm transition-colors shrink-0"
-            >
-              <span>View sample layout</span>
-              <ArrowRight className="size-4" />
-            </Link>
+            <div>
+              <Link
+                href="/insights/nairobi-e-waste-collection-assessment"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] border-2 border-[#061E34] dark:border-sky-300 text-[#061E34] dark:text-white hover:bg-[#061E34] hover:text-white font-semibold text-sm transition-colors"
+              >
+                <span>Read sample study</span>
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="bg-background border border-border border-l-4 border-l-[#004B87] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-2xs">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#004B87]">
+                <FileText className="size-4" />
+                <span>Market Intelligence &middot; 7 December 2026</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#061E34] dark:text-white tracking-tight">
+                What Dangote’s Lamu refinery could mean for Kenyan businesses
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Three opportunities Kenyan businesses can assess around the Lamu refinery, and the evidence to look for before committing capital.
+              </p>
+            </div>
+
+            <div>
+              <Link
+                href="/insights/dangote-lamu-refinery-kenyan-businesses"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] border-2 border-[#004B87] dark:border-sky-300 text-[#004B87] dark:text-white hover:bg-[#004B87] hover:text-white font-semibold text-sm transition-colors"
+              >
+                <span>Read market note</span>
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -197,7 +217,7 @@ export default function Home() {
               href="/services"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#004B87] hover:underline shrink-0"
             >
-              <span>Explore all 6 service lines</span>
+              <span>Explore all services</span>
               <ArrowRight className="size-4" />
             </Link>
           </div>

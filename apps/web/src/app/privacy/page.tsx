@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         breadcrumbs={[{ label: "Legal & Governance" }, { label: "Privacy Policy" }]}
         eyebrow="Data Privacy & Protection"
         title="Privacy Policy & Data Sovereignty"
-        description="Effective across Stratum Research Ltd's research panels, field surveys, public polls, marketplace, and client advisory desks."
+        description="Effective across Stratum Research Ltd's research panels, field surveys, public polls, and client advisory desks."
       />
 
       <main className="flex-1 py-14 sm:py-20 border-b border-border">
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Commitment to Data Sovereignty &amp; Ethics</h2>
               <p>
-                Stratum Research Ltd (&quot;Stratum&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), based in Nairobi, Kenya, operates market research, polling, digital commerce, and business intermediation services. We are committed to protecting the privacy, dignity, and legal rights of survey respondents, field fellows, marketplace users, and institutional clients.
+                Stratum Research Ltd (&quot;Stratum&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), based in Nairobi, Kenya, operates market research, polling, and business intermediation services. We are committed to protecting the privacy, dignity, and legal rights of survey respondents, field fellows, and institutional clients.
               </p>
               <p>
                 Our data processing practices are guided by applicable national and international data protection laws and recognized research ethics principles—prioritizing informed consent, data minimization, and secure handling across all engagements.
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
               <h2 className="text-xl font-semibold text-foreground">3. Legal Basis for Processing</h2>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong className="text-foreground">Explicit Informed Consent:</strong> Survey respondents and poll participants opt in transparently with clear disclosure of study purpose and withdrawal rights.</li>
-                <li><strong className="text-foreground">Contractual Performance:</strong> Processing required to deliver commissioned research, marketplace orders, or advisory engagements.</li>
+                <li><strong className="text-foreground">Contractual Performance:</strong> Processing required to deliver commissioned research or advisory engagements.</li>
                 <li><strong className="text-foreground">Legitimate Research Interest:</strong> Aggregated, de-identified market and public-interest analysis.</li>
                 <li><strong className="text-foreground">Statutory Compliance:</strong> Fulfilling applicable regulatory, tax, and data protection obligations.</li>
               </ul>

@@ -148,13 +148,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/marketplace" className="text-slate-300 hover:text-white transition-colors">
-                  Stratum Marketplace
-                </Link>
-              </li>
-              <li>
                 <Link href="/services" className="text-slate-300 hover:text-white transition-colors">
-                  Six Core Services
+                  Our Services
                 </Link>
               </li>
               <li>

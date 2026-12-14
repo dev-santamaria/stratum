@@ -30,7 +30,6 @@ const SERVICE_OPTIONS = [
   { value: "03_OPPORTUNITY", label: "03 · Opportunity (investment screening, sector mapping)" },
   { value: "04_INTERMEDIATION", label: "04 · Intermediation (partner due diligence, B2B connections)" },
   { value: "05_MARKET_ACCESS", label: "05 · Market Access (market-entry support, expansion strategy)" },
-  { value: "06_DIGITAL_MARKET", label: "06 · Digital Market (Stratum Marketplace / vendor onboarding)" },
 ];
 
 const MARKET_OPTIONS = [
@@ -54,7 +53,6 @@ function ConsultationFormContent({
 }: ConsultationFormProps) {
   const searchParams = useSearchParams();
   const urlService = searchParams?.get("service") || "";
-  const urlProduct = searchParams?.get("product") || "";
   const urlBrief = searchParams?.get("brief") || "";
   const urlReport = searchParams?.get("report") || "";
   const urlTopic = searchParams?.get("topic") || "";
@@ -73,15 +71,13 @@ function ConsultationFormContent({
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    const context = urlProduct
-      ? `Marketplace inquiry regarding: ${urlProduct}\n\n`
-      : urlBrief
-        ? `Requesting detailed brief for: ${urlBrief}\n\n`
-        : urlReport
-          ? `Inquiry regarding report: ${urlReport}\n\n`
-          : urlTopic
-            ? `Inquiry related to: ${urlTopic}\n\n`
-            : "";
+    const context = urlBrief
+      ? `Requesting detailed brief for: ${urlBrief}\n\n`
+      : urlReport
+        ? `Inquiry regarding report: ${urlReport}\n\n`
+        : urlTopic
+          ? `Inquiry related to: ${urlTopic}\n\n`
+          : "";
 
     if (context) {
       setDecision((prev) => (prev.trim().length > 0 ? prev : context));
@@ -90,7 +86,7 @@ function ConsultationFormContent({
       setRequiredService(urlService);
       setShowOptional(true);
     }
-  }, [urlService, urlProduct, urlBrief, urlReport, urlTopic]);
+  }, [urlService, urlBrief, urlReport, urlTopic]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

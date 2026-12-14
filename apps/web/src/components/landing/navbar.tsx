@@ -65,7 +65,6 @@ export function Navbar() {
   const isInsightsActive = ["/insights", "/blogs", "/research-briefs", "/reports", "/polls"].some((p) =>
     pathname.startsWith(p)
   );
-  const isMarketplaceActive = pathname.startsWith("/marketplace");
   const isAboutActive = ["/about", "/why-stratum", "/careers", "/faq"].some((p) =>
     pathname.startsWith(p)
   );
@@ -235,17 +234,6 @@ export function Navbar() {
             )}
           </div>
 
-          <Link
-            href="/marketplace"
-            className={`px-3 py-2 text-[14px] font-semibold transition-colors ${
-              isMarketplaceActive
-                ? "text-[#061E34] dark:text-white border-b-2 border-[#167D3C]"
-                : "text-[#1E3A56] dark:text-slate-200 hover:text-[#061E34] dark:hover:text-white"
-            }`}
-          >
-            Marketplace
-          </Link>
-
           <div className="relative">
             <button
               type="button"
@@ -360,9 +348,6 @@ export function Navbar() {
             </Link>
             <Link href="/insights" className="py-2 text-foreground hover:text-[#004B87] border-b border-border/60">
               Insights
-            </Link>
-            <Link href="/marketplace" className="py-2 text-foreground hover:text-[#004B87] border-b border-border/60">
-              Marketplace
             </Link>
             <Link href="/about" className="py-2 text-foreground hover:text-[#004B87] border-b border-border/60">
               About Stratum

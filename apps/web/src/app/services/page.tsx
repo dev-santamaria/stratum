@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "Services — Research for Real Business Decisions | Stratum Research Ltd",
   description:
-    "Start with the decision in front of you. Market research & fieldwork, market entry & feasibility, partner due diligence, and our six distinct service lines.",
+    "Start with the decision in front of you. Market research & fieldwork, market entry & feasibility, partner due diligence, and our core service lines.",
 };
 
 const LEAD_SERVICES = [
@@ -98,16 +98,6 @@ export const SERVICES_CATALOG = [
       "Market-entry support, local partner identification and expansion strategy.",
     ctaLabel: "Discuss Market Entry",
     ctaHref: "/contact?cta=DISCUSS_MARKET_ENTRY&service=05_MARKET_ACCESS",
-  },
-  {
-    number: "06",
-    id: "digital-market",
-    aliases: ["digital-platform"],
-    name: "Digital Market",
-    description:
-      "A separate digital platform or marketplace offering, with its own clearly defined features.",
-    ctaLabel: "Visit Stratum Marketplace",
-    ctaHref: "/marketplace",
   },
 ];
 
@@ -233,10 +223,10 @@ export default function ServicesPage() {
               Full Service Structure
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#061E34] dark:text-white tracking-tight">
-              Six Distinct, Complementary Capabilities
+              Five Core, Complementary Capabilities
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Stratum&apos;s research, intelligence, intermediation and digital-market activities are structured as distinct capabilities so clients can engage the exact support they need.
+              Stratum&apos;s research, intelligence, opportunity screening, intermediation and market-access activities are structured as distinct capabilities so clients can engage the exact support they need.
             </p>
           </div>
 

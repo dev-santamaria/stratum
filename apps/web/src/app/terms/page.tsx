@@ -8,7 +8,7 @@ import { Handshake, AlertTriangle } from "lucide-react";
 export const metadata = {
   title: "Terms of Service — Stratum Research Ltd",
   description:
-    "Terms of Service governing research engagements, Stratum Digital marketplace access, and business intermediation with Stratum Research Ltd.",
+    "Terms of Service governing research engagements and business intermediation with Stratum Research Ltd.",
 };
 
 export default function TermsPage() {
@@ -22,7 +22,7 @@ export default function TermsPage() {
         breadcrumbs={[{ label: "Legal & Governance" }, { label: "Terms of Service" }]}
         eyebrow="Commercial Master Terms"
         title="Terms of Service & Engagement"
-        description="Governs website usage, commissioned market research, Stratum Digital marketplace access, and advisory engagements with Stratum Research Ltd."
+        description="Governs website usage, commissioned market research, and advisory engagements with Stratum Research Ltd."
       />
 
       <main className="flex-1 py-14 sm:py-20 border-b border-border">
@@ -31,7 +31,7 @@ export default function TermsPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Acceptance of Terms</h2>
               <p>
-                These Terms of Service (&quot;Terms&quot;) constitute a binding agreement between Stratum Research Ltd (&quot;Stratum&quot;, &quot;we&quot;, &quot;us&quot;) and any individual or organization (&quot;Client&quot;, &quot;you&quot;) accessing our website, polls, marketplace, research deliverables, or advisory services. Where a bilateral Master Services Agreement (MSA) or Statement of Work (SOW) is executed, the signed SOW takes precedence for that engagement.
+                These Terms of Service (&quot;Terms&quot;) constitute a binding agreement between Stratum Research Ltd (&quot;Stratum&quot;, &quot;we&quot;, &quot;us&quot;) and any individual or organization (&quot;Client&quot;, &quot;you&quot;) accessing our website, polls, research deliverables, or advisory services. Where a bilateral Master Services Agreement (MSA) or Statement of Work (SOW) is executed, the signed SOW takes precedence for that engagement.
               </p>
             </section>
 
@@ -40,7 +40,7 @@ export default function TermsPage() {
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong className="text-foreground">Market Research &amp; Polling:</strong> Primary quantitative surveys, qualitative interviews, retail audits, and opinion polling scoped per client mandate.</li>
                 <li><strong className="text-foreground">Intelligence &amp; Advisory:</strong> Competitor benchmarking, market-entry roadmaps, and applied analytics deliverables.</li>
-                <li><strong className="text-foreground">Business Intermediation &amp; Stratum Digital:</strong> Vetted partner introductions, counterparty due diligence, and digital marketplace access.</li>
+                <li><strong className="text-foreground">Business Intermediation:</strong> Vetted partner introductions, counterparty due diligence, and local market-access support.</li>
               </ul>
             </section>
 

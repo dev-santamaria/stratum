@@ -94,7 +94,7 @@ const ELEVATION_PATHWAYS = [
       "Remote-first work culture with no rigid physical office reporting",
       "Direct ownership over client research studies and publications",
       "Access to the Stratum internal portal for research drafting & collaboration",
-      "Cross-practice growth across Polls, Consulting, Marketplace, and AI",
+      "Cross-practice growth across Research, Polls, Consulting, and Applied Analytics",
     ],
     ctaText: "Browse Open Roles",
     scrollTo: "#vacancies",
@@ -167,21 +167,21 @@ const OPEN_ROLES: CareerRole[] = [
   },
   {
     code: "STR-HR-04",
-    title: "B2B Trade & Marketplace Operations Associate",
-    department: "Stratum Marketplace & Intermediation",
+    title: "B2B Trade & Partner Operations Associate",
+    department: "Business Intermediation & Market Access",
     location: "Nairobi, Kenya (Remote / Field Flexible)",
     workMode: "FLEXIBLE",
     workModeLabel: "Remote + Occasional Visits",
     employmentType: "Full-Time / Rolling Intake",
     description:
-      "Onboard vetted product sellers to Stratum Marketplace, coordinate wholesale buyer inquiries, and support B2B distributor screening across Kenya and East Africa.",
+      "Support B2B distributor screening, coordinate partner due-diligence checks, and maintain structured counterpart profiles across Kenya and East Africa.",
     responsibilities: [
-      "Screen prospective marketplace sellers and verify product catalogs",
-      "Coordinate buyer inquiries, quotes, and fulfillment follow-ups",
+      "Screen prospective distributors, suppliers and local operating partners",
+      "Coordinate commercial inquiries, reference checks and follow-ups",
       "Maintain organized partner profiles and due-diligence checklists",
     ],
     requirements: [
-      "Experience in B2B sales, e-commerce operations, or supply chain coordination",
+      "Experience in B2B commercial operations, research or supply chain coordination",
       "Strong client communication and spreadsheet organization skills",
       "Self-directed work ethic in a remote-first environment",
     ],
@@ -189,13 +189,13 @@ const OPEN_ROLES: CareerRole[] = [
   {
     code: "STR-HR-05",
     title: "Data & Software Engineer (Research & Portal Systems)",
-    department: "Digital Infrastructure & Stratum A.I.",
+    department: "Digital Infrastructure & Applied Analytics",
     location: "Anywhere in Kenya / Remote",
     workMode: "REMOTE_ONLINE",
     workModeLabel: "100% Online / Remote",
     employmentType: "Full-Time / Rolling Intake",
     description:
-      "Build and maintain Stratum's polling engine, internal research portal, marketplace tooling, and data validation pipelines using TypeScript, Next.js, Hono, and Postgres.",
+      "Build and maintain Stratum's polling engine, internal research portal, and data validation pipelines using TypeScript, Next.js, Hono, and Postgres.",
     responsibilities: [
       "Develop clean full-stack features across public and internal portals",
       "Build automated quality checks for survey and poll submissions",
